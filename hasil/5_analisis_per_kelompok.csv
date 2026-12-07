@@ -1,0 +1,9 @@
+Luaran,Kelompok,Jumlah pasien,Jumlah kasus,Sensitivitas,Spesifisitas
+hipertensi,Laki-laki,143,32,0.875,0.676
+hipertensi,Perempuan,198,52,0.692,0.63
+hipertensi,Usia < 50,144,30,0.7,0.667
+hipertensi,Usia >= 50,197,54,0.796,0.636
+diabetes,Laki-laki,265,12,0.833,0.344
+diabetes,Perempuan,356,17,0.824,0.445
+diabetes,Usia < 50,204,6,0.667,0.672
+diabetes,Usia >= 50,417,23,0.87,0.266

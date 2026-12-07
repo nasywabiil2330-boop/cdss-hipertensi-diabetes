@@ -1,0 +1,7 @@
+Luaran,Target sens,Ambang,Sens uji,Spes uji,Ditandai berisiko,Kasus terlewat (FN),Alarm palsu (FP),Alarm palsu per 100 pasien
+hipertensi,0.8,0.405,0.702,0.712,133 dari 341,25,74,21.7
+hipertensi,0.85,0.35,0.762,0.65,154 dari 341,20,90,26.4
+hipertensi,0.9,0.258,0.821,0.568,180 dari 341,15,111,32.6
+diabetes,0.8,0.396,0.793,0.481,330 dari 621,6,307,49.4
+diabetes,0.85,0.361,0.828,0.402,378 dari 621,5,354,57.0
+diabetes,0.9,0.328,0.931,0.311,435 dari 621,2,408,65.7

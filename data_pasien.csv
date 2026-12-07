@@ -1,0 +1,6 @@
+pasien_id,nama,sex,usia,dx_ht,dx_dm,kondisi,alergi,alergi_lain
+P001,Budi Santoso,1,52,False,False,,,
+P002,Sari Wulandari,2,47,False,False,,,
+P003,Andi Pratama,1,58,True,True,pgk,Sulfonamid (sulfa),
+P004,Rina Kusuma,2,55,False,False,,,
+P005,Dimas (anak),1,14,True,False,,,
