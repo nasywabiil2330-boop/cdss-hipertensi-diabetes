@@ -10,6 +10,7 @@ Peta fitur ke rumusan masalah:
   RM3 (penyajian untuk dokter)      -> tab "Ringkasan" (kartu risiko, alasan, peringatan, tindak lanjut)
 """
 import datetime as dt
+import hmac
 import os
 
 import altair as alt
@@ -115,6 +116,47 @@ h2, h3, h4 {{ color: #133B3A; }}
 .st-key-tindak [data-testid="stExpander"] details:hover {{ border-color: {TEAL}; transform: translateY(-2px); transition: .15s; }}
 </style>
 """, unsafe_allow_html=True)
+
+
+# =====================================================================
+# LOGIN DOKTER - isi aplikasi hanya tampil setelah masuk
+# Akun diambil dari st.secrets["akun"] (lihat .streamlit/secrets.toml.example).
+# Jika secrets belum dibuat (mis. dijalankan di laptop), dipakai akun demo.
+# =====================================================================
+def _daftar_akun():
+    try:
+        return {k.lower(): str(v) for k, v in dict(st.secrets["akun"]).items()}
+    except Exception:
+        return {"dokter": "demo123"}
+
+
+def gerbang_login():
+    if st.session_state.get("masuk"):
+        return
+    _, tengah, _ = st.columns([1, 1.3, 1])
+    with tengah:
+        st.markdown(
+            f'<div class="hero" style="text-align:center"><h1>🩺 CDSS PTM</h1>'
+            f'<p>Peringatan dini risiko hipertensi &amp; diabetes<br>Khusus tenaga medis</p></div>',
+            unsafe_allow_html=True)
+        with st.form("form_login"):
+            id_dokter = st.text_input("ID dokter")
+            sandi = st.text_input("Kata sandi", type="password")
+            kirim = st.form_submit_button("Masuk")
+        if kirim:
+            akun = _daftar_akun()
+            kunci = id_dokter.strip().lower()
+            if kunci in akun and hmac.compare_digest(akun[kunci], sandi):
+                st.session_state["masuk"] = True
+                st.session_state["nama_dokter"] = id_dokter.strip()
+                st.rerun()
+            else:
+                st.error("ID atau kata sandi salah.")
+        st.caption("Prototipe tugas Advanced Machine Learning. Hanya memuat data simulasi, bukan data pasien nyata.")
+    st.stop()
+
+
+gerbang_login()
 
 
 def html(s):
@@ -401,7 +443,11 @@ with st.sidebar:
          f'<div class="avatar" style="width:44px;height:44px;font-size:1.3rem">🩺</div>'
          f'<div><b style="font-size:1.05rem;color:{TEAL_TUA}">CDSS PTM</b><br>'
          f'<span class="abu">Hipertensi & Diabetes</span></div></div>')
-    dokter = st.text_input("Nama dokter", "dr. Nazhif")
+    dokter = st.session_state.get("nama_dokter", "dokter")
+    st.markdown(f"**Masuk sebagai:** {dokter}")
+    if st.button("Keluar"):
+        st.session_state.clear()
+        st.rerun()
     P = st.session_state.pasien
     pid = st.selectbox("Pilih pasien", P["pasien_id"],
                        format_func=lambda x: f"{x} · {P.set_index('pasien_id').at[x, 'nama']}")
