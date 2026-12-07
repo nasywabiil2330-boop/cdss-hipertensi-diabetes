@@ -479,6 +479,9 @@ with st.sidebar:
         st.session_state.pasien, st.session_state.kunjungan = p_demo, k_demo
         simpan_data(p_demo, k_demo)
         st.rerun()
+    with st.expander("⚙️ Pengaturan lanjutan"):
+        st.toggle("Mode peneliti (tampilkan tab Bukti model)", key="mode_peneliti",
+                  help="Untuk presentasi dan penguji. Dokter tidak memerlukannya saat memeriksa pasien.")
 
 profil = st.session_state.pasien.set_index("pasien_id").loc[pid]
 kunj = st.session_state.kunjungan
@@ -516,8 +519,13 @@ except FileNotFoundError:
     st.error("Berkas model_cdss.joblib tidak ditemukan. Jalankan dulu: python latih_model.py")
     st.stop()
 
-tab_ring, tab_input, tab_tren, tab_terapi, tab_bukti = st.tabs(
-    ["🏠 Ringkasan", "📝 Input kunjungan", "📈 Tren & faktor risiko", "💊 Terapi & dosis", "📊 Bukti model"])
+mode_peneliti = st.session_state.get("mode_peneliti", False)
+nama_tab = ["🏠 Ringkasan", "📝 Input kunjungan", "📈 Tren & faktor risiko", "💊 Terapi & dosis"]
+if mode_peneliti:
+    nama_tab.append("📊 Bukti model")
+_tabs = st.tabs(nama_tab)
+tab_ring, tab_input, tab_tren, tab_terapi = _tabs[:4]
+tab_bukti = _tabs[4] if mode_peneliti else None
 
 # =====================================================================
 # TAB 1 - RINGKASAN (RM3: penyajian ringkas untuk dokter)
@@ -852,7 +860,8 @@ with tab_terapi:
 # =====================================================================
 # TAB 5 - BUKTI MODEL (RM1 global + RM2)
 # =====================================================================
-with tab_bukti:
+if tab_bukti is not None:
+  with tab_bukti:
     paket = muat_model()
     ada_hasil = os.path.isdir(FOLDER_HASIL)
     html("<h3>RM2 · Model mana yang terbaik?</h3>")
