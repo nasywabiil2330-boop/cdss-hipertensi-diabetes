@@ -170,7 +170,7 @@ def _daftar_akun():
         return {"dokter": "demo123"}
 
 
-def gerbang_login():
+def gerbang_login(panaskan=None):
     if st.session_state.get("masuk"):
         return
     _, tengah, _ = st.columns([1, 1.3, 1])
@@ -193,10 +193,14 @@ def gerbang_login():
             else:
                 st.error("ID atau kata sandi salah.")
         st.caption("Prototipe tugas Advanced Machine Learning. Hanya memuat data simulasi, bukan data pasien nyata.")
+    if panaskan:
+        try:
+            panaskan()   # muat model & SHAP selagi dokter mengetik sandi
+        except Exception:
+            pass
     st.stop()
 
 
-gerbang_login()
 
 
 def html(s):
@@ -345,6 +349,15 @@ def kalimat_alasan(sv, x):
     if not turun.empty:
         teks += " Faktor yang <b>menurunkan</b>: " + gabung([frasa(f, x[f]) for f in turun.index]) + "."
     return teks
+
+
+def _panaskan():
+    muat_model()
+    buat_explainer("hipertensi")
+    buat_explainer("diabetes")
+
+
+gerbang_login(_panaskan)
 
 
 # =====================================================================
