@@ -118,6 +118,46 @@ h2, h3, h4 {{ color: #133B3A; }}
 """, unsafe_allow_html=True)
 
 
+st.markdown("""
+<style>
+.stApp{background:#F4F8F8}
+.block-container{padding-top:2.2rem;max-width:1280px}
+header[data-testid="stHeader"]{background:transparent}
+[data-testid="stSidebar"]{background:#fff;border-right:1px solid #E3EEED}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:1.2rem}
+h1.judul{margin:2px 0 0 0;padding:0;font-size:1.9rem;font-weight:700;color:#12302F;line-height:1.2}
+h3.jdl{margin:0 0 8px 0;padding:0;font-size:1.1rem;font-weight:600;color:#12302F}
+.kpi{background:#fff;border:1px solid #E3EEED;border-radius:20px;padding:20px 22px;box-shadow:0 2px 10px rgba(18,124,120,.06);min-height:172px}
+.kpi .lbl{color:#5B6F6E;font-size:.9rem;font-weight:500}
+.kpi .nilai{font-size:2.4rem;font-weight:700;line-height:1.2;color:#12302F}
+.kpi .satuan{color:#5B6F6E;font-size:.9rem}
+.kpi .chip{margin-top:6px}
+.ph{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-weight:500;font-size:.95rem}
+.ph .ik{flex:0 0 32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.ph-oranye{background:#FFF6E5}.ph-oranye .ik{background:#FDE9B8;color:#7A4A06}
+.ph-teal{background:#E6F6F5}.ph-teal .ik{background:#CDEDEA;color:#0E5F5B}
+.ph-hijau{background:#DCFCE7}.ph-hijau .ik{background:#BBF7D0;color:#166534}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+table.tbl,table.tbl th,table.tbl td{border:none;background:transparent}
+table.tbl{margin:0}
+table.tbl th{text-align:left;color:#5B6F6E;font-size:.82rem;font-weight:500;padding:8px 8px 10px 0}
+table.tbl td{padding:13px 8px 13px 0;border-top:1px solid #EAF1F0}
+table.tbl .tebal{font-weight:600}
+h1.judul a,h3.jdl a{display:none !important}
+div[data-testid="stVerticalBlockBorderWrapper"]{border-radius:20px;border:1px solid #E3EEED;background:#fff;box-shadow:0 2px 10px rgba(18,124,120,.06)}
+.st-key-btn_baru{display:flex;justify-content:flex-end}
+button[kind="primary"],.stFormSubmitButton>button[kind="primaryFormSubmit"]{background:#127C78;border:none;border-radius:14px;padding:.6rem 1.3rem;font-weight:600;color:#fff}
+button[kind="primary"]:hover,.stFormSubmitButton>button[kind="primaryFormSubmit"]:hover{background:#0E5F5B;color:#fff}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:6px}
+[data-testid="stSidebar"] [role="radiogroup"] label{padding:11px 14px;border-radius:14px;width:100%;margin:0;cursor:pointer}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]>div>div:first-child{display:none}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover{background:#EEF6F5}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"]{background:#DDF4F2}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] p{font-size:15px;color:#3F5755}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p{color:#0E5F5B;font-weight:600}
+</style>
+""", unsafe_allow_html=True)
+
 # =====================================================================
 # LOGIN DOKTER - isi aplikasi hanya tampil setelah masuk
 # Akun diambil dari st.secrets["akun"] (lihat .streamlit/secrets.toml.example).
@@ -398,7 +438,7 @@ def hitung_risiko(df, profil):
     X = fitur_model(df)
     for luaran, dx in [("hipertensi", "dx_ht"), ("diabetes", "dx_dm")]:
         if bool(profil[dx]):
-            hasil[luaran] = "Sudah terdiagnosis. Skor risiko tidak ditampilkan; lihat tab Terapi & dosis."
+            hasil[luaran] = "Sudah terdiagnosis. Skor risiko tidak ditampilkan; lihat menu Terapi & dosis."
             continue
         if profil["usia"] < 18:
             hasil[luaran] = "Pasien anak. Model dilatih pada orang dewasa sehingga skor tidak dihitung."
@@ -436,21 +476,32 @@ def tabel_komplikasi():
 
 
 # =====================================================================
-# SIDEBAR
+# SIDEBAR & NAVIGASI
 # =====================================================================
+MENU = {"Ringkasan": ":material/home:", "Input kunjungan": ":material/edit_note:",
+        "Tren": ":material/trending_up:", "Terapi & dosis": ":material/medication:",
+        "Bukti model": ":material/analytics:"}
+if "_pindah" in st.session_state:
+    st.session_state["halaman"] = st.session_state.pop("_pindah")
+
 with st.sidebar:
-    html(f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'
-         f'<div class="avatar" style="width:44px;height:44px;font-size:1.3rem">🩺</div>'
-         f'<div><b style="font-size:1.05rem;color:{TEAL_TUA}">CDSS PTM</b><br>'
-         f'<span class="abu">Hipertensi & Diabetes</span></div></div>')
-    dokter = st.session_state.get("nama_dokter", "dokter")
-    st.markdown(f"**Masuk sebagai:** {dokter}")
-    if st.button("Keluar"):
-        st.session_state.clear()
-        st.rerun()
+    html(f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'
+         f'<div style="width:42px;height:42px;border-radius:13px;background:{TEAL_TUA};color:#fff;display:flex;'
+         f'align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
+         f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+         f'<path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>'
+         f'<div><div style="font-weight:700;font-size:17px;color:#0E5F5B">CDSS PTM</div>'
+         f'<div style="font-size:13px;color:#5B6F6E">Hipertensi &amp; Diabetes</div></div></div>')
     P = st.session_state.pasien
-    pid = st.selectbox("Pilih pasien", P["pasien_id"],
+    pid = st.selectbox("Pasien", P["pasien_id"],
                        format_func=lambda x: f"{x} · {P.set_index('pasien_id').at[x, 'nama']}")
+    menu = ["Ringkasan", "Input kunjungan", "Tren", "Terapi & dosis"]
+    if st.session_state.get("mode_peneliti"):
+        menu.append("Bukti model")
+    if st.session_state.get("halaman") not in menu:
+        st.session_state["halaman"] = "Ringkasan"
+    halaman = st.radio("Menu", menu, key="halaman", label_visibility="collapsed",
+                       format_func=lambda k: f"{MENU[k]} {k}")
     with st.expander("➕ Tambah pasien baru"):
         with st.form("pasien_baru", clear_on_submit=True):
             nama_b = st.text_input("Nama")
@@ -471,17 +522,22 @@ with st.sidebar:
                     "berat": bb_b, "tinggi": tb_b, "antropometri_diukur": True, "glukosa": 100,
                     "merokok": 0, "obat_td": 0, "keluhan": "", "catatan": ""}])], ignore_index=True)
                 simpan_data(st.session_state.pasien, st.session_state.kunjungan)
-                st.toast(f"Pasien {nama_b} ditambahkan ({nid}). Isi kunjungan pertamanya di tab Input.")
+                st.toast(f"Pasien {nama_b} ditambahkan ({nid}). Isi kunjungan pertamanya di menu Input kunjungan.")
                 st.rerun()
-    st.caption("Data tersimpan di data_pasien.csv & data_kunjungan.csv.")
-    if st.button("↺ Kembalikan data demo"):
-        p_demo, k_demo = data_demo()
-        st.session_state.pasien, st.session_state.kunjungan = p_demo, k_demo
-        simpan_data(p_demo, k_demo)
-        st.rerun()
     with st.expander("⚙️ Pengaturan lanjutan"):
-        st.toggle("Mode peneliti (tampilkan tab Bukti model)", key="mode_peneliti",
+        st.toggle("Mode peneliti (tampilkan menu Bukti model)", key="mode_peneliti",
                   help="Untuk presentasi dan penguji. Dokter tidak memerlukannya saat memeriksa pasien.")
+        st.caption("Data tersimpan di data_pasien.csv & data_kunjungan.csv.")
+        if st.button("↺ Kembalikan data demo"):
+            p_demo, k_demo = data_demo()
+            st.session_state.pasien, st.session_state.kunjungan = p_demo, k_demo
+            simpan_data(p_demo, k_demo)
+            st.rerun()
+    dokter = st.session_state.get("nama_dokter", "dokter")
+    st.markdown(f"**{dokter}**")
+    if st.button("Keluar", icon=":material/logout:"):
+        st.session_state.clear()
+        st.rerun()
 
 profil = st.session_state.pasien.set_index("pasien_id").loc[pid]
 kunj = st.session_state.kunjungan
@@ -493,98 +549,72 @@ keluhan_akhir = [k for k in str(terakhir["keluhan"]).split(";") if k]
 boleh_hamil = profil["sex"] == 2 and 10 <= profil["usia"] <= 55
 anak = profil["usia"] < 18
 
-# =====================================================================
-# HEADER
-# =====================================================================
-hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"][dt.date.today().weekday()]
-html(f'<div class="hero"><span class="tgl">📅 {hari}, {dt.date.today():%d/%m/%Y}</span>'
-     f'<h1>Halo, {dokter} 👋</h1><p>Peringatan dini risiko hipertensi & diabetes dari riwayat kunjungan pasien.</p></div>')
-
-inisial = "".join(w[0] for w in str(profil["nama"]).split() if w[0].isalpha())[:2].upper()
-chips = []
-chips.append('<span class="chip chip-merah">Hipertensi (terdiagnosis)</span>' if profil["dx_ht"] else "")
-chips.append('<span class="chip chip-merah">Diabetes (terdiagnosis)</span>' if profil["dx_dm"] else "")
-chips.append('<span class="chip chip-oranye">Pasien anak</span>' if anak else "")
-chips += [f'<span class="chip chip-abu">{ob.KONDISI[k]}</span>' for k in kondisi_aktif]
-if alergi_aktif or profil["alergi_lain"]:
-    chips.append(f'<span class="chip chip-merah">⚠ Alergi: {", ".join(alergi_aktif + ([profil["alergi_lain"]] if profil["alergi_lain"] else []))}</span>')
-html(f'<div class="kartu pasien"><div class="avatar">{inisial}</div><div style="flex:1">'
-     f'<h3>{profil["nama"]}</h3><span class="abu">{pid} · {profil["usia"]} tahun · '
-     f'{"Laki-laki" if profil["sex"] == 1 else "Perempuan"} · {len(df)} kunjungan · terakhir '
-     f'{pd.to_datetime(terakhir["tanggal"]):%d/%m/%Y}</span><br>{"".join(chips)}</div></div>')
-
 try:
     risiko = hitung_risiko(df, profil)
 except FileNotFoundError:
     st.error("Berkas model_cdss.joblib tidak ditemukan. Jalankan dulu: python latih_model.py")
     st.stop()
 
-mode_peneliti = st.session_state.get("mode_peneliti", False)
-nama_tab = ["🏠 Ringkasan", "📝 Input kunjungan", "📈 Tren & faktor risiko", "💊 Terapi & dosis"]
-if mode_peneliti:
-    nama_tab.append("📊 Bukti model")
-_tabs = st.tabs(nama_tab)
-tab_ring, tab_input, tab_tren, tab_terapi = _tabs[:4]
-tab_bukti = _tabs[4] if mode_peneliti else None
+hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"][dt.date.today().weekday()]
+
+
+def koma(v, n=1):
+    return f"{v:.{n}f}".replace(".", ",")
+
+
+def persen(p):
+    return koma(p * 100, 1 if p < 0.1 else 0) + "%"
+
+
+def judul_halaman(judul, tombol=False):
+    kiri, kanan = st.columns([3, 1], vertical_alignment="bottom")
+    with kiri:
+        html(f'<div class="abu">{hari}, {dt.date.today():%d/%m/%Y}</div><h1 class="judul">{judul}</h1>')
+    if tombol:
+        with kanan:
+            with st.container(key="btn_baru"):
+                if st.button("Kunjungan baru", icon=":material/add:", type="primary"):
+                    st.session_state["_pindah"] = "Input kunjungan"
+                    st.rerun()
+
+
+IKON = {
+    "tren": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "awas": '<path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+}
+
+
+def baris_perhatian(jenis, ikon, teks):
+    return (f'<div class="ph ph-{jenis}"><div class="ik"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            f'{IKON[ikon]}</svg></div><div>{teks}</div></div>')
+
 
 # =====================================================================
-# TAB 1 - RINGKASAN (RM3: penyajian ringkas untuk dokter)
+# HALAMAN 1 - RINGKASAN (RM3: penyajian ringkas untuk dokter)
 # =====================================================================
-with tab_ring:
+if halaman == "Ringkasan":
+    judul_halaman("Ringkasan pasien", tombol=True)
+    inisial = "".join(w[0] for w in str(profil["nama"]).split() if w[0].isalpha())[:2].upper()
+    chips = []
+    chips.append('<span class="chip chip-oranye">Perokok</span>' if terakhir["merokok"] else "")
+    chips.append('<span class="chip chip-merah">Hipertensi (terdiagnosis)</span>' if profil["dx_ht"] else "")
+    chips.append('<span class="chip chip-merah">Diabetes (terdiagnosis)</span>' if profil["dx_dm"] else "")
+    chips.append('<span class="chip chip-oranye">Pasien anak</span>' if anak else "")
+    chips += [f'<span class="chip chip-abu">{ob.KONDISI[k]}</span>' for k in kondisi_aktif]
+    if alergi_aktif or profil["alergi_lain"]:
+        chips.append(f'<span class="chip chip-merah">⚠ Alergi: {", ".join(alergi_aktif + ([profil["alergi_lain"]] if profil["alergi_lain"] else []))}</span>')
+    html(f'<div class="kartu pasien"><div class="avatar">{inisial}</div><div style="flex:1">'
+         f'<h3>{profil["nama"]}</h3><span class="abu">{pid} · {profil["usia"]} tahun · '
+         f'{"Laki-laki" if profil["sex"] == 1 else "Perempuan"} · {len(df)} kunjungan · terakhir '
+         f'{pd.to_datetime(terakhir["tanggal"]):%d/%m/%Y}</span><br>{"".join(chips)}</div></div>')
     s_td, w_td = status_td(terakhir["sys"], terakhir["dia"])
     s_imt, w_imt = status_imt(terakhir["imt"])
-    s_gl, w_gl = status_gula(terakhir["glukosa"])
-    kol = st.columns(4)
-    for c, ikon, nilai, label, stat, w in [
-        (kol[0], "🫀", f'{terakhir["sys"]:.0f}/{terakhir["dia"]:.0f}', "Tekanan darah (mmHg)", s_td, w_td),
-        (kol[1], "🩸", f'{terakhir["glukosa"]:.0f}', "Gula darah sewaktu (mg/dL)", s_gl, w_gl),
-        (kol[2], "⚖️", f'{terakhir["imt"]:.1f}', "IMT (kg/m²)", s_imt, w_imt),
-        (kol[3], "🚬", "Ya" if terakhir["merokok"] else "Tidak", "Merokok",
-         "Faktor risiko" if terakhir["merokok"] else "Baik", "merah" if terakhir["merokok"] else "hijau")]:
-        with c:
-            html(f'<div class="tile"><div class="ikon">{ikon}</div><div class="nilai">{nilai}</div>'
-                 f'<div class="label">{label}</div><span class="chip chip-{w}">{stat}</span></div>')
-    st.write("")
 
-    # Tanda bahaya & peringatan berbasis aturan
+    # Tanda bahaya tetap di paling atas
     for p in ob.peringatan_darurat(terakhir["sys"], terakhir["dia"], terakhir["glukosa"]):
         peringatan(md_ke_html(p), "merah", "🚨")
-    for p in peringatan_tren(df):
-        peringatan(p, "merah", "📈")
-    pb = penanda_antropometri(df)
-    if pb:
-        peringatan(pb, "oranye", "📏")
-
-    html("<h3>Skor risiko 6 tahun</h3>")
-    st.caption(f"Dihitung dari rata-rata {ATURAN['rata_kunjungan_model']} kunjungan terakhir. Model dilatih pada data "
-               "Framingham dengan selang pemeriksaan ±6 tahun, sehingga angka ini adalah risiko jangka menengah.")
-    kol = st.columns(2)
-    for c, luaran, ikon in [(kol[0], "hipertensi", "🫀"), (kol[1], "diabetes", "🩸")]:
-        r = risiko[luaran]
-        with c:
-            if isinstance(r, str):
-                html(f'<div class="risiko"><div class="judul">{ikon} {luaran.capitalize()}</div>'
-                     f'<p class="abu" style="margin-top:8px">{r}</p></div>')
-                continue
-            lab, warna, w = LABEL_KAT[r["kategori"]]
-            lebar = min(r["p"] / (2 * r["rata"]), 1) * 100 if r["rata"] > 0 else 0
-            kali = r["p"] / r["rata"] if r["rata"] > 0 else np.nan
-            html(f'<div class="risiko" style="border-top:6px solid {warna}">'
-                 f'<div class="judul">{ikon} {luaran.capitalize()} <span class="chip chip-{w}" style="float:right">{lab}</span></div>'
-                 f'<div class="persen" style="color:{warna}">{r["p"] * 100:.1f}%</div>'
-                 f'<div class="abu">peluang dalam ±6 tahun · rata-rata populasi data {r["rata"] * 100:.1f}% '
-                 f'({kali:.1f}× rata-rata)</div>'
-                 f'<div class="bar"><div style="width:{lebar:.0f}%;background:{warna}"></div></div>'
-                 f'<div class="abu" style="font-size:.78rem">Batang setengah = rata-rata populasi · Ambang: pantau ≥ {r["ambang"]["sedang"] * 100:.1f}% · '
-                 f'prioritas skrining ≥ {r["ambang"]["tinggi"] * 100:.1f}%</div>'
-                 f'<p style="margin-top:10px;font-size:.92rem">{kalimat_alasan(r["shap"], r["x"])}</p></div>')
-    with st.expander("ℹ️ Cara membaca kategori risiko"):
-        st.markdown(
-            "- **Prioritas skrining**: peluang di atas ambang yang dipilih agar model menangkap ±85% kasus "
-            "(sensitivitas 85%). Karena itu cukup banyak pasien masuk kategori ini, dan sebagian adalah *alarm palsu*.\n"
-            "- **Pantau**: di atas ambang sensitivitas 95%.\n"
-            "- Untuk diabetes, kasus baru di data hanya ±5%, sehingga ambangnya rendah (beberapa persen saja). "
-            "Selalu baca **angka persen** dan perbandingannya dengan rata-rata, bukan hanya labelnya.")
 
     # Keluhan kunjungan terakhir
     if keluhan_akhir:
@@ -605,8 +635,66 @@ with tab_ring:
             peringatan(f"Ada gejala yang mengarah ke DM ({', '.join(klasik).lower()}). Pertimbangkan cek gula darah puasa/HbA1c.",
                        "oranye", "🩸")
 
+    # Tiga kartu angka
+    k1, k2, k3 = st.columns(3)
+    with k1:
+        html(f'<div class="kpi"><div class="lbl">Tekanan darah terakhir</div>'
+             f'<div><span class="nilai">{terakhir["sys"]:.0f}/{terakhir["dia"]:.0f}</span> '
+             f'<span class="satuan">mmHg</span></div>'
+             f'<span class="chip chip-{w_td}">{s_td}</span></div>')
+    for kolom, luaran, nama in [(k2, "hipertensi", "Risiko hipertensi"), (k3, "diabetes", "Risiko diabetes")]:
+        r = risiko[luaran]
+        with kolom:
+            if isinstance(r, str):
+                html(f'<div class="kpi"><div class="lbl">{nama}</div><div class="abu" style="margin-top:10px">{r}</div></div>')
+                continue
+            lab, warna, w = LABEL_KAT[r["kategori"]]
+            html(f'<div class="kpi"><div class="lbl">{nama}</div><div><span class="nilai">{persen(r["p"])}</span></div>'
+                 f'<div class="bar"><div style="width:{min(r["p"] * 100, 100):.0f}%;background:{warna}"></div></div>'
+                 f'<span class="chip chip-{w}">{lab}</span> <span class="abu" style="font-size:.8rem">± 6 tahun</span></div>')
+            with st.expander("Kenapa skor ini?"):
+                html(f'<p style="font-size:.92rem;margin:0">{kalimat_alasan(r["shap"], r["x"])}</p>'
+                     f'<p class="abu" style="font-size:.8rem;margin:8px 0 0 0">Rata-rata populasi data {persen(r["rata"])} · '
+                     f'pantau ≥ {persen(r["ambang"]["sedang"])} · prioritas skrining ≥ {persen(r["ambang"]["tinggi"])}</p>')
+    st.write("")
+
+    # Grafik tren sistolik + hal yang perlu diperhatikan
+    kg, kp = st.columns([2, 1])
+    with kg:
+        with st.container(border=True):
+            html('<h3 class="jdl">Tren tekanan sistolik</h3>')
+            d = pd.DataFrame({"tanggal": pd.to_datetime(df["tanggal"]), "Sistolik": df["sys"]})
+            skala = alt.Scale(domain=[min(d["Sistolik"].min() - 5, 110), max(d["Sistolik"].max() + 5, 150)])
+            dasar = alt.Chart(d).encode(x=alt.X("tanggal:T", title=None, axis=alt.Axis(format="%d/%m")))
+            area = dasar.mark_area(opacity=.12, color=TEAL, clip=True).encode(y=alt.Y("Sistolik:Q", title=None, scale=skala))
+            garis = dasar.mark_line(color=TEAL_TUA, strokeWidth=3,
+                                    point=alt.OverlayMarkDef(color=TEAL_TUA, fill="white", size=70, strokeWidth=2)).encode(
+                y=alt.Y("Sistolik:Q", scale=skala),
+                tooltip=[alt.Tooltip("tanggal:T", format="%d/%m/%Y"), alt.Tooltip("Sistolik:Q", format=".0f")])
+            ambang = alt.Chart(pd.DataFrame({"y": [GARIS_AMBANG["Sistolik (mmHg)"]]})).mark_rule(
+                color=MERAH, strokeDash=[6, 4], strokeWidth=1.5).encode(y="y:Q")
+            label = alt.Chart(d.tail(1)).mark_text(dy=-14, fontWeight=700, fontSize=13, color="#12302F").encode(
+                x="tanggal:T", y=alt.Y("Sistolik:Q", scale=skala), text=alt.Text("Sistolik:Q", format=".0f"))
+            st.altair_chart((area + garis + ambang + label).properties(height=250, width="container")
+                            .configure_view(strokeWidth=0).configure_axis(labelColor="#5B6F6E", gridColor="#E8F0EF"))
+            st.caption("Garis merah putus-putus: batas 140 mmHg.")
+    with kp:
+        with st.container(border=True):
+            html('<h3 class="jdl">Perlu diperhatikan</h3>')
+            item = [("oranye", "tren", p) for p in peringatan_tren(df)]
+            pb = penanda_antropometri(df)
+            if pb:
+                item.append(("oranye", "awas", pb))
+            if terakhir["imt"] >= 23:
+                item.append(("oranye", "awas", f"IMT {koma(terakhir['imt'])}, {s_imt.lower()}"))
+            if terakhir["merokok"]:
+                item.append(("teal", "info", "Saran: edukasi berhenti merokok"))
+            if not item:
+                item.append(("hijau", "info", "Tidak ada hal yang perlu diperhatikan"))
+            html("".join(baris_perhatian(*x) for x in item))
+
     # Tindak lanjut: 3 kartu, detail muncul saat diklik
-    html("<h3>Tindak lanjut</h3>")
+    html('<h3 class="jdl" style="margin-top:6px">Tindak lanjut</h3>')
     ada_ht = profil["dx_ht"] or terakhir["sys"] >= 140 or terakhir["dia"] >= 90
     ada_dm = profil["dx_dm"] or terakhir["glukosa"] >= 200
     kat = [r["kategori"] for r in risiko.values() if isinstance(r, dict)]
@@ -654,12 +742,30 @@ with tab_ring:
             else:
                 st.markdown("Belum ada tanda hipertensi/DM. Lanjutkan skrining rutin.")
 
+    # Kunjungan terakhir
+    baris = []
+    for _, rw in df.sort_values("tanggal", ascending=False).head(4).iterrows():
+        st_td, w_row = status_td(rw["sys"], rw["dia"])
+        baris.append(f'<tr><td>{pd.to_datetime(rw["tanggal"]):%d/%m/%Y}</td>'
+                     f'<td class="tebal">{rw["sys"]:.0f}/{rw["dia"]:.0f}</td><td>{koma(rw["imt"])}</td>'
+                     f'<td>{rw["glukosa"]:.0f}</td><td><span class="chip chip-{w_row}">{st_td}</span></td></tr>')
+    html('<div class="kartu"><h3 class="jdl">Kunjungan terakhir</h3><div style="overflow-x:auto">'
+         '<table class="tbl"><thead><tr><th>Tanggal</th><th>Tekanan darah</th><th>IMT</th><th>Gula darah</th>'
+         '<th>Status</th></tr></thead><tbody>' + "".join(baris) + '</tbody></table></div></div>')
+
+    with st.expander("Cara membaca kategori risiko"):
+        st.markdown(
+            "- **Prioritas skrining**: peluang di atas ambang yang dipilih agar model menangkap ±85% kasus "
+            "(sensitivitas 85%). Karena itu cukup banyak pasien masuk kategori ini, dan sebagian adalah *alarm palsu*.\n"
+            "- **Pantau**: di atas ambang sensitivitas 95%.\n"
+            "- Untuk diabetes, kasus baru di data hanya ±5%, sehingga ambangnya rendah (beberapa persen saja). "
+            "Selalu baca **angka persen** dan perbandingannya dengan rata-rata, bukan hanya labelnya.")
     tk = tabel_komplikasi()
     if tk is not None:
         tabel, jumlah = tk
         kel = ("Hipertensi + DM" if ada_ht and ada_dm else "Hipertensi saja" if ada_ht
                else "DM saja" if ada_dm else None)
-        with st.expander("📚 Data komplikasi di Framingham: mengapa hipertensi + diabetes berbahaya", expanded=bool(kel)):
+        with st.expander("📚 Data komplikasi di Framingham: mengapa hipertensi + diabetes berbahaya", expanded=False):
             dd = tabel.reset_index().melt("kelompok", var_name="Komplikasi", value_name="Persen")
             ch = alt.Chart(dd).mark_bar(cornerRadiusEnd=6).encode(
                 y=alt.Y("kelompok:N", title=None, sort=["Tanpa keduanya", "DM saja", "Hipertensi saja", "Hipertensi + DM"]),
@@ -679,29 +785,34 @@ with tab_ring:
                        "Angka deskriptif untuk edukasi, bukan prediksi individu; belum disesuaikan usia.")
 
 # =====================================================================
-# TAB 2 - INPUT KUNJUNGAN
+# HALAMAN 2 - INPUT KUNJUNGAN
 # =====================================================================
-with tab_input:
+if halaman == "Input kunjungan":
+    judul_halaman("Kunjungan baru")
+    html(f'<div class="abu" style="margin:-4px 0 12px 0">{profil["nama"]} · {pid} · {profil["usia"]} tahun</div>')
     with st.form("input"):
-        html("<h4>Kunjungan baru</h4>")
-        c1, c2, c3 = st.columns(3)
-        tanggal = c1.date_input("Tanggal kunjungan", dt.date.today())
-        ukur_bb = c1.checkbox("Berat & tinggi diukur ulang hari ini")
-        berat = c1.number_input("Berat badan (kg)", 3.0, 250.0, float(terakhir["berat"]))
-        tinggi = c1.number_input("Tinggi badan (cm)", 50.0, 220.0, float(terakhir["tinggi"]))
-        sys1 = c2.number_input("Sistolik ukur 1", 60, 260, int(terakhir["sys1"]))
-        sys2 = c2.number_input("Sistolik ukur 2", 60, 260, int(terakhir["sys2"]))
-        glukosa = c2.number_input("Gula darah sewaktu (mg/dL)", 20, 800, int(terakhir["glukosa"]))
-        dia1 = c3.number_input("Diastolik ukur 1", 30, 160, int(terakhir["dia1"]))
-        dia2 = c3.number_input("Diastolik ukur 2", 30, 160, int(terakhir["dia2"]))
-        merokok = c3.selectbox("Merokok", [0, 1], index=int(terakhir["merokok"]),
-                               format_func=lambda x: "Ya" if x else "Tidak")
-        obat_td = c3.selectbox("Minum obat tekanan darah", [0, 1], index=int(terakhir["obat_td"]),
-                               format_func=lambda x: "Ya" if x else "Tidak")
-        keluhan = st.multiselect("Keluhan pasien", ob.KELUHAN, placeholder="Pilih keluhan (boleh kosong)")
-        catatan = st.text_input("Catatan / diagnosis kerja dokter", placeholder="mis. suspek hipertensi derajat 1")
-        simpan = st.form_submit_button("💾 Simpan kunjungan")
-    st.caption("Skor risiko diperbarui setelah kunjungan disimpan.")
+        st.markdown("##### Tekanan darah (mmHg)")
+        a, b = st.columns(2)
+        sys1 = a.number_input("Sistolik, ukur 1", 60, 260, int(terakhir["sys1"]))
+        dia1 = b.number_input("Diastolik, ukur 1", 30, 160, int(terakhir["dia1"]))
+        sys2 = a.number_input("Sistolik, ukur 2", 60, 260, int(terakhir["sys2"]))
+        dia2 = b.number_input("Diastolik, ukur 2", 30, 160, int(terakhir["dia2"]))
+        st.markdown("##### Gula darah sewaktu (mg/dL)")
+        glukosa = st.number_input("Hasil pemeriksaan", 20, 800, int(terakhir["glukosa"]))
+        c, e = st.columns(2)
+        merokok = c.radio("Merokok", [0, 1], index=int(terakhir["merokok"]), horizontal=True,
+                          format_func=lambda x: "Ya" if x else "Tidak")
+        obat_td = e.radio("Minum obat tekanan darah", [0, 1], index=int(terakhir["obat_td"]), horizontal=True,
+                          format_func=lambda x: "Ya" if x else "Tidak")
+        with st.expander(f"Berat & tinggi badan · terakhir {terakhir['berat']:.0f} kg, {terakhir['tinggi']:.0f} cm"):
+            ukur_bb = st.checkbox("Diukur ulang hari ini")
+            f1, f2 = st.columns(2)
+            berat = f1.number_input("Berat badan (kg)", 3.0, 250.0, float(terakhir["berat"]))
+            tinggi = f2.number_input("Tinggi badan (cm)", 50.0, 220.0, float(terakhir["tinggi"]))
+        keluhan = st.pills("Keluhan (opsional)", ob.KELUHAN, selection_mode="multi") or []
+        catatan = st.text_input("Catatan / diagnosis kerja (opsional)", placeholder="mis. suspek hipertensi derajat 1")
+        tanggal = st.date_input("Tanggal kunjungan", dt.date.today())
+        simpan = st.form_submit_button("Simpan & lihat risiko", type="primary")
 
     alasan = penanda_ukur_ulang(sys1, dia1, sys2)
     if alasan:
@@ -714,18 +825,20 @@ with tab_input:
         st.session_state.kunjungan = pd.concat([kunj, pd.DataFrame([baru])], ignore_index=True)
         simpan_data(st.session_state.pasien, st.session_state.kunjungan)
         st.toast("Kunjungan tersimpan ✅")
+        st.session_state["_pindah"] = "Ringkasan"
         st.rerun()
 
-    html("<h4 style='margin-top:18px'>Riwayat kunjungan</h4>")
-    tampil = df[["tanggal", "sys", "dia", "glukosa", "imt", "merokok"]].rename(columns={
-        "tanggal": "Tanggal", "sys": "Sistolik", "dia": "Diastolik", "glukosa": "Gula darah",
-        "imt": "IMT", "merokok": "Merokok"}).sort_values("Tanggal", ascending=False)
-    st.dataframe(tampil.round(1), hide_index=True)
+    with st.expander("Riwayat kunjungan"):
+        tampil = df[["tanggal", "sys", "dia", "glukosa", "imt", "merokok"]].rename(columns={
+            "tanggal": "Tanggal", "sys": "Sistolik", "dia": "Diastolik", "glukosa": "Gula darah",
+            "imt": "IMT", "merokok": "Merokok"}).sort_values("Tanggal", ascending=False)
+        st.dataframe(tampil.round(1), hide_index=True)
 
 # =====================================================================
 # TAB 3 - TREN & FAKTOR RISIKO (RM1 per pasien)
 # =====================================================================
-with tab_tren:
+if halaman == "Tren":
+    judul_halaman("Tren dan faktor risiko")
     panjang = pd.DataFrame({
         "tanggal": pd.to_datetime(df["tanggal"]).tolist() * 4,
         "Variabel": sum([[v] * len(df) for v in GARIS_AMBANG], []),
@@ -734,20 +847,25 @@ with tab_tren:
     kol = st.columns(2)
     for i, var in enumerate(GARIS_AMBANG):
         d = panjang[panjang["Variabel"] == var]
+        batas = GARIS_AMBANG[var]
+        lo, hi = min(d["Nilai"].min(), batas), max(d["Nilai"].max(), batas)
+        jarak = max((hi - lo) * 0.15, 1)
+        skala = alt.Scale(domain=[lo - jarak, hi + jarak])
         dasar = alt.Chart(d).encode(x=alt.X("tanggal:T", title=None, axis=alt.Axis(format="%d %b")))
-        area = dasar.mark_area(opacity=.15, color=TEAL).encode(
-            y=alt.Y("Nilai:Q", title=None, scale=alt.Scale(zero=False)))
+        area = dasar.mark_area(opacity=.15, color=TEAL, clip=True).encode(
+            y=alt.Y("Nilai:Q", title=None, scale=skala))
         garis = dasar.mark_line(color=TEAL, strokeWidth=3, point=alt.OverlayMarkDef(color=TEAL_TUA, size=60)).encode(
-            y="Nilai:Q", tooltip=[alt.Tooltip("tanggal:T", format="%d/%m/%Y"), alt.Tooltip("Nilai:Q", format=".1f")])
-        ambang = alt.Chart(pd.DataFrame({"y": [GARIS_AMBANG[var]]})).mark_rule(
-            color=MERAH, strokeDash=[6, 4], strokeWidth=2).encode(y="y:Q")
+            y=alt.Y("Nilai:Q", scale=skala),
+            tooltip=[alt.Tooltip("tanggal:T", format="%d/%m/%Y"), alt.Tooltip("Nilai:Q", format=".1f")])
+        ambang = alt.Chart(pd.DataFrame({"y": [batas]})).mark_rule(
+            color=MERAH, strokeDash=[6, 4], strokeWidth=2).encode(y=alt.Y("y:Q", scale=skala))
         with kol[i % 2]:
             with st.container(border=True):
                 st.altair_chart((area + garis + ambang).properties(height=200, title=var, width="container")
                                 .configure_view(strokeWidth=0).configure_title(fontSize=14, anchor="start"))
     st.caption("Garis merah putus-putus = ambang klinis (dapat diubah di bagian KONFIGURASI app.py).")
 
-    html("<h3>Faktor yang paling berpengaruh untuk pasien ini</h3>")
+    html('<h3 class="jdl" style="margin-top:8px">Faktor yang paling berpengaruh untuk pasien ini</h3>')
     st.caption("Nilai SHAP: batang merah menaikkan risiko, hijau menurunkan. Makin panjang, makin besar pengaruhnya.")
     kol = st.columns(2)
     for c, luaran in zip(kol, ["hipertensi", "diabetes"]):
@@ -772,7 +890,8 @@ with tab_tren:
 # =====================================================================
 # TAB 4 - TERAPI & DOSIS (anak dan dewasa, menyesuaikan komplikasi & alergi)
 # =====================================================================
-with tab_terapi:
+if halaman == "Terapi & dosis":
+    judul_halaman("Terapi & dosis")
     with st.container(border=True):
         st.markdown("**Diagnosis, kondisi penyerta & alergi**")
         c1, c2 = st.columns([1, 2])
@@ -860,8 +979,8 @@ with tab_terapi:
 # =====================================================================
 # TAB 5 - BUKTI MODEL (RM1 global + RM2)
 # =====================================================================
-if tab_bukti is not None:
-  with tab_bukti:
+if halaman == "Bukti model":
+    judul_halaman("Bukti model")
     paket = muat_model()
     ada_hasil = os.path.isdir(FOLDER_HASIL)
     html("<h3>RM2 · Model mana yang terbaik?</h3>")
