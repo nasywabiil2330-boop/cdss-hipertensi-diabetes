@@ -1,5 +1,8 @@
 # Prototype CDSS Hipertensi dan Diabetes (versi VS Code, tanpa Colab)
 
+> **Tim:** pembagian tugas dan versi 2 (SIMRS web, Next.js + Supabase) ada di [`TUGAS_TIM.md`](TUGAS_TIM.md).
+
+
 Isi folder:
 - `latih_model.py`: tahap 1-7 dalam satu script (dataset -> model_cdss.joblib + tabel/grafik laporan)
 - `app.py`: aplikasi Streamlit (tahap 8, fitur 1-8)
