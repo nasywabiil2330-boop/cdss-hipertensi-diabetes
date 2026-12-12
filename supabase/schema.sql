@@ -1,0 +1,161 @@
+-- =====================================================================
+-- Skema basis data CDSS SIMRS (Supabase / PostgreSQL)
+-- Pemilik: Lead. Jalankan sekali di Supabase > SQL Editor > New query > Run.
+-- Mengikuti isi minimum rekam medis Permenkes 24/2022 (identitas, pemeriksaan,
+-- diagnosis, pengobatan, rencana tindak lanjut, nama & waktu tanda tangan).
+-- =====================================================================
+
+create extension if not exists "pgcrypto";
+
+-- Tenaga kesehatan (terhubung ke akun Supabase Auth)
+create table if not exists tenaga_kesehatan (
+  id uuid primary key references auth.users(id) on delete cascade,
+  nama text not null,
+  peran text not null check (peran in ('dokter','perawat','admisi','admin')),
+  sip text,                                   -- nomor Surat Izin Praktik
+  dibuat_pada timestamptz not null default now()
+);
+
+create table if not exists pasien (
+  id uuid primary key default gen_random_uuid(),
+  no_rm text unique not null,
+  nik text,
+  nama text not null,
+  jenis_kelamin text not null check (jenis_kelamin in ('L','P')),
+  tanggal_lahir date not null,
+  penjamin text not null default 'Umum' check (penjamin in ('BPJS','Umum','Asuransi lain')),
+  alergi text,
+  persetujuan_umum boolean not null default false,   -- general consent
+  dibuat_pada timestamptz not null default now()
+);
+
+create table if not exists kunjungan (
+  id uuid primary key default gen_random_uuid(),
+  pasien_id uuid not null references pasien(id),
+  dokter_id uuid references tenaga_kesehatan(id),
+  tanggal date not null default current_date,
+  status text not null default 'menunggu' check (status in ('menunggu','diperiksa','selesai')),
+  -- S
+  keluhan text[] not null default '{}',
+  anamnesis text,
+  -- O
+  sistolik1 int, diastolik1 int, sistolik2 int, diastolik2 int,
+  nadi int, suhu numeric(4,1), napas int, spo2 int,
+  berat_kg numeric(5,1), tinggi_cm numeric(5,1), antropometri_diukur boolean default false,
+  gula_sewaktu int, merokok boolean default false,
+  pemeriksaan_fisik text,
+  -- P
+  edukasi text[] not null default '{}',
+  kontrol_ulang date,
+  rujukan text,
+  -- tanda tangan
+  ditandatangani_oleh uuid references tenaga_kesehatan(id),
+  ditandatangani_pada timestamptz,
+  dibuat_pada timestamptz not null default now()
+);
+
+create table if not exists icd10 (kode text primary key, nama text not null);
+
+create table if not exists diagnosis (
+  id uuid primary key default gen_random_uuid(),
+  kunjungan_id uuid not null references kunjungan(id) on delete cascade,
+  kode_icd10 text not null references icd10(kode),
+  jenis text not null default 'utama' check (jenis in ('utama','sekunder')),
+  kasus text not null default 'baru' check (kasus in ('baru','lama'))
+);
+
+create table if not exists resep (
+  id uuid primary key default gen_random_uuid(),
+  kunjungan_id uuid not null references kunjungan(id) on delete cascade,
+  nama_obat text not null, dosis text not null, frekuensi text not null,
+  durasi_hari int, catatan text
+);
+
+-- Hasil CDSS dan tanggapan dokter (diterima / diabaikan)
+create table if not exists penilaian_risiko (
+  id uuid primary key default gen_random_uuid(),
+  kunjungan_id uuid not null references kunjungan(id) on delete cascade,
+  luaran text not null check (luaran in ('hipertensi','diabetes')),
+  peluang numeric not null,
+  kategori text not null check (kategori in ('rendah','sedang','tinggi')),
+  versi_model text not null default 'framingham-v1',
+  tanggapan_dokter text check (tanggapan_dokter in ('diterima','diabaikan')),
+  dibuat_pada timestamptz not null default now()
+);
+
+-- Jejak audit: siapa mengubah apa, kapan
+create table if not exists log_audit (
+  id bigint generated always as identity primary key,
+  waktu timestamptz not null default now(),
+  pengguna uuid default auth.uid(),
+  tabel text not null, aksi text not null, baris_id text, data jsonb
+);
+
+-- ---------------------------------------------------------------------
+-- Aturan koreksi: catatan yang sudah ditandatangani hanya boleh diubah
+-- dalam 2 x 24 jam (Permenkes 24/2022 Pasal 30).
+-- ---------------------------------------------------------------------
+create or replace function cegah_koreksi_lewat_waktu() returns trigger as $$
+begin
+  if old.ditandatangani_pada is not null
+     and now() > old.ditandatangani_pada + interval '48 hours' then
+    raise exception 'Rekam medis sudah lewat 2x24 jam sejak ditandatangani; koreksi perlu persetujuan.';
+  end if;
+  return new;
+end $$ language plpgsql;
+
+drop trigger if exists trg_koreksi_kunjungan on kunjungan;
+create trigger trg_koreksi_kunjungan before update on kunjungan
+  for each row execute function cegah_koreksi_lewat_waktu();
+
+create or replace function catat_audit() returns trigger as $$
+begin
+  insert into log_audit (tabel, aksi, baris_id, data)
+  values (tg_table_name, tg_op, coalesce(new.id, old.id)::text,
+          case when tg_op = 'DELETE' then to_jsonb(old) else to_jsonb(new) end);
+  return coalesce(new, old);
+end $$ language plpgsql security definer;
+
+do $$ declare t text; begin
+  foreach t in array array['pasien','kunjungan','diagnosis','resep','penilaian_risiko'] loop
+    execute format('drop trigger if exists trg_audit_%1$s on %1$s', t);
+    execute format('create trigger trg_audit_%1$s after insert or update or delete on %1$s
+                    for each row execute function catat_audit()', t);
+  end loop;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- Keamanan baris (RLS): hanya pengguna yang sudah login.
+-- Rekam medis tidak boleh dihapus (retensi minimal 25 tahun).
+-- ---------------------------------------------------------------------
+do $$ declare t text; begin
+  foreach t in array array['tenaga_kesehatan','pasien','kunjungan','icd10','diagnosis','resep','penilaian_risiko','log_audit'] loop
+    execute format('alter table %I enable row level security', t);
+    execute format('drop policy if exists baca_%1$s on %1$s', t);
+    execute format('create policy baca_%1$s on %1$s for select to authenticated using (true)', t);
+  end loop;
+  foreach t in array array['pasien','kunjungan','diagnosis','resep','penilaian_risiko'] loop
+    execute format('drop policy if exists tulis_%1$s on %1$s', t);
+    execute format('create policy tulis_%1$s on %1$s for insert to authenticated with check (true)', t);
+    execute format('drop policy if exists ubah_%1$s on %1$s', t);
+    execute format('create policy ubah_%1$s on %1$s for update to authenticated using (true)', t);
+  end loop;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- Data awal (simulasi, bukan pasien nyata)
+-- ---------------------------------------------------------------------
+insert into icd10 (kode, nama) values
+  ('I10', 'Hipertensi esensial (primer)'),
+  ('E11.9', 'Diabetes melitus tipe 2 tanpa komplikasi'),
+  ('R03.0', 'Tekanan darah meningkat tanpa diagnosis hipertensi'),
+  ('R73.9', 'Hiperglikemia, tidak spesifik'),
+  ('E66.9', 'Obesitas, tidak spesifik'),
+  ('Z72.0', 'Penggunaan tembakau'),
+  ('Z00.0', 'Pemeriksaan kesehatan umum')
+on conflict (kode) do nothing;
+
+insert into pasien (no_rm, nik, nama, jenis_kelamin, tanggal_lahir, penjamin, persetujuan_umum) values
+  ('RM-000123', null, 'Budi Santoso', 'L', '1974-03-02', 'BPJS', true),
+  ('RM-000124', null, 'Sari Wulandari', 'P', '1979-07-15', 'Umum', true)
+on conflict (no_rm) do nothing;

@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+/* Warna dan huruf mengikuti rancangan layar (kanvas Design, halaman "Versi 2"). */
+@theme {
+  --color-navy-950: #071f27;
+  --color-navy-900: #0b3440;
+  --color-navy-800: #164a57;
+  --color-baja-50: #eef3f5;
+  --color-baja-100: #dde9ee;
+  --color-baja-300: #a9c6d3;
+  --color-tinta: #0b2a33;
+  --color-redup: #4f6a73;
+  --color-garis: #dce6ea;
+  --color-waspada: #f2a541;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+body { background: var(--color-baja-50); color: var(--color-tinta); font-family: var(--font-sans); }
