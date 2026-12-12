@@ -11,6 +11,8 @@ Repo ini punya dua versi aplikasi:
 
 Rancangan layar versi 2 (login + pemeriksaan SOAP + panel CDSS) ada di kanvas Design milik Wawa.
 
+Pakai asisten AI? Salin prompt peranmu dari [`TEAM_PROMPTS.md`](TEAM_PROMPTS.md). Konteks proyek untuk AI ada di [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md), aturannya di [`AGENTS.md`](AGENTS.md).
+
 ## Siapa mengerjakan apa
 
 Isi nama di kolom kedua. Setiap orang bekerja di **cabang (branch) sendiri**, lalu membuat Pull Request ke `main`.
