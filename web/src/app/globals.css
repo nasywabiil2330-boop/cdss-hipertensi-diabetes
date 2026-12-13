@@ -1,19 +1,71 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-/* Warna dan huruf mengikuti rancangan layar (kanvas Design, halaman "Versi 2"). */
+/*
+ * Tema "kaca ungu" (rancangan Wawa). Semua halaman memakai token di bawah,
+ * jadi ganti tema cukup di berkas ini.
+ */
 @theme {
-  --color-navy-950: #071f27;
-  --color-navy-900: #0b3440;
-  --color-navy-800: #164a57;
-  --color-baja-50: #eef3f5;
-  --color-baja-100: #dde9ee;
-  --color-baja-300: #a9c6d3;
-  --color-tinta: #0b2a33;
-  --color-redup: #4f6a73;
-  --color-garis: #dce6ea;
-  --color-waspada: #f2a541;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-latar: #0d0920;
+  --color-navy-950: #0a0618;            /* menu samping */
+  --color-navy-900: #7c3aed;            /* aksen utama (tombol, pilihan aktif) */
+  --color-navy-800: #6d28d9;
+  --color-ungu: #c4b5fd;                /* teks aksen */
+  --color-jambu: #f0abfc;
+  --color-baja-50: rgb(255 255 255 / 0.05);
+  --color-baja-100: rgb(255 255 255 / 0.09);
+  --color-baja-300: #c9bff0;
+  --color-kaca: rgb(255 255 255 / 0.06);
+  --color-isian: #17112f;               /* latar kolom isian */
+  --color-tinta: #f6f3ff;
+  --color-redup: #bdb5dc;
+  --color-garis: rgb(255 255 255 / 0.12);
+  --color-garis-kuat: rgb(255 255 255 / 0.22);
+  --color-waspada: #fbbf24;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-body { background: var(--color-baja-50); color: var(--color-tinta); font-family: var(--font-sans); }
+html { color-scheme: dark; }
+body {
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgb(168 85 247 / 0.35), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgb(79 70 229 / 0.30), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgb(236 72 153 / 0.18), transparent 60%),
+    var(--color-latar);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* teks bergradasi untuk kata yang ditonjolkan */
+.teks-gradasi {
+  background: linear-gradient(90deg, #c4b5fd, #f0abfc 60%, #fbbf24);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* kartu kaca */
+.kaca {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+/* kartu sorotan (identitas pasien, panel CDSS) */
+.sorotan {
+  background: linear-gradient(135deg, rgb(124 58 237 / 0.55), rgb(79 70 229 / 0.35) 55%, rgb(236 72 153 / 0.30));
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.tombol-gradasi { background: linear-gradient(90deg, #7c3aed, #a855f7 55%, #db2777); }
+.tombol-gradasi:hover { filter: brightness(1.1); }
+
+input, select, textarea { color: var(--color-tinta); }
+input::placeholder, textarea::placeholder { color: rgb(189 181 220 / 0.7); }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .7; }
+option { background: #17112f; color: #f6f3ff; }
+input[type="checkbox"], input[type="radio"] { accent-color: #a855f7; width: 18px; height: 18px; }
+
+@media print {
+  body { background: #fff; color: #000; }
+}

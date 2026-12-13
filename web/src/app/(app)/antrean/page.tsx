@@ -34,7 +34,7 @@ export default function Antrean() {
   if (!daftar) return <Memuat />;
   return (
     <>
-      <JudulHalaman atas={new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })} judul="Antrean hari ini"
+      <JudulHalaman atas={new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })} judul="Antrean" sorot="Hari Ini"
         aksi={<Link href="/pasien/baru" className={tombol.garis}>+ Pasien baru</Link>} />
       <Kartu label="TAMBAH PASIEN LAMA KE ANTREAN">
         <label htmlFor="cari-antrean" className="sr-only">Cari pasien</label>

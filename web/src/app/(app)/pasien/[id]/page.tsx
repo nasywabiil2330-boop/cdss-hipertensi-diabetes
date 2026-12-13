@@ -40,7 +40,7 @@ export default function ProfilPasien() {
   return (
     <>
       <KartuPasien p={d.p} keterangan={`${terukur.length} kunjungan tercatat`}
-        aksi={<button type="button" onClick={mulai} className="ml-2 h-10 rounded-full bg-white px-5 text-sm font-medium text-navy-900">Mulai kunjungan hari ini</button>} />
+        aksi={<button type="button" onClick={mulai} className="ml-2 h-10 rounded-full bg-white px-5 text-sm font-semibold text-purple-900 hover:bg-purple-50">Mulai kunjungan hari ini</button>} />
       <div className="flex flex-wrap items-start gap-5">
         <Kartu label="TREN" className="min-w-0 flex-[2_1_520px]">
           <div className="grid gap-6 md:grid-cols-3">
@@ -48,13 +48,13 @@ export default function ProfilPasien() {
             <GrafikTren judul="Gula darah sewaktu" satuan="mg/dL" batas={200} titik={terukur.filter((k) => k.gula_sewaktu !== null).map((k) => ({ tanggal: k.tanggal, nilai: k.gula_sewaktu! }))} />
             <GrafikTren judul="IMT" satuan="kg/m²" batas={25} desimal={1} titik={terukur.filter((k) => imt(k) !== null).map((k) => ({ tanggal: k.tanggal, nilai: imt(k)! }))} />
           </div>
-          {tren.map((t) => <p key={t} className="text-sm text-amber-900">⚠ {t}</p>)}
+          {tren.map((t) => <p key={t} className="text-sm text-amber-200">⚠ {t}</p>)}
         </Kartu>
         <Kartu label="RISIKO CDSS SAAT INI" className="min-w-0 flex-[1_1_300px]">
           {cdss.hasil.map((h) => (
             <div key={h.luaran} className="flex items-center justify-between gap-3 border-b border-garis pb-3 last:border-0">
               <span className="capitalize">{h.luaran}</span>
-              {h.dihitung ? <span className="flex items-center gap-2"><span className="text-2xl font-light">{persen(h.hasil.peluang)}</span><Chip warna={WARNA_KATEGORI[h.hasil.kategori]}>{LABEL_KATEGORI[h.hasil.kategori]}</Chip></span>
+              {h.dihitung ? <span className="flex items-center gap-2"><span className="text-2xl font-extrabold">{persen(h.hasil.peluang)}</span><Chip warna={WARNA_KATEGORI[h.hasil.kategori]}>{LABEL_KATEGORI[h.hasil.kategori]}</Chip></span>
                 : <span className="max-w-[60%] text-right text-sm text-redup">{h.pesan}</span>}
             </div>
           ))}

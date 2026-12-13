@@ -33,21 +33,21 @@ export default function KerangkaAplikasi({ children }: { children: ReactNode }) 
   return (
     <KonteksProfil.Provider value={p}>
       <div className="flex min-h-screen flex-wrap">
-        <aside className="flex flex-[1_1_240px] flex-col gap-6 bg-navy-950 px-4 py-6 text-white lg:sticky lg:top-0 lg:h-screen lg:max-w-[260px]">
-          <Link href="/beranda" className="flex items-center gap-2 px-2 text-[17px] font-semibold">
-            <Activity size={22} strokeWidth={1.6} aria-hidden="true" /> CDSS PTM
+        <aside className="flex flex-[1_1_240px] flex-col gap-6 border-r border-garis bg-navy-950/70 px-4 py-6 text-white backdrop-blur-xl lg:sticky lg:top-0 lg:h-screen lg:max-w-[260px]">
+          <Link href="/beranda" className="flex items-center gap-2.5 px-2 text-[18px] font-extrabold">
+            <span className="tombol-gradasi flex h-9 w-9 items-center justify-center rounded-xl"><Activity size={20} strokeWidth={2} aria-hidden="true" /></span> CDSS <span className="teks-gradasi">PTM</span>
           </Link>
           <nav aria-label="Menu utama" className="flex flex-col gap-1">
             {MENU.map(({ href, label, ikon: Ikon }) => (
               <Link key={href} href={href} aria-current={aktif(href) ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] ${aktif(href) ? "bg-navy-800 text-white" : "text-baja-300 hover:bg-navy-900 hover:text-white"}`}>
+                className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[15px] font-medium ${aktif(href) ? "bg-purple-500/25 text-white ring-1 ring-purple-400/40" : "text-redup hover:bg-white/8 hover:text-white"}`}>
                 <Ikon size={19} strokeWidth={1.5} aria-hidden="true" /> {label}
               </Link>
             ))}
           </nav>
-          <div className="mt-auto flex flex-col gap-3 border-t border-navy-800 pt-4">
+          <div className="mt-auto flex flex-col gap-3 border-t border-garis pt-4">
             {modeDemo && (
-              <div className="rounded-xl bg-navy-900 p-3 text-xs leading-relaxed text-baja-300">
+              <div className="rounded-2xl bg-amber-400/10 p-3 text-xs leading-relaxed text-amber-100 ring-1 ring-amber-300/30">
                 Mode demo: data tersimpan di browser ini saja.
                 <button type="button" className="mt-2 block underline" onClick={() => { aturUlangDemo(); location.reload(); }}>
                   Kembalikan data demo
@@ -56,10 +56,10 @@ export default function KerangkaAplikasi({ children }: { children: ReactNode }) 
             )}
             <div className="px-2">
               <div className="text-sm font-medium">{p.nama}</div>
-              <div className="text-xs capitalize text-baja-300">{p.peran}</div>
+              <div className="text-xs capitalize text-redup">{p.peran}</div>
             </div>
             <button type="button" onClick={async () => { await keluar(); router.replace("/masuk"); }}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-baja-300 hover:bg-navy-900 hover:text-white">
+              className="flex items-center gap-2 rounded-2xl px-3 py-2 text-sm text-redup hover:bg-white/8 hover:text-white">
               <LogOut size={17} strokeWidth={1.5} aria-hidden="true" /> Keluar
             </button>
           </div>

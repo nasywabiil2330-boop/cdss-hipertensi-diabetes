@@ -17,18 +17,18 @@ export default function GrafikTren({ judul, titik, batas, satuan, desimal = 0 }:
         aria-label={`${judul}: dari ${fmt(titik[0].nilai)} ke ${fmt(akhir.nilai)} ${satuan}${batas !== undefined ? `, batas ${batas}` : ""}`}>
         {batas !== undefined && (
           <>
-            <line x1={kiri} x2={L - 4} y1={y(batas)} y2={y(batas)} stroke="#D64545" strokeDasharray="5 4" strokeWidth="1" />
-            <text x={kiri} y={y(batas) - 4} fontSize="9" fill="#B42318">batas {batas}</text>
+            <line x1={kiri} x2={L - 4} y1={y(batas)} y2={y(batas)} stroke="#FB7185" strokeDasharray="5 4" strokeWidth="1" />
+            <text x={kiri} y={y(batas) - 4} fontSize="10" fill="#FDA4AF">batas {batas}</text>
           </>
         )}
-        <text x={kiri - 6} y={y(hi) + 3} fontSize="9" fill="#4F6A73" textAnchor="end">{fmt(hi)}</text>
-        <text x={kiri - 6} y={y(lo) + 3} fontSize="9" fill="#4F6A73" textAnchor="end">{fmt(lo)}</text>
-        <polyline fill="none" stroke="#0B3440" strokeWidth="2" strokeLinejoin="round"
+        <text x={kiri - 6} y={y(hi) + 3} fontSize="10" fill="#BDB5DC" textAnchor="end">{fmt(hi)}</text>
+        <text x={kiri - 6} y={y(lo) + 3} fontSize="10" fill="#BDB5DC" textAnchor="end">{fmt(lo)}</text>
+        <polyline fill="none" stroke="#C4B5FD" strokeWidth="2" strokeLinejoin="round"
           points={titik.map((t, i) => `${x(i)},${y(t.nilai)}`).join(" ")} />
-        {titik.map((t, i) => <circle key={i} cx={x(i)} cy={y(t.nilai)} r={i === titik.length - 1 ? 4 : 2.5} fill="#0B3440" />)}
-        <text x={x(titik.length - 1)} y={y(akhir.nilai) - 8} fontSize="10" fontWeight="600" textAnchor="end" fill="#0B2A33">{fmt(akhir.nilai)}</text>
-        <text x={kiri} y={T - 4} fontSize="9" fill="#4F6A73">{titik[0].tanggal.slice(5).split("-").reverse().join("/")}</text>
-        <text x={L - 4} y={T - 4} fontSize="9" fill="#4F6A73" textAnchor="end">{akhir.tanggal.slice(5).split("-").reverse().join("/")}</text>
+        {titik.map((t, i) => <circle key={i} cx={x(i)} cy={y(t.nilai)} r={i === titik.length - 1 ? 4 : 2.5} fill="#C4B5FD" />)}
+        <text x={x(titik.length - 1)} y={y(akhir.nilai) - 8} fontSize="10" fontWeight="600" textAnchor="end" fill="#F6F3FF">{fmt(akhir.nilai)}</text>
+        <text x={kiri} y={T - 4} fontSize="10" fill="#BDB5DC">{titik[0].tanggal.slice(5).split("-").reverse().join("/")}</text>
+        <text x={L - 4} y={T - 4} fontSize="10" fill="#BDB5DC" textAnchor="end">{akhir.tanggal.slice(5).split("-").reverse().join("/")}</text>
       </svg>
     </figure>
   );
