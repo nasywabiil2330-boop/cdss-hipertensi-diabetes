@@ -134,6 +134,10 @@ Untuk Supabase: buat `web/.env.local` berisi `NEXT_PUBLIC_SUPABASE_URL` dan `NEX
 Di Supabase > SQL Editor, jalankan berurutan (keduanya aman dijalankan ulang):
 1. isi `supabase/schema.sql`
 2. isi `supabase/data_awal.sql` (5 pasien simulasi, 8 kunjungan masing-masing, 2 antrean hari ini)
+3. Buat akun di Authentication > Users > Add user > Create new user (centang Auto Confirm User).
+   Login dengan ID tanpa "@" otomatis memakai email `ID@cdss.local`, jadi ID `dokter` = email `dokter@cdss.local`.
+   Kata sandi minimal 6 karakter (aturan Supabase).
+4. Daftarkan akun itu sebagai tenaga kesehatan dengan `supabase/tambah_dokter.sql` (ganti email dan nama).
 
 ## Kalau `obat.py` atau model diubah
 

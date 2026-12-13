@@ -20,20 +20,28 @@ function cek<T>(r: { data: T | null; error: { message: string } | null }): T {
 }
 
 // ---------------- Akun ----------------
-export async function masuk(email: string, sandi: string): Promise<void> {
+/** Akun tanpa "@" (mis. "dokter") dianggap ID: dokter -> dokter@cdss.local */
+export const emailDariId = (id: string) => (id.includes("@") ? id.trim() : `${id.trim().toLowerCase()}@cdss.local`);
+
+export async function masuk(idAtauEmail: string, sandi: string): Promise<void> {
   if (!supabase) return;
-  const { error } = await supabase.auth.signInWithPassword({ email, password: sandi });
-  if (error) throw new Error("Email atau kata sandi salah.");
-  const p = await profil();
-  if (!p) { await supabase.auth.signOut(); throw new Error("Akun belum terdaftar sebagai tenaga kesehatan."); }
+  const { error } = await supabase.auth.signInWithPassword({ email: emailDariId(idAtauEmail), password: sandi });
+  if (error) throw new Error("ID/email atau kata sandi salah.");
+  let p: Profil | null;
+  try {
+    p = await profil();
+  } catch (e) {
+    await supabase.auth.signOut();
+    throw new Error(`Login berhasil, tetapi data tenaga kesehatan tidak bisa dibaca (${e instanceof Error ? e.message : e}). Jalankan ulang supabase/schema.sql.`);
+  }
+  if (!p) { await supabase.auth.signOut(); throw new Error("Akun belum terdaftar di tabel tenaga_kesehatan. Tambahkan lewat SQL Editor (lihat TUGAS_TIM.md)."); }
 }
 export async function keluar() { if (supabase) await supabase.auth.signOut(); }
 export async function profil(): Promise<Profil | null> {
   if (!supabase) return { id: "demo", nama: "dr. Demo", peran: "dokter" };
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
-  const r = await supabase.from("tenaga_kesehatan").select("id, nama, peran").eq("id", data.user.id).maybeSingle();
-  return (r.data as Profil | null) ?? null;
+  return cek(await supabase.from("tenaga_kesehatan").select("id, nama, peran").eq("id", data.user.id).maybeSingle()) as Profil | null;
 }
 
 // ---------------- Pasien ----------------
