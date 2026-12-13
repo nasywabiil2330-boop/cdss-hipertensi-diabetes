@@ -5,10 +5,12 @@ Lihat `../TUGAS_TIM.md` untuk pembagian tugas dan cara menjalankan.
 | Berkas | Isi |
 |---|---|
 | `src/app/masuk/` | Halaman masuk |
-| `src/app/dokter/` | Pemeriksaan pasien SOAP + panel CDSS |
-| `src/app/pendaftaran/` | Pendaftaran & antrean |
-| `src/app/api/satusehat/` | Jembatan FHIR SATUSEHAT (simulator) |
-| `src/lib/cdss/risiko.ts` | Mesin risiko. Hasil sama dengan sklearn (selisih ~1e-16) |
-| `src/lib/cdss/fitur.ts` | Menyusun fitur dari 3 kunjungan terakhir |
-| `src/lib/cdss/model_cdss.json` | Hasil `python ml/ekspor_model.py`. Jangan diedit tangan |
-| `../supabase/schema.sql` | Tabel, jejak audit, aturan koreksi 2×24 jam |
+| `src/app/(app)/beranda/` | Ringkasan hari ini + prioritas skrining |
+| `src/app/(app)/antrean/` | Antrean hari ini |
+| `src/app/(app)/pasien/`, `pasien/baru/`, `pasien/[id]/` | Data pasien, pendaftaran, profil & riwayat |
+| `src/app/(app)/periksa/[id]/` | Pemeriksaan SOAP + panel CDSS + resep |
+| `src/lib/data/` | Lapisan data (Supabase atau mode demo) |
+| `src/lib/cdss/` | Mesin risiko (sama dengan sklearn), fitur, alasan |
+| `src/lib/obat/` | Data & aturan obat dari obat.py |
+| `src/lib/klinis.ts` | Aturan klinis tampilan dari app.py |
+| `../supabase/` | Skema basis data dan data awal simulasi |

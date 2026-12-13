@@ -1,0 +1,845 @@
+{
+ "icd10": [
+  {
+   "kode": "I10",
+   "nama": "Hipertensi esensial (primer)"
+  },
+  {
+   "kode": "I11.9",
+   "nama": "Penyakit jantung hipertensif tanpa gagal jantung"
+  },
+  {
+   "kode": "E11.9",
+   "nama": "Diabetes melitus tipe 2 tanpa komplikasi"
+  },
+  {
+   "kode": "E10.9",
+   "nama": "Diabetes melitus tipe 1 tanpa komplikasi"
+  },
+  {
+   "kode": "E78.5",
+   "nama": "Hiperlipidemia, tidak spesifik"
+  },
+  {
+   "kode": "E66.9",
+   "nama": "Obesitas, tidak spesifik"
+  },
+  {
+   "kode": "R03.0",
+   "nama": "Tekanan darah meningkat tanpa diagnosis hipertensi"
+  },
+  {
+   "kode": "R73.9",
+   "nama": "Hiperglikemia, tidak spesifik"
+  },
+  {
+   "kode": "R51",
+   "nama": "Nyeri kepala"
+  },
+  {
+   "kode": "R42",
+   "nama": "Pusing dan rasa melayang"
+  },
+  {
+   "kode": "R50.9",
+   "nama": "Demam, tidak spesifik"
+  },
+  {
+   "kode": "I20.9",
+   "nama": "Angina pektoris, tidak spesifik"
+  },
+  {
+   "kode": "J06.9",
+   "nama": "Infeksi saluran napas atas akut, tidak spesifik"
+  },
+  {
+   "kode": "J45.9",
+   "nama": "Asma, tidak spesifik"
+  },
+  {
+   "kode": "K29.7",
+   "nama": "Gastritis, tidak spesifik"
+  },
+  {
+   "kode": "A09",
+   "nama": "Diare dan gastroenteritis"
+  },
+  {
+   "kode": "N39.0",
+   "nama": "Infeksi saluran kemih, lokasi tidak spesifik"
+  },
+  {
+   "kode": "N18.9",
+   "nama": "Penyakit ginjal kronik, tidak spesifik"
+  },
+  {
+   "kode": "M79.1",
+   "nama": "Mialgia"
+  },
+  {
+   "kode": "Z72.0",
+   "nama": "Penggunaan tembakau"
+  },
+  {
+   "kode": "Z00.0",
+   "nama": "Pemeriksaan kesehatan umum"
+  }
+ ],
+ "pasien": [
+  {
+   "no_rm": "RM-000123",
+   "nama": "Budi Santoso",
+   "jenis_kelamin": "L",
+   "tanggal_lahir": "1974-03-02",
+   "riwayat_ht": false,
+   "riwayat_dm": false,
+   "kondisi": [],
+   "alergi": null,
+   "penjamin": "BPJS"
+  },
+  {
+   "no_rm": "RM-000124",
+   "nama": "Sari Wulandari",
+   "jenis_kelamin": "P",
+   "tanggal_lahir": "1979-03-02",
+   "riwayat_ht": false,
+   "riwayat_dm": false,
+   "kondisi": [],
+   "alergi": null,
+   "penjamin": "Umum"
+  },
+  {
+   "no_rm": "RM-000125",
+   "nama": "Andi Pratama",
+   "jenis_kelamin": "L",
+   "tanggal_lahir": "1968-03-02",
+   "riwayat_ht": true,
+   "riwayat_dm": true,
+   "kondisi": [
+    "pgk"
+   ],
+   "alergi": "Sulfonamid (sulfa)",
+   "penjamin": "BPJS"
+  },
+  {
+   "no_rm": "RM-000126",
+   "nama": "Rina Kusuma",
+   "jenis_kelamin": "P",
+   "tanggal_lahir": "1971-03-02",
+   "riwayat_ht": false,
+   "riwayat_dm": false,
+   "kondisi": [],
+   "alergi": null,
+   "penjamin": "BPJS"
+  },
+  {
+   "no_rm": "RM-000127",
+   "nama": "Dimas Saputra",
+   "jenis_kelamin": "L",
+   "tanggal_lahir": "2012-03-02",
+   "riwayat_ht": true,
+   "riwayat_dm": false,
+   "kondisi": [],
+   "alergi": null,
+   "penjamin": "Umum"
+  }
+ ],
+ "kunjungan": [
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 56,
+   "sistolik1": 132,
+   "diastolik1": 82,
+   "sistolik2": 128,
+   "diastolik2": 80,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 98,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 49,
+   "sistolik1": 131,
+   "diastolik1": 80,
+   "sistolik2": 127,
+   "diastolik2": 78,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 92,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 42,
+   "sistolik1": 132,
+   "diastolik1": 84,
+   "sistolik2": 128,
+   "diastolik2": 82,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 96,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 35,
+   "sistolik1": 131,
+   "diastolik1": 82,
+   "sistolik2": 127,
+   "diastolik2": 80,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 103,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 28,
+   "sistolik1": 132,
+   "diastolik1": 80,
+   "sistolik2": 128,
+   "diastolik2": 78,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 100,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 21,
+   "sistolik1": 133,
+   "diastolik1": 79,
+   "sistolik2": 129,
+   "diastolik2": 77,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 96,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 14,
+   "sistolik1": 130,
+   "diastolik1": 78,
+   "sistolik2": 126,
+   "diastolik2": 76,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 85,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000123",
+   "hari_lalu": 7,
+   "sistolik1": 132,
+   "diastolik1": 79,
+   "sistolik2": 128,
+   "diastolik2": 77,
+   "berat_kg": 72.0,
+   "tinggi_cm": 168.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 102,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 56,
+   "sistolik1": 128,
+   "diastolik1": 79,
+   "sistolik2": 124,
+   "diastolik2": 77,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 85,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 49,
+   "sistolik1": 129,
+   "diastolik1": 79,
+   "sistolik2": 125,
+   "diastolik2": 77,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 106,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 42,
+   "sistolik1": 129,
+   "diastolik1": 79,
+   "sistolik2": 125,
+   "diastolik2": 77,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 97,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 35,
+   "sistolik1": 132,
+   "diastolik1": 83,
+   "sistolik2": 128,
+   "diastolik2": 81,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 99,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 28,
+   "sistolik1": 134,
+   "diastolik1": 84,
+   "sistolik2": 130,
+   "diastolik2": 82,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 100,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 21,
+   "sistolik1": 135,
+   "diastolik1": 84,
+   "sistolik2": 131,
+   "diastolik2": 82,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 106,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 14,
+   "sistolik1": 136,
+   "diastolik1": 84,
+   "sistolik2": 132,
+   "diastolik2": 82,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 116,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000124",
+   "hari_lalu": 7,
+   "sistolik1": 137,
+   "diastolik1": 86,
+   "sistolik2": 133,
+   "diastolik2": 84,
+   "berat_kg": 63.0,
+   "tinggi_cm": 156.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 106,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "Z00.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 56,
+   "sistolik1": 141,
+   "diastolik1": 91,
+   "sistolik2": 137,
+   "diastolik2": 89,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 166,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 49,
+   "sistolik1": 144,
+   "diastolik1": 89,
+   "sistolik2": 140,
+   "diastolik2": 87,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 168,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 42,
+   "sistolik1": 149,
+   "diastolik1": 93,
+   "sistolik2": 145,
+   "diastolik2": 91,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 165,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 35,
+   "sistolik1": 153,
+   "diastolik1": 97,
+   "sistolik2": 149,
+   "diastolik2": 95,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 164,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 28,
+   "sistolik1": 156,
+   "diastolik1": 95,
+   "sistolik2": 152,
+   "diastolik2": 93,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 173,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 21,
+   "sistolik1": 158,
+   "diastolik1": 97,
+   "sistolik2": 154,
+   "diastolik2": 95,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 173,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 14,
+   "sistolik1": 164,
+   "diastolik1": 103,
+   "sistolik2": 160,
+   "diastolik2": 101,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 167,
+   "merokok": true,
+   "keluhan": [],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000125",
+   "hari_lalu": 7,
+   "sistolik1": 166,
+   "diastolik1": 104,
+   "sistolik2": 162,
+   "diastolik2": 102,
+   "berat_kg": 80.0,
+   "tinggi_cm": 165.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 165,
+   "merokok": true,
+   "keluhan": [
+    "Sering haus",
+    "Sering buang air kecil",
+    "Kesemutan / kebas"
+   ],
+   "diagnosis": [
+    "I10",
+    "E11.9"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 56,
+   "sistolik1": 147,
+   "diastolik1": 90,
+   "sistolik2": 143,
+   "diastolik2": 88,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 108,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 49,
+   "sistolik1": 132,
+   "diastolik1": 81,
+   "sistolik2": 128,
+   "diastolik2": 79,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 95,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 42,
+   "sistolik1": 147,
+   "diastolik1": 94,
+   "sistolik2": 143,
+   "diastolik2": 92,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 95,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 35,
+   "sistolik1": 131,
+   "diastolik1": 81,
+   "sistolik2": 127,
+   "diastolik2": 79,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 97,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 28,
+   "sistolik1": 147,
+   "diastolik1": 88,
+   "sistolik2": 143,
+   "diastolik2": 86,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 98,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 21,
+   "sistolik1": 131,
+   "diastolik1": 83,
+   "sistolik2": 127,
+   "diastolik2": 81,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 103,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 14,
+   "sistolik1": 147,
+   "diastolik1": 92,
+   "sistolik2": 143,
+   "diastolik2": 90,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 95,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000126",
+   "hari_lalu": 7,
+   "sistolik1": 132,
+   "diastolik1": 81,
+   "sistolik2": 128,
+   "diastolik2": 79,
+   "berat_kg": 66.0,
+   "tinggi_cm": 158.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 103,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "R03.0"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 56,
+   "sistolik1": 135,
+   "diastolik1": 84,
+   "sistolik2": 131,
+   "diastolik2": 82,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 81,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 49,
+   "sistolik1": 134,
+   "diastolik1": 82,
+   "sistolik2": 130,
+   "diastolik2": 80,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": true,
+   "gula_sewaktu": 88,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 42,
+   "sistolik1": 137,
+   "diastolik1": 89,
+   "sistolik2": 133,
+   "diastolik2": 87,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 88,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 35,
+   "sistolik1": 137,
+   "diastolik1": 85,
+   "sistolik2": 133,
+   "diastolik2": 83,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 99,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 28,
+   "sistolik1": 138,
+   "diastolik1": 85,
+   "sistolik2": 134,
+   "diastolik2": 83,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 101,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 21,
+   "sistolik1": 139,
+   "diastolik1": 84,
+   "sistolik2": 135,
+   "diastolik2": 82,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 94,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 14,
+   "sistolik1": 139,
+   "diastolik1": 84,
+   "sistolik2": 135,
+   "diastolik2": 82,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 97,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  },
+  {
+   "no_rm": "RM-000127",
+   "hari_lalu": 7,
+   "sistolik1": 139,
+   "diastolik1": 87,
+   "sistolik2": 135,
+   "diastolik2": 85,
+   "berat_kg": 58.0,
+   "tinggi_cm": 160.0,
+   "antropometri_diukur": false,
+   "gula_sewaktu": 97,
+   "merokok": false,
+   "keluhan": [],
+   "diagnosis": [
+    "I10"
+   ]
+  }
+ ],
+ "antrean": [
+  "RM-000123",
+  "RM-000126"
+ ]
+}

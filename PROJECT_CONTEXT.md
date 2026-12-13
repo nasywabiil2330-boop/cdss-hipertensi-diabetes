@@ -38,10 +38,20 @@ setiap saran harus bisa diterima atau diabaikan dokter, lalu tercatat.
 - Rahasia: harus login, ada jejak audit. Rekam medis tidak boleh dihapus (retensi minimal 25 tahun).
 - Tersambung ke platform pemerintah (SATUSEHAT, format HL7 FHIR R4).
 
-## Basis data (supabase/schema.sql)
-`tenaga_kesehatan`, `pasien`, `kunjungan` (S, O, P, tanda tangan), `icd10`, `diagnosis`, `resep`,
-`penilaian_risiko` (skor + tanggapan dokter), `log_audit` (otomatis lewat trigger).
-Tipe TypeScript yang sama ada di `web/src/types/simrs.ts`.
+## Basis data (supabase/schema.sql + supabase/data_awal.sql)
+`tenaga_kesehatan`, `pasien` (termasuk riwayat_ht, riwayat_dm, kondisi, alergi), `kunjungan` (S, O, P,
+tanda tangan), `icd10`, `diagnosis`, `resep`, `penilaian_risiko` (skor + alasan + tanggapan dokter),
+`log_audit` (otomatis lewat trigger). Tipe TypeScript yang sama ada di `web/src/types/simrs.ts`.
+
+## Struktur web/
+- Semua akses data lewat `web/src/lib/data/index.ts`. Fungsi yang sama berjalan di Supabase (bila
+  `web/.env.local` terisi) dan di mode demo (`web/src/lib/data/lokal.ts`, data di localStorage).
+- Halaman SIMRS ada di `web/src/app/(app)/`: beranda, antrean, pasien, pasien/baru, pasien/[id], periksa/[id].
+- Aturan klinis tampilan (status TD, IMT Asia-Pasifik, ukur ulang, tren): `web/src/lib/klinis.ts`
+  (dipindahkan dari app.py). Aturan obat: `web/src/lib/obat/aturan.ts` (dipindahkan dari obat.py).
+- Data obat `web/src/lib/obat/obat.json` dibuat oleh `python ml/ekspor_obat.py`; rekomendasi obat hanya
+  muncul setelah diagnosis HT/DM dikonfirmasi dokter, bukan dari skor model.
+- Data pasien di aplikasi adalah data simulasi (`python ml/buat_data_awal.py`), bukan Framingham dan bukan pasien nyata.
 
 ## Tampilan
 Rancangan layar ada di kanvas Design milik Wawa (halaman "Versi 2"). Warna dan font sudah jadi token
