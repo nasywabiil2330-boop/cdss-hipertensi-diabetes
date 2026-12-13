@@ -8,7 +8,7 @@ diabaikan, dan pilihannya tercatat.
 Proyek kelompok MK Advanced Machine Learning, Teknologi Kedokteran, Fakultas Kedokteran dan Kesehatan (FKK) ITS.
 
 > **Status:** prototipe akademik. Model dilatih pada data Framingham (Amerika Serikat) dan belum divalidasi pada
-> pasien Indonesia. Data obat belum divalidasi dokter mitra. Data pasien di aplikasi adalah data simulasi.
+> pasien Indonesia. Data pasien di aplikasi adalah data simulasi.
 > Bukan alat diagnosis.
 
 ## Daftar isi
