@@ -26,7 +26,6 @@ bersama dokter mitra dr. Muhammad Nazhif Haykal, M.Biomed.
 10. [Basis pengetahuan obat](#10-basis-pengetahuan-obat)
 11. [Kesesuaian dengan Permenkes 24/2022](#11-kesesuaian-dengan-permenkes-242022)
 12. [Keterbatasan](#12-keterbatasan)
-13. [Berkontribusi](#13-berkontribusi)
 
 ---
 
@@ -546,33 +545,3 @@ perbedaan.
 
 Langkah lanjutan yang disarankan: validasi eksternal dengan data Indonesia (mis. Indonesian Family Life Survey
 atau data puskesmas dengan izin etik), validasi daftar obat oleh dokter mitra, dan uji kegunaan dengan dokter.
-
----
-
-## 13. Berkontribusi
-
-- Pembagian peran, cabang, dan folder: [`TUGAS_TIM.md`](TUGAS_TIM.md)
-- Prompt siap pakai untuk asisten AI per peran: [`TEAM_PROMPTS.md`](TEAM_PROMPTS.md)
-- Konteks proyek dan aturan untuk asisten AI: [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md), [`AGENTS.md`](AGENTS.md)
-
-Agar tercatat sebagai kontributor, commit harus dibuat dengan email yang terdaftar di akun GitHub:
-
-```
-git config --global user.name "Nama Kamu"
-git config --global user.email "email-akun-github@contoh.com"
-```
-
-Alur kerja:
-
-```
-git checkout main
-git pull
-git checkout -b nama-cabang        # pertama kali; berikutnya: git checkout nama-cabang
-# ... ubah kode di folder milikmu ...
-cd web && npm run lint && npm run build && cd ..
-git add .
-git commit -m "Jelaskan singkat perubahannya"
-git push -u origin nama-cabang
-```
-
-Lalu buka repo di GitHub → **Compare & pull request** → **Create pull request** ke `main`.
