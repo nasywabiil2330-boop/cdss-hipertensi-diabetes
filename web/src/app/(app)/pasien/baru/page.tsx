@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { daftarkanKunjungan, tambahPasien } from "@/lib/data";
 import type { Pasien } from "@/types/simrs";
 import { KONDISI, OPSI_ALERGI } from "@/lib/obat/aturan";
-import { Bidang, Chip, JudulHalaman, Kartu, Peringatan, masukan, tombol } from "@/components/ui";
+import { tanggalHariIni } from "@/lib/data";
+import { Bidang, Chip, JudulHalaman, Kartu, Peringatan, Pil, masukan, tombol } from "@/components/ui";
+
+const KONDISI_PEREMPUAN = ["hamil"];
 
 export default function PasienBaru() {
   const router = useRouter();
@@ -20,6 +23,7 @@ export default function PasienBaru() {
   const [proses, setProses] = useState(false);
 
   const ubah = (k: keyof typeof f, v: string) => setF((x) => ({ ...x, [k]: v }));
+  const pilihanKondisi = Object.entries(KONDISI).filter(([k]) => f.jenis_kelamin === "P" || !KONDISI_PEREMPUAN.includes(k));
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -27,7 +31,7 @@ export default function PasienBaru() {
     if (!f.nama.trim()) return setGalat("Nama wajib diisi.");
     if (f.nik && !/^\d{16}$/.test(f.nik)) return setGalat("NIK harus 16 digit angka.");
     if (!f.tanggal_lahir) return setGalat("Tanggal lahir wajib diisi.");
-    if (f.tanggal_lahir > new Date().toISOString().slice(0, 10)) return setGalat("Tanggal lahir tidak boleh di masa depan.");
+    if (f.tanggal_lahir > tanggalHariIni()) return setGalat("Tanggal lahir tidak boleh setelah hari ini.");
     if (!setuju) return setGalat("Persetujuan umum (general consent) wajib dicentang.");
     setProses(true);
     try {
@@ -35,7 +39,8 @@ export default function PasienBaru() {
       const p = await tambahPasien({
         nama: f.nama.trim(), nik: f.nik || null, jenis_kelamin: f.jenis_kelamin, tanggal_lahir: f.tanggal_lahir,
         penjamin: f.penjamin, alergi: daftarAlergi.length ? daftarAlergi.join("; ") : null, persetujuan_umum: true,
-        riwayat_ht: riwayat.ht, riwayat_dm: riwayat.dm, kondisi,
+        riwayat_ht: riwayat.ht, riwayat_dm: riwayat.dm,
+        kondisi: kondisi.filter((k) => f.jenis_kelamin === "P" || !KONDISI_PEREMPUAN.includes(k)),
       });
       if (antre) { const k = await daftarkanKunjungan(p.id); router.push(`/periksa/${k.id}`); }
       else router.push(`/pasien/${p.id}`);
@@ -46,69 +51,93 @@ export default function PasienBaru() {
 
   return (
     <form onSubmit={kirim} className="flex flex-col gap-6">
-      <JudulHalaman atas="No. RM dibuat otomatis" judul="Pendaftaran pasien baru" />
-      <Kartu label="IDENTITAS">
-        <div className="grid gap-4 md:grid-cols-2">
-          <Bidang label="Nama lengkap" id="nama"><input id="nama" className={masukan} value={f.nama} onChange={(e) => ubah("nama", e.target.value)} required /></Bidang>
-          <Bidang label="NIK (16 digit, boleh dikosongkan)" id="nik"><input id="nik" inputMode="numeric" maxLength={16} className={masukan} value={f.nik} onChange={(e) => ubah("nik", e.target.value.replace(/\D/g, ""))} /></Bidang>
-          <Bidang label="Tanggal lahir" id="lahir"><input id="lahir" type="date" className={masukan} value={f.tanggal_lahir} onChange={(e) => ubah("tanggal_lahir", e.target.value)} required /></Bidang>
-          <fieldset className="flex flex-col gap-1.5">
-            <legend className="mb-1.5 text-[13px] text-redup">Jenis kelamin</legend>
-            <div className="flex gap-2">
+      <JudulHalaman atas="Pendaftaran · No. RM dibuat otomatis" judul="Pasien" sorot="Baru" />
+
+      <Kartu label="1 · IDENTITAS">
+        <div className="grid gap-4 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <Bidang label="Nama lengkap *" id="nama"><input id="nama" className={masukan} value={f.nama} onChange={(e) => ubah("nama", e.target.value)} /></Bidang>
+          </div>
+          <fieldset className="md:col-span-4">
+            <legend className="mb-1.5 text-[13px] font-medium text-redup">Jenis kelamin *</legend>
+            <div className="grid h-11 grid-cols-2 gap-1 rounded-2xl border border-garis-kuat bg-isian p-1">
               {(["L", "P"] as const).map((j) => (
-                <label key={j} className={`flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full border ${f.jenis_kelamin === j ? "border-navy-900 bg-navy-900 text-white" : "border-baja-300 bg-white"}`}>
+                <label key={j} className={`flex cursor-pointer items-center justify-center rounded-xl text-sm font-medium ${f.jenis_kelamin === j ? "tombol-gradasi text-white" : "text-redup hover:text-tinta"}`}>
                   <input type="radio" name="jk" className="sr-only" checked={f.jenis_kelamin === j} onChange={() => ubah("jenis_kelamin", j)} />
                   {j === "L" ? "Laki-laki" : "Perempuan"}
                 </label>
               ))}
             </div>
           </fieldset>
-          <Bidang label="Penjamin" id="penjamin">
-            <select id="penjamin" className={masukan} value={f.penjamin} onChange={(e) => ubah("penjamin", e.target.value)}>
-              <option>BPJS</option><option>Umum</option><option>Asuransi lain</option>
-            </select>
-          </Bidang>
+          <div className="md:col-span-4">
+            <Bidang label="NIK (16 digit)" id="nik" petunjuk="Boleh dikosongkan">
+              <input id="nik" inputMode="numeric" maxLength={16} className={masukan} value={f.nik} onChange={(e) => ubah("nik", e.target.value.replace(/\D/g, ""))} />
+            </Bidang>
+          </div>
+          <div className="md:col-span-4">
+            <Bidang label="Tanggal lahir *" id="lahir"><input id="lahir" type="date" max={tanggalHariIni()} className={masukan} value={f.tanggal_lahir} onChange={(e) => ubah("tanggal_lahir", e.target.value)} /></Bidang>
+          </div>
+          <div className="md:col-span-4">
+            <Bidang label="Penjamin *" id="penjamin">
+              <select id="penjamin" className={masukan} value={f.penjamin} onChange={(e) => ubah("penjamin", e.target.value)}>
+                <option>BPJS</option><option>Umum</option><option>Asuransi lain</option>
+              </select>
+            </Bidang>
+          </div>
         </div>
       </Kartu>
-      <Kartu label="RIWAYAT KESEHATAN">
-        <div className="flex flex-wrap gap-4 text-[15px]">
-          <label className="flex items-center gap-2"><input type="checkbox" checked={riwayat.ht} onChange={(e) => setRiwayat({ ...riwayat, ht: e.target.checked })} /> Sudah terdiagnosis hipertensi</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={riwayat.dm} onChange={(e) => setRiwayat({ ...riwayat, dm: e.target.checked })} /> Sudah terdiagnosis diabetes</label>
+
+      <Kartu label="2 · RIWAYAT KESEHATAN">
+        <div className="grid gap-3 md:grid-cols-2">
+          {([["ht", "Sudah terdiagnosis hipertensi"], ["dm", "Sudah terdiagnosis diabetes"]] as const).map(([k, l]) => (
+            <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-[15px] ${riwayat[k] ? "border-purple-400/60 bg-purple-500/15" : "border-garis-kuat bg-isian"}`}>
+              <input type="checkbox" checked={riwayat[k]} onChange={(e) => setRiwayat({ ...riwayat, [k]: e.target.checked })} /> {l}
+            </label>
+          ))}
         </div>
-        <fieldset>
-          <legend className="mb-2 text-[13px] text-redup">Kondisi penyerta (memengaruhi pilihan obat)</legend>
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-[13px] font-medium text-redup">Kondisi penyerta <span className="font-normal">(memengaruhi pilihan obat)</span></legend>
           <div className="flex flex-wrap gap-2">
-            {Object.entries(KONDISI).map(([k, l]) => (
-              <label key={k} className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm ${kondisi.includes(k) ? "border-navy-900 bg-navy-900 text-white" : "border-baja-300 bg-white"}`}>
-                <input type="checkbox" className="sr-only" checked={kondisi.includes(k)} onChange={(e) => setKondisi(e.target.checked ? [...kondisi, k] : kondisi.filter((x) => x !== k))} />{l}
-              </label>
+            {pilihanKondisi.map(([k, l]) => (
+              <Pil key={k} aktif={kondisi.includes(k)} onClick={() => setKondisi(kondisi.includes(k) ? kondisi.filter((x) => x !== k) : [...kondisi, k])}>{l}</Pil>
             ))}
           </div>
         </fieldset>
+      </Kartu>
+
+      <Kartu label="3 · ALERGI OBAT">
         <div className="grid gap-4 md:grid-cols-2">
-          <Bidang label="Alergi obat (pilih)" id="alergi">
+          <Bidang label="Pilih dari daftar" id="alergi">
             <select id="alergi" className={masukan} value="" onChange={(e) => e.target.value && !alergi.includes(e.target.value) && setAlergi([...alergi, e.target.value])}>
               <option value="">Pilih alergi…</option>
               {OPSI_ALERGI.map((a) => <option key={a}>{a}</option>)}
             </select>
           </Bidang>
-          <Bidang label="Alergi lain (pisahkan dengan koma)" id="alergi-lain"><input id="alergi-lain" className={masukan} value={alergiLain} onChange={(e) => setAlergiLain(e.target.value)} placeholder="mis. udang, penisilin" /></Bidang>
+          <Bidang label="Alergi lain" id="alergi-lain" petunjuk="Pisahkan dengan koma">
+            <input id="alergi-lain" className={masukan} value={alergiLain} onChange={(e) => setAlergiLain(e.target.value)} placeholder="mis. udang, penisilin" />
+          </Bidang>
         </div>
-        {alergi.length > 0 && (
+        {alergi.length > 0 ? (
           <div className="flex flex-wrap gap-2">
-            {alergi.map((a) => <button type="button" key={a} onClick={() => setAlergi(alergi.filter((x) => x !== a))} aria-label={`Hapus alergi ${a}`}><Chip warna="merah">{a} ×</Chip></button>)}
+            {alergi.map((a) => (
+              <button type="button" key={a} onClick={() => setAlergi(alergi.filter((x) => x !== a))} aria-label={`Hapus alergi ${a}`}>
+                <Chip warna="merah">{a} ✕</Chip>
+              </button>
+            ))}
           </div>
-        )}
+        ) : <p className="text-sm text-redup">Belum ada alergi dipilih. Kosongkan bila tidak ada.</p>}
       </Kartu>
-      <Kartu label="PERSETUJUAN">
-        <label className="flex items-start gap-3 text-[15px] leading-relaxed">
+
+      <Kartu label="4 · PERSETUJUAN">
+        <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 text-[15px] leading-relaxed ${setuju ? "border-purple-400/60 bg-purple-500/15" : "border-garis-kuat bg-isian"}`}>
           <input type="checkbox" className="mt-1" checked={setuju} onChange={(e) => setSetuju(e.target.checked)} />
-          Pasien/keluarga telah menerima penjelasan dan menyetujui persetujuan umum (general consent) pelayanan serta penggunaan data rekam medis.
+          <span>Pasien/keluarga telah menerima penjelasan dan menyetujui <b>persetujuan umum (general consent)</b> pelayanan serta penggunaan data rekam medis. *</span>
         </label>
-        <label className="flex items-center gap-3 text-[15px]">
-          <input type="checkbox" checked={antre} onChange={(e) => setAntre(e.target.checked)} /> Langsung masukkan ke antrean hari ini
+        <label className="flex items-center gap-3 px-1 text-[15px]">
+          <input type="checkbox" checked={antre} onChange={(e) => setAntre(e.target.checked)} /> Langsung masukkan ke antrean hari ini dan buka pemeriksaan
         </label>
       </Kartu>
+
       {galat && <Peringatan warna="merah">{galat}</Peringatan>}
       <div className="flex flex-wrap gap-3">
         <button className={tombol.utama} disabled={proses}>{proses ? "Menyimpan…" : "Simpan pasien"}</button>

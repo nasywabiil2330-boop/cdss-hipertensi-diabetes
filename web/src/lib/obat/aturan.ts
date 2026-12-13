@@ -27,7 +27,7 @@ export const KELUHAN: string[] = data.keluhan;
 export const KELUHAN_BAHAYA = new Set<string>(data.keluhan_bahaya);
 export const KELUHAN_KLASIK_DM = new Set<string>(data.keluhan_klasik_dm);
 export const STRATEGI: Record<string, string[]> = data.strategi;
-export const OPSI_ALERGI: string[] = data.opsi_alergi;
+export const OPSI_ALERGI: string[] = [...new Set(data.opsi_alergi)];  // "Insulin" muncul sebagai golongan dan nama obat
 
 const golonganDasar = (o: Obat) => o.golongan.split(" (")[0];
 

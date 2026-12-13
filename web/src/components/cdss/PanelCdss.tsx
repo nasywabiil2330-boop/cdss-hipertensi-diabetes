@@ -13,29 +13,29 @@ export default function PanelCdss({ hasil, catatan, tanggapan, onTanggap, terkun
   onTanggap: (luaran: string, t: "diterima" | "diabaikan") => void; terkunci: boolean;
 }) {
   return (
-    <section aria-label="Saran CDSS" className="flex flex-col gap-5 rounded-2xl bg-navy-900 p-6 text-white">
-      <div className="text-xs tracking-[.08em] text-baja-300">/ CDSS · RISIKO BARU ± 6 TAHUN /</div>
+    <section aria-label="Saran CDSS" className="sorotan flex flex-col gap-5 rounded-3xl p-6 text-white">
+      <div className="text-[11px] font-semibold tracking-[.18em] text-purple-100/80">CDSS · RISIKO BARU ± 6 TAHUN</div>
       {hasil.map((h) => (
-        <div key={h.luaran} className="flex flex-col gap-2 border-b border-navy-800 pb-5 last:border-0 last:pb-0">
-          <div className="text-sm capitalize text-baja-100">{h.luaran}</div>
+        <div key={h.luaran} className="flex flex-col gap-2 border-b border-white/15 pb-5 last:border-0 last:pb-0">
+          <div className="text-sm font-semibold capitalize text-purple-50">{h.luaran}</div>
           {!h.dihitung ? (
-            <p className="text-sm text-baja-300">{h.pesan}</p>
+            <p className="text-sm text-purple-100/85">{h.pesan}</p>
           ) : (
             <>
-              <div className="text-5xl font-light leading-none tracking-tight">{persen(h.hasil.peluang)}</div>
-              <div className="h-1 bg-navy-800" aria-hidden="true">
-                <div className="h-full bg-waspada" style={{ width: `${Math.min(h.hasil.peluang * 100, 100)}%` }} />
+              <div className="text-5xl font-extrabold leading-none tracking-tight">{persen(h.hasil.peluang)}</div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+                <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-pink-400" style={{ width: `${Math.min(h.hasil.peluang * 100, 100)}%` }} />
               </div>
               <div className="text-[13px] text-amber-200">
                 {LABEL_KATEGORI[h.hasil.kategori]} · rata-rata populasi {persen(h.hasil.rataPopulasi)}
               </div>
-              <p className="text-sm leading-relaxed text-baja-100">{h.alasan.naik}{h.alasan.turun ? ` ${h.alasan.turun}` : ""}</p>
+              <p className="text-sm leading-relaxed text-purple-50/90">{h.alasan.naik}{h.alasan.turun ? ` ${h.alasan.turun}` : ""}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {(["diterima", "diabaikan"] as const).map((t) => (
                   <button key={t} type="button" disabled={terkunci} onClick={() => onTanggap(h.luaran, t)}
                     aria-pressed={tanggapan[h.luaran] === t}
                     className={`h-9 rounded-full px-4 text-sm disabled:opacity-60 ${tanggapan[h.luaran] === t
-                      ? "bg-baja-300 text-navy-950" : t === "diterima" ? "bg-white text-navy-900" : "border border-baja-300"}`}>
+                      ? "bg-white text-purple-900 font-semibold" : t === "diterima" ? "bg-white/15 ring-1 ring-white/30" : "border border-white/30"}`}>
                     {t === "diterima" ? "Terima saran" : "Abaikan"}
                   </button>
                 ))}
@@ -45,7 +45,7 @@ export default function PanelCdss({ hasil, catatan, tanggapan, onTanggap, terkun
         </div>
       ))}
       {catatan.map((c) => <p key={c} className="text-xs text-amber-200">{c}</p>)}
-      <p className="text-xs leading-relaxed text-baja-300">
+      <p className="text-xs leading-relaxed text-purple-100/75">
         Alat bantu keputusan, bukan diagnosis. Model dilatih pada data Framingham dan belum divalidasi pada pasien Indonesia.
       </p>
     </section>

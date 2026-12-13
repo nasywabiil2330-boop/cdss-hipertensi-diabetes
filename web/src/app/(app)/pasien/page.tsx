@@ -20,7 +20,7 @@ export default function DataPasien() {
 
   return (
     <>
-      <JudulHalaman judul="Data pasien" aksi={<Link href="/pasien/baru" className={tombol.utama}>+ Pasien baru</Link>} />
+      <JudulHalaman atas="Rekam medis" judul="Data" sorot="Pasien" aksi={<Link href="/pasien/baru" className={tombol.utama}>+ Pasien baru</Link>} />
       <Kartu>
         <label htmlFor="cari-pasien" className="sr-only">Cari pasien</label>
         <input id="cari-pasien" className={masukan} placeholder="Cari nama, No. RM, atau NIK" value={cari} onChange={(e) => setCari(e.target.value)} />

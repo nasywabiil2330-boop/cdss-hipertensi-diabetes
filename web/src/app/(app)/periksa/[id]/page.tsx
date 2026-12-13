@@ -12,7 +12,7 @@ import {
   resepKunjungan, risikoKunjungan, simpanKunjungan, simpanRisiko, tambahDiagnosis, tambahResep,
 } from "@/lib/data";
 import type { Diagnosis, Icd10, Kunjungan, Pasien, Resep } from "@/types/simrs";
-import { Bidang, Chip, Kartu, Kosong, Memuat, Peringatan, kotakTeks, masukan, tombol } from "@/components/ui";
+import { Bidang, Chip, Kartu, Kosong, Memuat, Peringatan, Pil, kotakTeks, masukan, tombol } from "@/components/ui";
 import { useProfil } from "@/components/KerangkaAplikasi";
 import KartuPasien from "@/components/pasien/KartuPasien";
 import PanelCdss from "@/components/cdss/PanelCdss";
@@ -137,23 +137,39 @@ export default function Pemeriksaan() {
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-5">
           <Kartu label="S · SUBJEKTIF" judul="Keluhan dan anamnesis">
-            <fieldset disabled={terkunci} className="flex flex-wrap gap-2">
-              <legend className="sr-only">Keluhan</legend>
-              {KELUHAN.map((k) => {
-                const on = f.keluhan.includes(k), bahaya = KELUHAN_BAHAYA.has(k);
-                return (
-                  <button key={k} type="button" aria-pressed={on} onClick={() => ubah({ keluhan: on ? f.keluhan.filter((x) => x !== k) : [...f.keluhan, k] })}
-                    className={`rounded-full border px-3 py-1.5 text-sm ${on ? (bahaya ? "border-red-700 bg-red-700 text-white" : "border-navy-900 bg-navy-900 text-white") : bahaya ? "border-red-300 bg-white text-red-800" : "border-baja-300 bg-white"}`}>
-                    {k}
-                  </button>
-                );
-              })}
-            </fieldset>
-            {klasikDm.length >= 2 && <Peringatan>Ada {klasikDm.length} gejala klasik diabetes ({klasikDm.join(", ").toLowerCase()}). Pertimbangkan pemeriksaan gula darah puasa atau HbA1c.</Peringatan>}
-            <Bidang label="Anamnesis" id="anamnesis">
-              <textarea id="anamnesis" disabled={terkunci} className={kotakTeks} value={f.anamnesis ?? ""} onChange={(e) => ubah({ anamnesis: e.target.value || null })}
-                placeholder="Keluhan utama, riwayat penyakit sekarang, riwayat pengobatan" />
+            <Bidang label="Keluhan utama dan riwayat penyakit sekarang" id="anamnesis">
+              <textarea id="anamnesis" disabled={terkunci} className={`${kotakTeks} min-h-32`} value={f.anamnesis ?? ""}
+                onChange={(e) => ubah({ anamnesis: e.target.value || null })}
+                placeholder="Tulis keluhan pasien dengan kata-kata sendiri, mis. sakit kepala tengkuk sejak 1 minggu, memberat pagi hari. Riwayat pengobatan: …" />
             </Bidang>
+            <details open={f.keluhan.length > 0} className="group rounded-2xl border border-garis bg-white/[0.03] px-4 py-3">
+              <summary className="cursor-pointer list-none text-sm font-medium text-redup marker:hidden">
+                <span className="mr-2 inline-block transition group-open:rotate-90">›</span>
+                Tandai gejala terkait <span className="font-normal">(opsional, untuk peringatan otomatis)</span>
+                {f.keluhan.length > 0 && <span className="ml-2 rounded-full bg-purple-500/30 px-2 py-0.5 text-xs text-white">{f.keluhan.length} dipilih</span>}
+              </summary>
+              <div className="mt-4 grid gap-4 md:grid-cols-[1fr_auto]">
+                <fieldset disabled={terkunci} className="flex flex-col gap-2">
+                  <legend className="mb-2 text-[11px] font-semibold tracking-[.16em] text-ungu">GEJALA UMUM</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {KELUHAN.filter((k) => !KELUHAN_BAHAYA.has(k)).map((k) => (
+                      <Pil key={k} aktif={f.keluhan.includes(k)} disabled={terkunci}
+                        onClick={() => ubah({ keluhan: f.keluhan.includes(k) ? f.keluhan.filter((x) => x !== k) : [...f.keluhan, k] })}>{k}</Pil>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset disabled={terkunci} className="flex flex-col gap-2 md:max-w-[260px]">
+                  <legend className="mb-2 text-[11px] font-semibold tracking-[.16em] text-rose-300">TANDA BAHAYA</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {KELUHAN.filter((k) => KELUHAN_BAHAYA.has(k)).map((k) => (
+                      <Pil key={k} bahaya aktif={f.keluhan.includes(k)} disabled={terkunci}
+                        onClick={() => ubah({ keluhan: f.keluhan.includes(k) ? f.keluhan.filter((x) => x !== k) : [...f.keluhan, k] })}>{k}</Pil>
+                    ))}
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+            {klasikDm.length >= 2 && <Peringatan>Ada {klasikDm.length} gejala klasik diabetes ({klasikDm.join(", ").toLowerCase()}). Pertimbangkan pemeriksaan gula darah puasa atau HbA1c.</Peringatan>}
           </Kartu>
 
           <Kartu label="O · OBJEKTIF" judul="Tanda vital dan pemeriksaan">
@@ -174,7 +190,7 @@ export default function Pemeriksaan() {
                 <div className="flex gap-2">
                   {[true, false].map((v) => (
                     <button key={String(v)} type="button" aria-pressed={f.merokok === v} onClick={() => ubah({ merokok: v })}
-                      className={`h-11 flex-1 rounded-full border text-sm ${f.merokok === v ? "border-navy-900 bg-navy-900 text-white" : "border-baja-300 bg-white"}`}>{v ? "Ya" : "Tidak"}</button>
+                      className={`h-11 flex-1 rounded-2xl border text-sm font-medium ${f.merokok === v ? "border-purple-400 bg-purple-500/35 text-white" : "border-garis-kuat bg-isian text-redup"}`}>{v ? "Ya" : "Tidak"}</button>
                   ))}
                 </div>
               </fieldset>
@@ -208,14 +224,14 @@ export default function Pemeriksaan() {
             onTanggap={(l, t) => setTanggapan({ ...tanggapan, [l]: t })} />
           <Kartu>
             <GrafikTren judul="Sistolik" satuan="mmHg" batas={140} titik={semuaTerukur.slice(-8).map((k) => ({ tanggal: k.tanggal, nilai: tdRata(k).sys! }))} />
-            {tren.map((t) => <p key={t} className="text-sm text-amber-900">⚠ {t}</p>)}
+            {tren.map((t) => <p key={t} className="text-sm text-amber-200">⚠ {t}</p>)}
           </Kartu>
         </aside>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-garis bg-white/95 px-5 py-4 backdrop-blur">
+      <div className="sticky bottom-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-garis bg-[#140e2b]/85 backdrop-blur-xl px-5 py-4 backdrop-blur">
         <div className="text-sm text-redup">
-          {status ? <span className={status.warna === "merah" ? "text-red-700" : "text-tinta"}>{status.pesan}</span>
+          {status ? <span className={status.warna === "merah" ? "text-rose-300" : "text-tinta"}>{status.pesan}</span>
             : terkunci ? "Koreksi hanya dalam 2×24 jam setelah ditandatangani (Permenkes 24/2022)." : "Belum disimpan."}
         </div>
         {!terkunci ? (

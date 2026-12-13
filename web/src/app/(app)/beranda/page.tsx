@@ -7,6 +7,7 @@ import type { KunjunganDenganPasien, Pasien, PenilaianRisiko } from "@/types/sim
 import { Chip, JudulHalaman, Kartu, Kosong, Memuat, tombol } from "@/components/ui";
 import { useProfil } from "@/components/KerangkaAplikasi";
 import { persen } from "@/lib/klinis";
+import { CheckCircle2, Clock, Stethoscope, Users } from "lucide-react";
 
 const STATUS = { menunggu: ["Menunggu", "oranye"], diperiksa: ["Diperiksa", "netral"], selesai: ["Selesai", "hijau"] } as const;
 
@@ -29,13 +30,13 @@ export default function Beranda() {
 
   return (
     <>
-      <JudulHalaman atas={tanggal} judul={`Halo, ${p.nama}`}
+      <JudulHalaman atas={tanggal} judul="Halo," sorot={`${p.nama}`}
         aksi={<Link href="/antrean" className={tombol.utama}>Buka antrean</Link>} />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[["Menunggu", hitung("menunggu")], ["Sedang diperiksa", hitung("diperiksa")], ["Selesai hari ini", hitung("selesai")], ["Pasien terdaftar", data.pasien.length]].map(([l, n]) => (
-          <div key={l} className="rounded-2xl border border-garis bg-white p-5">
-            <div className="text-sm text-redup">{l}</div>
-            <div className="text-4xl font-light">{n}</div>
+        {([["Menunggu", hitung("menunggu"), Clock], ["Sedang diperiksa", hitung("diperiksa"), Stethoscope], ["Selesai hari ini", hitung("selesai"), CheckCircle2], ["Pasien terdaftar", data.pasien.length, Users]] as const).map(([l, n, Ikon]) => (
+          <div key={l} className="kaca flex items-center gap-4 rounded-3xl p-5">
+            <span className="sorotan flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"><Ikon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
+            <div><div className="text-3xl font-extrabold leading-none">{n}</div><div className="mt-1 text-sm text-redup">{l}</div></div>
           </div>
         ))}
       </div>

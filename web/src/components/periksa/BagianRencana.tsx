@@ -10,7 +10,7 @@ import {
   OBAT, OPSI_ALERGI, SARAN_KONDISI, STATUS_VALIDASI, STRATEGI, alasanPilih, cekAlergi, hitungDosisAnak, pilihObat, type Obat,
 } from "@/lib/obat/aturan";
 import { usiaDari } from "@/lib/klinis";
-import { Bidang, Chip, Kartu, Peringatan, masukan, tombol } from "@/components/ui";
+import { Bidang, Chip, Kartu, Peringatan, Pil, masukan, tombol } from "@/components/ui";
 
 export const EDUKASI = ["Berhenti merokok", "Aktivitas fisik 150 menit/minggu", "Kurangi garam", "Atur pola makan",
   "Turunkan berat badan", "Minum obat teratur", "Pantau tekanan darah di rumah", "Pantau gula darah"];
@@ -62,25 +62,25 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
   return (
     <Kartu label="P · RENCANA" judul="Terapi dan tindak lanjut">
       {(adaHt || adaDm) ? (
-        <div className="flex flex-col gap-4 rounded-2xl bg-baja-50 p-4">
+        <div className="flex flex-col gap-4 rounded-2xl border border-purple-400/25 bg-purple-500/[0.07] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-sm font-medium">Rekomendasi obat {anak ? "anak" : "dewasa"}</div>
             <Chip warna="oranye">Data obat {STATUS_VALIDASI}</Chip>
           </div>
-          {pasien.kondisi.map((k) => SARAN_KONDISI[k] && <p key={k} className="text-sm text-amber-900">• {SARAN_KONDISI[k]}</p>)}
+          {pasien.kondisi.map((k) => SARAN_KONDISI[k] && <p key={k} className="text-sm text-amber-200">• {SARAN_KONDISI[k]}</p>)}
           {(["hipertensi", "diabetes"] as const).filter((l) => (l === "hipertensi" ? adaHt : adaDm)).map((l) => {
             const pil = pilihObat(OBAT[anak ? "anak" : "dewasa"][l], konteks, alergi, lain);
             return (
               <div key={l} className="flex flex-col gap-2">
-                <div className="text-xs tracking-[.08em] text-redup">{l.toUpperCase()}</div>
+                <div className="text-[11px] font-semibold tracking-[.16em] text-ungu">{l.toUpperCase()}</div>
                 <ul className="flex flex-col gap-1 text-sm text-redup">
                   {(STRATEGI[`${l}_${anak ? "anak" : "dewasa"}`] ?? []).map((s) => <li key={s}>• {tanpaTebal(s)}</li>)}
                 </ul>
                 <div className="grid gap-2 md:grid-cols-3">
-                  {pil.utama.map((o) => {
+                  {pil.utama.map((o, i) => {
                     const dAnak = anak ? hitungDosisAnak(o, f.berat_kg ?? 0, usia) : null;
                     return (
-                      <div key={o.nama} className="flex flex-col gap-1 rounded-xl border border-garis bg-white p-3 text-sm">
+                      <div key={`${o.nama}-${i}`} className="flex flex-col gap-1 rounded-2xl border border-garis bg-white/[0.04] p-4 text-sm">
                         <div className="font-medium">{o.nama} <span className="font-normal text-redup">· {o.golongan}</span></div>
                         <div>{anak ? (dAnak?.dosis ?? dAnak?.keterangan) : o.dosis}</div>
                         <div className="text-xs text-redup">{alasanPilih(o, konteks)} · {o.sumber}</div>
@@ -90,7 +90,7 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
                   })}
                 </div>
                 {pil.tidak.length > 0 && (
-                  <p className="text-xs text-red-800">Tidak disarankan: {pil.tidak.map((t) => `${t.obat.nama} (${t.alasan})`).join("; ")}</p>
+                  <p className="text-xs text-rose-200">Tidak disarankan: {pil.tidak.map((t) => `${t.obat.nama} (${t.alasan})`).join("; ")}</p>
                 )}
               </div>
             );
@@ -100,7 +100,7 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
         <p className="text-sm text-redup">Rekomendasi obat muncul setelah diagnosis hipertensi (I10–I15) atau diabetes (E10–E14) ditegakkan di bagian A, atau bila pasien punya riwayat terdiagnosis.</p>
       )}
 
-      <div className="text-xs tracking-[.08em] text-redup">RESEP</div>
+      <div className="text-[11px] font-semibold tracking-[.16em] text-ungu">RESEP</div>
       {resep.length === 0 ? <p className="text-sm text-redup">Belum ada obat diresepkan.</p> : (
         <ul className="flex flex-col divide-y divide-garis rounded-2xl border border-garis">
           {resep.map((r) => (
@@ -114,7 +114,7 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
       )}
       {aceArb && <Peringatan warna="merah">ACE-inhibitor dan ARB tidak boleh digabungkan (obat.py, strategi hipertensi dewasa).</Peringatan>}
       {!terkunci && (
-        <div className="grid gap-3 rounded-2xl border border-dashed border-baja-300 p-4 md:grid-cols-[2fr_2fr_1.5fr_1fr]">
+        <div className="grid gap-3 rounded-2xl border border-dashed border-garis-kuat p-4 md:grid-cols-[2fr_2fr_1.5fr_1fr]">
           <Bidang label="Nama obat" id="r-nama">
             <input id="r-nama" list="daftar-obat" className={masukan} value={baru.nama_obat} onChange={(e) => { setBaru({ ...baru, nama_obat: e.target.value }); setPaksa(false); }} />
             <datalist id="daftar-obat">{[...new Set(semuaObat.map((o) => o.nama))].map((n) => <option key={n} value={n} />)}</datalist>
@@ -129,14 +129,11 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
       )}
 
       <fieldset disabled={terkunci} className="flex flex-col gap-2">
-        <legend className="mb-2 text-xs tracking-[.08em] text-redup">EDUKASI</legend>
+        <legend className="mb-2 text-[11px] font-semibold tracking-[.16em] text-ungu">EDUKASI</legend>
         <div className="flex flex-wrap gap-2">
           {EDUKASI.map((e) => {
             const on = f.edukasi.includes(e);
-            return (
-              <button key={e} type="button" aria-pressed={on} onClick={() => ubah({ edukasi: on ? f.edukasi.filter((x) => x !== e) : [...f.edukasi, e] })}
-                className={`rounded-full border px-3 py-1.5 text-sm ${on ? "border-navy-900 bg-navy-900 text-white" : "border-baja-300 bg-white"}`}>{e}</button>
-            );
+            return <Pil key={e} aktif={on} disabled={terkunci} onClick={() => ubah({ edukasi: on ? f.edukasi.filter((x) => x !== e) : [...f.edukasi, e] })}>{e}</Pil>;
           })}
         </div>
       </fieldset>
