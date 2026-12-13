@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Activity, ClipboardList, HeartPulse, Pill, ShieldCheck, Users } from "lucide-react";
+import { Activity, ClipboardList, HeartPulse, Pill, ShieldCheck } from "lucide-react";
 import { masuk, modeDemo } from "@/lib/data";
 import { masukan } from "@/components/ui";
 
@@ -14,12 +14,6 @@ const FITUR = [
   { ikon: HeartPulse, judul: "Skor Risiko CDSS", isi: "Peluang hipertensi & diabetes baru, lengkap dengan alasannya." },
   { ikon: Pill, judul: "Resep & Dosis", isi: "Rekomendasi obat sesuai kondisi, dengan cek alergi otomatis." },
   { ikon: ShieldCheck, judul: "Sesuai Permenkes", isi: "Tanda tangan, kunci 2×24 jam, dan jejak audit (PMK 24/2022)." },
-];
-const ANGKA = [
-  { ikon: Users, nilai: "3.206", label: "Pasien kohort latih" },
-  { ikon: Activity, nilai: "9", label: "Faktor klinis" },
-  { ikon: HeartPulse, nilai: "2", label: "Penyakit dipantau" },
-  { ikon: ShieldCheck, nilai: "±6 th", label: "Rentang prediksi" },
 ];
 
 export default function Masuk() {
@@ -72,8 +66,8 @@ export default function Masuk() {
             <h2 className="text-2xl font-bold">Masuk</h2>
             <p className="text-sm text-redup">Khusus tenaga kesehatan terdaftar.</p>
           </div>
-          <label htmlFor="email" className="text-[13px] font-medium text-redup">Email</label>
-          <input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={masukan} />
+          <label htmlFor="email" className="text-[13px] font-medium text-redup">ID dokter atau email</label>
+          <input id="email" type="text" autoComplete="username" autoCapitalize="none" placeholder="mis. dokter" value={email} onChange={(e) => setEmail(e.target.value)} className={masukan} />
           <label htmlFor="sandi" className="text-[13px] font-medium text-redup">Kata sandi</label>
           <input id="sandi" type="password" autoComplete="current-password" value={sandi} onChange={(e) => setSandi(e.target.value)} className={masukan} />
           {galat && <p role="alert" className="text-sm text-rose-300">{galat}</p>}
@@ -99,14 +93,6 @@ export default function Masuk() {
               <span className="sorotan flex h-12 w-12 items-center justify-center rounded-2xl"><Ikon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
               <div className="text-lg font-bold">{judul}</div>
               <p className="text-sm leading-relaxed text-redup">{isi}</p>
-            </div>
-          ))}
-        </div>
-        <div className="kaca grid grid-cols-2 gap-4 rounded-3xl p-6 md:grid-cols-4">
-          {ANGKA.map(({ ikon: Ikon, nilai, label }) => (
-            <div key={label} className="flex items-center gap-3">
-              <Ikon size={28} strokeWidth={1.6} className="text-ungu" aria-hidden="true" />
-              <div><div className="text-2xl font-extrabold">{nilai}</div><div className="text-xs text-redup">{label}</div></div>
             </div>
           ))}
         </div>

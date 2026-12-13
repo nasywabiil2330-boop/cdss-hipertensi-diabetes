@@ -142,6 +142,16 @@ do $$ declare t text; begin
 end $$;
 
 -- ---------------------------------------------------------------------
+-- Izin dasar untuk pengguna yang sudah login. Proyek Supabase baru tidak lagi
+-- memberikannya otomatis; batasan baris tetap diatur RLS di bawah.
+-- ---------------------------------------------------------------------
+do $$ begin
+  execute 'grant usage on schema public to authenticated';
+  execute 'grant select, insert, update, delete on all tables in schema public to authenticated';
+  execute 'grant usage, select on all sequences in schema public to authenticated';
+exception when undefined_object then null; end $$;
+
+-- ---------------------------------------------------------------------
 -- Keamanan baris (RLS): hanya pengguna yang sudah login.
 -- Rekam medis tidak boleh dihapus (retensi minimal 25 tahun).
 -- ---------------------------------------------------------------------

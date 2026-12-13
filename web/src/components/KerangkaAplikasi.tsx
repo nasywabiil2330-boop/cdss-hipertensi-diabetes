@@ -24,7 +24,7 @@ export default function KerangkaAplikasi({ children }: { children: ReactNode }) 
   const [p, setP] = useState<Profil | null | undefined>(undefined);
 
   useEffect(() => {
-    ambilProfil().then((x) => { setP(x); if (!x) router.replace("/masuk"); });
+    ambilProfil().catch(() => null).then((x) => { setP(x); if (!x) router.replace("/masuk"); });
   }, [router]);
 
   if (!p) return <Memuat />;
