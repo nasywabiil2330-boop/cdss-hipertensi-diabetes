@@ -26,6 +26,9 @@ create table if not exists pasien (
   penjamin text not null default 'Umum' check (penjamin in ('BPJS','Umum','Asuransi lain')),
   alergi text,
   persetujuan_umum boolean not null default false,   -- general consent
+  riwayat_ht boolean not null default false,          -- sudah terdiagnosis hipertensi
+  riwayat_dm boolean not null default false,          -- sudah terdiagnosis diabetes
+  kondisi text[] not null default '{}',               -- kode kondisi penyerta (lihat obat.py KONDISI)
   dibuat_pada timestamptz not null default now()
 );
 
@@ -91,6 +94,20 @@ create table if not exists log_audit (
   tabel text not null, aksi text not null, baris_id text, data jsonb
 );
 
+
+-- ---------------------------------------------------------------------
+-- Penyesuaian untuk basis data yang dibuat dengan versi skema sebelumnya
+-- (aman dijalankan berulang)
+-- ---------------------------------------------------------------------
+alter table pasien add column if not exists riwayat_ht boolean not null default false;
+alter table pasien add column if not exists riwayat_dm boolean not null default false;
+alter table pasien add column if not exists kondisi text[] not null default '{}';
+alter table penilaian_risiko add column if not exists alasan text;
+create sequence if not exists no_rm_urut start 200;
+alter table pasien alter column no_rm set default 'RM-' || lpad(nextval('no_rm_urut')::text, 6, '0');
+do $$ begin execute 'grant usage, select on sequence no_rm_urut to authenticated';
+exception when undefined_object then null; end $$;
+
 -- ---------------------------------------------------------------------
 -- Aturan koreksi: catatan yang sudah ditandatangani hanya boleh diubah
 -- dalam 2 x 24 jam (Permenkes 24/2022 Pasal 30).
@@ -142,20 +159,13 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
--- ---------------------------------------------------------------------
--- Data awal (simulasi, bukan pasien nyata)
--- ---------------------------------------------------------------------
-insert into icd10 (kode, nama) values
-  ('I10', 'Hipertensi esensial (primer)'),
-  ('E11.9', 'Diabetes melitus tipe 2 tanpa komplikasi'),
-  ('R03.0', 'Tekanan darah meningkat tanpa diagnosis hipertensi'),
-  ('R73.9', 'Hiperglikemia, tidak spesifik'),
-  ('E66.9', 'Obesitas, tidak spesifik'),
-  ('Z72.0', 'Penggunaan tembakau'),
-  ('Z00.0', 'Pemeriksaan kesehatan umum')
-on conflict (kode) do nothing;
+-- Diagnosis, resep, dan penilaian risiko hanya boleh dihapus selama kunjungan belum ditandatangani
+do $$ declare t text; begin
+  foreach t in array array['diagnosis','resep','penilaian_risiko'] loop
+    execute format('drop policy if exists hapus_%1$s on %1$s', t);
+    execute format('create policy hapus_%1$s on %1$s for delete to authenticated using (
+      exists (select 1 from kunjungan k where k.id = kunjungan_id and k.ditandatangani_pada is null))', t);
+  end loop;
+end $$;
 
-insert into pasien (no_rm, nik, nama, jenis_kelamin, tanggal_lahir, penjamin, persetujuan_umum) values
-  ('RM-000123', null, 'Budi Santoso', 'L', '1974-03-02', 'BPJS', true),
-  ('RM-000124', null, 'Sari Wulandari', 'P', '1979-07-15', 'Umum', true)
-on conflict (no_rm) do nothing;
+-- Data awal (simulasi): jalankan supabase/data_awal.sql setelah berkas ini.

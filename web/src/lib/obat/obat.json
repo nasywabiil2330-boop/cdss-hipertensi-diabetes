@@ -1,0 +1,497 @@
+{
+ "status_validasi": "BELUM divalidasi dokter mitra",
+ "obat_dewasa": {
+  "hipertensi": [
+   {
+    "nama": "Kandesartan",
+    "golongan": "ARB",
+    "kelas": "RAAS",
+    "skor": 1.0,
+    "naik": [
+     "dm",
+     "pgk",
+     "pjk",
+     "gagal_jantung",
+     "stroke"
+    ],
+    "hindari": [
+     "hamil",
+     "hiperkalemia"
+    ],
+    "dosis": "8 mg 1x/hari",
+    "maks": "32 mg/hari",
+    "catatan": "Cek kalium & kreatinin 1-2 minggu setelah mulai.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Amlodipin",
+    "golongan": "CCB",
+    "kelas": "CCB",
+    "skor": 1.1,
+    "naik": [
+     "stroke"
+    ],
+    "hindari": [],
+    "dosis": "5 mg 1x/hari",
+    "maks": "10 mg/hari",
+    "catatan": "Lansia/rapuh mulai 2,5 mg. Efek samping edema tungkai.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Hidroklorotiazid (HCT)",
+    "golongan": "Diuretik tiazid",
+    "kelas": "Diuretik",
+    "skor": 2.0,
+    "naik": [],
+    "hindari": [
+     "gout",
+     "hamil"
+    ],
+    "sulfa": true,
+    "dosis": "12,5 mg 1x/hari pagi",
+    "maks": "25 mg/hari",
+    "catatan": "Pantau natrium, kalium, asam urat, gula darah.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Losartan",
+    "golongan": "ARB",
+    "kelas": "RAAS",
+    "skor": 2.2,
+    "naik": [
+     "gout"
+    ],
+    "hindari": [
+     "hamil",
+     "hiperkalemia"
+    ],
+    "dosis": "50 mg 1x/hari",
+    "maks": "100 mg/hari",
+    "catatan": "Efek urikosurik ringan. Cek kalium & kreatinin.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Lisinopril",
+    "golongan": "ACE-inhibitor",
+    "kelas": "RAAS",
+    "skor": 2.5,
+    "naik": [
+     "dm",
+     "pgk",
+     "pjk",
+     "gagal_jantung"
+    ],
+    "hindari": [
+     "hamil",
+     "hiperkalemia",
+     "angioedema"
+    ],
+    "dosis": "10 mg 1x/hari",
+    "maks": "40 mg/hari",
+    "catatan": "Mulai 5 mg bila gangguan ginjal/pakai diuretik. Batuk kering. Jangan dikombinasi dengan ARB.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Kaptopril",
+    "golongan": "ACE-inhibitor",
+    "kelas": "RAAS",
+    "skor": 3.5,
+    "naik": [],
+    "hindari": [
+     "hamil",
+     "hiperkalemia",
+     "angioedema"
+    ],
+    "dosis": "12,5-25 mg 2-3x/hari",
+    "maks": "150 mg/hari",
+    "catatan": "Masa kerja pendek; banyak tersedia di FKTP.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Bisoprolol",
+    "golongan": "Beta-bloker",
+    "kelas": "BB",
+    "skor": 4.0,
+    "naik": [
+     "pjk",
+     "gagal_jantung",
+     "pjk"
+    ],
+    "hindari": [
+     "asma"
+    ],
+    "dosis": "2,5-5 mg 1x/hari",
+    "maks": "10 mg/hari",
+    "catatan": "Bukan lini pertama kecuali ada PJK, gagal jantung, atau AF.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Spironolakton",
+    "golongan": "Antagonis mineralokortikoid",
+    "kelas": "MRA",
+    "skor": 5.0,
+    "naik": [
+     "gagal_jantung"
+    ],
+    "hindari": [
+     "hiperkalemia",
+     "pgk_berat",
+     "hamil"
+    ],
+    "dosis": "25 mg 1x/hari",
+    "maks": "50 mg/hari",
+    "catatan": "Tambahan pada hipertensi resisten. Pantau kalium.",
+    "sumber": "PERHI 2019"
+   },
+   {
+    "nama": "Nifedipin lepas lambat",
+    "golongan": "CCB",
+    "kelas": "CCB",
+    "skor": 6.0,
+    "naik": [
+     "hamil",
+     "hamil",
+     "hamil"
+    ],
+    "hindari": [],
+    "dosis": "30 mg 1x/hari",
+    "maks": "90 mg/hari",
+    "catatan": "Pilihan pada kehamilan. Jangan memakai sediaan kerja cepat.",
+    "sumber": "PERHI 2019; LABEL"
+   },
+   {
+    "nama": "Metildopa",
+    "golongan": "Agonis alfa-2 sentral",
+    "kelas": "Sentral",
+    "skor": 6.0,
+    "naik": [
+     "hamil",
+     "hamil",
+     "hamil"
+    ],
+    "hindari": [],
+    "dosis": "250 mg 2-3x/hari",
+    "maks": "3.000 mg/hari",
+    "catatan": "Pilihan pada kehamilan. Efek samping mengantuk.",
+    "sumber": "PERHI 2019; LABEL"
+   }
+  ],
+  "diabetes": [
+   {
+    "nama": "Metformin",
+    "golongan": "Biguanid",
+    "kelas": "Biguanid",
+    "skor": 1.0,
+    "naik": [],
+    "hindari": [
+     "pgk_berat"
+    ],
+    "dosis": "500 mg 1-2x/hari bersama makan",
+    "maks": "2.000-3.000 mg/hari",
+    "catatan": "Naikkan bertahap. eGFR 30-44: maks 1.000 mg/hari; eGFR < 30: kontraindikasi.",
+    "sumber": "PERKENI 2021; LABEL"
+   },
+   {
+    "nama": "Glimepirid",
+    "golongan": "Sulfonilurea",
+    "kelas": "SU",
+    "skor": 2.2,
+    "naik": [],
+    "hindari": [
+     "hamil"
+    ],
+    "sulfa": true,
+    "dosis": "1 mg 1x/hari sebelum makan pagi",
+    "maks": "8 mg/hari",
+    "catatan": "Risiko hipoglikemia, hati-hati pada lansia & gangguan ginjal.",
+    "sumber": "PERKENI 2021; LABEL"
+   },
+   {
+    "nama": "Empagliflozin",
+    "golongan": "SGLT2-inhibitor",
+    "kelas": "SGLT2",
+    "skor": 2.5,
+    "naik": [
+     "pjk",
+     "gagal_jantung",
+     "pgk"
+    ],
+    "hindari": [
+     "hamil"
+    ],
+    "dosis": "10 mg 1x/hari",
+    "maks": "25 mg/hari",
+    "catatan": "Melindungi jantung & ginjal. Risiko infeksi saluran kemih/genital.",
+    "sumber": "PERKENI 2021; LABEL"
+   },
+   {
+    "nama": "Gliklazid",
+    "golongan": "Sulfonilurea",
+    "kelas": "SU",
+    "skor": 2.6,
+    "naik": [],
+    "hindari": [
+     "hamil"
+    ],
+    "sulfa": true,
+    "dosis": "40-80 mg 1-2x/hari",
+    "maks": "320 mg/hari",
+    "catatan": "Risiko hipoglikemia.",
+    "sumber": "PERKENI 2021; LABEL"
+   },
+   {
+    "nama": "Akarbose",
+    "golongan": "Penghambat alfa-glukosidase",
+    "kelas": "AGI",
+    "skor": 3.0,
+    "naik": [],
+    "hindari": [
+     "hamil"
+    ],
+    "dosis": "50 mg 3x/hari saat suapan pertama",
+    "maks": "300 mg/hari",
+    "catatan": "Efek samping kembung/flatulen.",
+    "sumber": "PERKENI 2021; LABEL"
+   },
+   {
+    "nama": "Insulin basal",
+    "golongan": "Insulin",
+    "kelas": "Insulin",
+    "skor": 4.0,
+    "naik": [
+     "hamil",
+     "hamil",
+     "gds_sangat_tinggi",
+     "pgk_berat"
+    ],
+    "hindari": [],
+    "dosis": "10 unit atau 0,1-0,2 unit/kg malam hari",
+    "maks": "titrasi sesuai gula darah puasa",
+    "catatan": "Untuk gula darah sangat tinggi/gejala dekompensasi, kehamilan, atau PGK berat.",
+    "sumber": "PERKENI 2021"
+   }
+  ]
+ },
+ "obat_anak": {
+  "hipertensi": [
+   {
+    "nama": "Amlodipin",
+    "golongan": "CCB",
+    "kelas": "CCB",
+    "skor": 1.0,
+    "naik": [],
+    "hindari": [],
+    "usia_min": 6,
+    "mg_per_kg": null,
+    "dosis_tetap_mg": 2.5,
+    "maks_mg_hari": 5.0,
+    "frekuensi": "1x/hari",
+    "teks": "2,5-5 mg 1x/hari (usia 6-17 tahun)",
+    "sumber": "AAP 2017; LABEL"
+   },
+   {
+    "nama": "Lisinopril",
+    "golongan": "ACE-inhibitor",
+    "kelas": "RAAS",
+    "skor": 1.5,
+    "naik": [
+     "dm",
+     "pgk"
+    ],
+    "hindari": [
+     "hamil",
+     "hiperkalemia",
+     "angioedema"
+    ],
+    "usia_min": 6,
+    "mg_per_kg": 0.07,
+    "batas_awal_mg": 5.0,
+    "maks_mg_per_kg": 0.6,
+    "maks_mg_hari": 40.0,
+    "frekuensi": "1x/hari",
+    "teks": "awal 0,07 mg/kg (maks 5 mg); maks 0,6 mg/kg/hari (≤ 40 mg)",
+    "sumber": "AAP 2017; LABEL"
+   },
+   {
+    "nama": "Losartan",
+    "golongan": "ARB",
+    "kelas": "RAAS",
+    "skor": 1.6,
+    "naik": [
+     "dm",
+     "pgk"
+    ],
+    "hindari": [
+     "hamil",
+     "hiperkalemia"
+    ],
+    "usia_min": 6,
+    "mg_per_kg": 0.7,
+    "batas_awal_mg": 50.0,
+    "maks_mg_per_kg": 1.4,
+    "maks_mg_hari": 100.0,
+    "frekuensi": "1x/hari",
+    "teks": "awal 0,7 mg/kg (maks 50 mg); maks 1,4 mg/kg/hari (≤ 100 mg)",
+    "sumber": "AAP 2017; LABEL"
+   },
+   {
+    "nama": "Hidroklorotiazid (HCT)",
+    "golongan": "Diuretik tiazid",
+    "kelas": "Diuretik",
+    "skor": 2.0,
+    "naik": [],
+    "hindari": [
+     "gout"
+    ],
+    "sulfa": true,
+    "usia_min": 6,
+    "mg_per_kg": 1.0,
+    "batas_awal_mg": 25.0,
+    "maks_mg_per_kg": 2.0,
+    "maks_mg_hari": 37.5,
+    "frekuensi": "1x/hari",
+    "teks": "awal 1 mg/kg/hari; maks 2 mg/kg/hari (≤ 37,5 mg)",
+    "sumber": "AAP 2017"
+   }
+  ],
+  "diabetes": [
+   {
+    "nama": "Metformin",
+    "golongan": "Biguanid (DM tipe 2)",
+    "kelas": "Biguanid",
+    "skor": 1.0,
+    "naik": [],
+    "hindari": [
+     "pgk_berat"
+    ],
+    "usia_min": 10,
+    "mg_per_kg": null,
+    "dosis_tetap_mg": 500.0,
+    "maks_mg_hari": 2000.0,
+    "frekuensi": "1-2x/hari",
+    "teks": "500 mg 1-2x/hari, naik 500 mg tiap 1-2 minggu; maks 2.000 mg/hari",
+    "sumber": "ISPAD 2022; LABEL"
+   },
+   {
+    "nama": "Insulin",
+    "golongan": "Insulin (DM tipe 1 / tipe 2 berat)",
+    "kelas": "Insulin",
+    "skor": 1.5,
+    "naik": [
+     "gds_sangat_tinggi"
+    ],
+    "hindari": [],
+    "usia_min": 0,
+    "mg_per_kg": null,
+    "dosis_tetap_mg": null,
+    "maks_mg_hari": null,
+    "frekuensi": "-",
+    "teks": "Dosis individual oleh dokter spesialis anak.",
+    "sumber": "ISPAD 2022"
+   }
+  ]
+ },
+ "kondisi": {
+  "hamil": "Sedang hamil",
+  "pgk": "Gangguan ginjal (eGFR 30-59)",
+  "pgk_berat": "Gangguan ginjal berat (eGFR < 30)",
+  "pjk": "Penyakit jantung koroner",
+  "gagal_jantung": "Gagal jantung",
+  "stroke": "Riwayat stroke",
+  "asma": "Asma / PPOK",
+  "gout": "Asam urat / gout",
+  "hiperkalemia": "Riwayat kalium tinggi",
+  "angioedema": "Riwayat angioedema"
+ },
+ "saran_kondisi": {
+  "hamil": "ACE-inhibitor & ARB dilarang. Pilih nifedipin lepas lambat atau metildopa; DM dengan insulin. Rujuk Sp.OG.",
+  "pgk": "Utamakan ACE-inhibitor/ARB; pantau kreatinin & kalium. Metformin maks 1.000 mg/hari bila eGFR 30-44.",
+  "pgk_berat": "Metformin & spironolakton dilarang. Rujuk Sp.PD.",
+  "pjk": "Utamakan beta-bloker + ACE-inhibitor/ARB; untuk DM utamakan SGLT2-inhibitor.",
+  "gagal_jantung": "Utamakan ACE-inhibitor/ARB, beta-bloker, SGLT2-inhibitor. Rujuk Sp.JP.",
+  "stroke": "ACE-inhibitor/ARB + CCB atau diuretik; target tekanan darah lebih ketat.",
+  "asma": "Hindari beta-bloker.",
+  "gout": "Hindari diuretik tiazid; losartan bisa jadi pilihan.",
+  "hiperkalemia": "Hati-hati ACE-inhibitor, ARB, spironolakton.",
+  "angioedema": "ACE-inhibitor dilarang."
+ },
+ "keluhan": [
+  "Sakit kepala / tengkuk berat",
+  "Pusing",
+  "Penglihatan kabur",
+  "Sering haus",
+  "Sering buang air kecil",
+  "Sering lapar",
+  "Berat badan turun tanpa sebab",
+  "Kesemutan / kebas",
+  "Luka sulit sembuh",
+  "Mudah lelah",
+  "Nyeri dada",
+  "Sesak napas",
+  "Lemah separuh badan / bicara pelo"
+ ],
+ "keluhan_bahaya": [
+  "Lemah separuh badan / bicara pelo",
+  "Nyeri dada",
+  "Sesak napas"
+ ],
+ "keluhan_klasik_dm": [
+  "Berat badan turun tanpa sebab",
+  "Sering buang air kecil",
+  "Sering haus",
+  "Sering lapar"
+ ],
+ "strategi": {
+  "hipertensi_dewasa": [
+   "Gaya hidup untuk semua: kurangi garam, turunkan berat badan, aktif bergerak, berhenti merokok.",
+   "Umumnya mulai **2 obat** (ACE-inhibitor/ARB + CCB atau diuretik), sebaiknya pil tunggal.",
+   "Target < 140/90, idealnya < 130/80 mmHg bila dapat ditoleransi. Jangan gabungkan ACE-inhibitor dengan ARB."
+  ],
+  "diabetes_dewasa": [
+   "Edukasi, pengaturan makan, dan aktivitas fisik untuk semua.",
+   "Metformin lini pertama; tambah obat kedua bila target belum tercapai dalam 3 bulan.",
+   "Ada penyakit jantung/ginjal: utamakan SGLT2-inhibitor. Gula sangat tinggi dengan gejala: pertimbangkan insulin."
+  ],
+  "hipertensi_anak": [
+   "Usia < 13 tahun didiagnosis dengan **persentil** tekanan darah; usia ≥ 13 tahun bila ≥ 130/80 mmHg.",
+   "Mulai dari gaya hidup; obat bila tetap tinggi, bergejala, atau ada DM/penyakit ginjal.",
+   "Cari penyebab sekunder. **Rujuk dokter spesialis anak.**"
+  ],
+  "diabetes_anak": [
+   "Pada anak, DM tipe 1 lebih sering → insulin. **Rujuk dokter spesialis anak.**",
+   "DM tipe 2 pada remaja ≥ 10 tahun tanpa ketosis: metformin + gaya hidup."
+  ]
+ },
+ "opsi_alergi": [
+  "Sulfonamid (sulfa)",
+  "ACE-inhibitor",
+  "ARB",
+  "Agonis alfa-2 sentral",
+  "Antagonis mineralokortikoid",
+  "Beta-bloker",
+  "Biguanid",
+  "CCB",
+  "Diuretik tiazid",
+  "Insulin",
+  "Penghambat alfa-glukosidase",
+  "SGLT2-inhibitor",
+  "Sulfonilurea",
+  "Akarbose",
+  "Amlodipin",
+  "Bisoprolol",
+  "Empagliflozin",
+  "Gliklazid",
+  "Glimepirid",
+  "Hidroklorotiazid (HCT)",
+  "Insulin",
+  "Insulin basal",
+  "Kandesartan",
+  "Kaptopril",
+  "Lisinopril",
+  "Losartan",
+  "Metformin",
+  "Metildopa",
+  "Nifedipin lepas lambat",
+  "Spironolakton"
+ ]
+}

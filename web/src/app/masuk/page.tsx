@@ -1,11 +1,11 @@
 "use client";
 /**
  * Halaman masuk. Pemilik: Lead (autentikasi) + Wawa (tampilan, dari rancangan layar).
- * TODO Lead: sambungkan ke Supabase Auth dan cek peran di tabel tenaga_kesehatan.
+ * Login lewat Supabase Auth; akun harus terdaftar di tabel tenaga_kesehatan.
  */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import { masuk, modeDemo } from "@/lib/data";
 
 export default function Masuk() {
   const router = useRouter();
@@ -13,13 +13,17 @@ export default function Masuk() {
   const [sandi, setSandi] = useState("");
   const [galat, setGalat] = useState("");
 
+  const [proses, setProses] = useState(false);
+
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
-    setGalat("");
-    if (!supabase) { router.push("/dokter"); return; }          // mode demo tanpa Supabase
-    const { error } = await supabase.auth.signInWithPassword({ email, password: sandi });
-    if (error) setGalat("Email atau kata sandi salah.");
-    else router.push("/dokter");
+    setGalat(""); setProses(true);
+    try {
+      await masuk(email, sandi);
+      router.push("/beranda");
+    } catch (err) {
+      setGalat(err instanceof Error ? err.message : String(err)); setProses(false);
+    }
   }
 
   return (
@@ -40,8 +44,8 @@ export default function Masuk() {
             <input id="sandi" type="password" value={sandi} onChange={(e) => setSandi(e.target.value)}
               className="h-12 rounded-full border border-baja-300 bg-white px-5" />
             {galat && <p className="text-sm text-red-700">{galat}</p>}
-            <button className="mt-2 h-12 w-fit rounded-full bg-navy-900 px-7 text-white">Masuk</button>
-            {!supabase && <p className="text-xs text-redup">Mode demo: Supabase belum diatur, tombol Masuk langsung membuka halaman dokter.</p>}
+            <button disabled={proses} className="mt-2 h-12 w-fit rounded-full bg-navy-900 px-7 text-white disabled:opacity-60">{proses ? "Memeriksa…" : "Masuk"}</button>
+            {modeDemo && <p className="text-xs text-redup">Mode demo: Supabase belum diatur (web/.env.local kosong). Tombol Masuk langsung membuka aplikasi dengan data simulasi.</p>}
           </form>
         </div>
       </section>

@@ -14,6 +14,7 @@ berbeda dari versi lama, cek dokumentasi di `web/node_modules/next/dist/docs/` s
    tabel `icd10`, atau sumber resmi, dan tulis sumbernya di komentar.
 6. Jangan menulis kunci atau sandi ke berkas yang di-commit. Kunci ada di `web/.env.local`.
 7. Semua teks antarmuka dalam Bahasa Indonesia. Pakai token warna dari `globals.css`.
-8. Tampilan harus tetap jalan tanpa Supabase (pakai `web/src/lib/demo.ts` bila `supabase` bernilai null).
+8. Semua akses data lewat `web/src/lib/data/index.ts`, dan harus tetap jalan di mode demo tanpa Supabase
+   (`web/src/lib/data/lokal.ts`). Jangan memanggil `supabase` langsung dari halaman.
 9. Sebelum selesai, jalankan dari folder `web/`: `npm run lint` dan `npm run build`. Keduanya harus lulus.
 10. Akhiri dengan ringkasan singkat berkas yang diubah dan cara mengujinya.
