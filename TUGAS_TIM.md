@@ -27,66 +27,52 @@ Pakai asisten AI? Salin prompt peranmu dari [`TEAM_PROMPTS.md`](TEAM_PROMPTS.md)
   - Peringatan tanda bahaya (krisis hipertensi, gula ≥ 300 atau < 70)
   - Simpan draf, tanda tangan (wajib TD + diagnosis utama), terkunci setelah ditandatangani
 
-## Siapa mengerjakan apa (pengembangan)
+## Siapa mengerjakan apa
 
-Tugas di bawah adalah **target minimum**. Boleh menambah fitur di dalam folder milikmu.
+Tim: 4 orang. Batas pull request: **Kamis 17 Des malam**. Pameran Jumat 18 Des.
 
-| Peran | Nama | Cabang | Folder / berkas milikmu |
+| Nama | Peran | Cabang | Berkas milikmu |
 |---|---|---|---|
-| Rancangan & tampilan | Wawa | `desain-tampilan` | `web/src/app/globals.css`, `web/src/components/ui/`, `web/src/app/masuk/` |
-| Lead | _isi_ | `main` | `supabase/`, `web/src/lib/data/`, `web/src/lib/supabase.ts`, `web/src/types/`, `web/src/components/KerangkaAplikasi.tsx`, `web/src/app/(app)/beranda/`, halaman baru `web/src/app/(app)/audit/` |
-| Anggota 1 · Portal dokter | _isi_ | `portal-dokter` | `web/src/app/(app)/periksa/`, `web/src/app/(app)/pasien/[id]/`, `web/src/components/periksa/BagianDiagnosis.tsx`, `web/src/components/pasien/` |
-| Anggota 2 · Modul CDSS | _isi_ | `modul-cdss` | `web/src/lib/cdss/`, `web/src/components/cdss/`, `web/src/components/GrafikTren.tsx`, halaman baru `web/src/app/(app)/laporan-cdss/` |
-| Anggota 3 · Resep & dosis | _isi_ | `resep-dosis` | `web/src/lib/obat/`, `web/src/components/periksa/BagianRencana.tsx`, halaman baru `web/src/app/(app)/resep/` |
-| Anggota 4 · Pendaftaran & SATUSEHAT | _isi_ | `pendaftaran-satusehat` | `web/src/app/(app)/pasien/page.tsx`, `web/src/app/(app)/pasien/baru/`, `web/src/app/(app)/antrean/`, `web/src/app/api/satusehat/`, folder baru `web/src/lib/fhir/` |
-| ML & evaluasi | _isi_ | `ml-evaluasi` | `ml/`, `latih_model.py`, `MODEL_CARD.md`, `.github/workflows/` |
+| Wawa | Lead + rancangan tampilan | `main`, `desain-tampilan` | semua; memeriksa dan menggabungkan pull request |
+| Mia | ML & evaluasi | `ml-evaluasi` | `ml/`, `MODEL_CARD.md`, `requirements.txt` |
+| Rhenata | Edukasi & skenario demo | `edukasi-demo` | daftar `EDUKASI` di `web/src/components/periksa/BagianRencana.tsx`, `docs/SKENARIO_DEMO.md` |
+| Ica | Uji coba aplikasi | `uji-coba` | `docs/UJI_COBA.md`, `docs/tangkapan-layar/` |
 
-Berkas bersama (`supabase/schema.sql`, `web/src/types/simrs.ts`, `web/src/lib/data/index.ts`) hanya diubah Lead.
-Butuh kolom atau fungsi data baru? Tulis permintaannya ke Lead, atau tambahkan fungsi baru di bagian bawah
-`web/src/lib/data/index.ts` lewat pull request yang dicek Lead.
+Jangan mengubah berkas milik orang lain. Kalau menemukan masalah di bagian lain, tulis di GitHub
+(tab **Issues** → **New issue**).
 
-## Daftar tugas per peran
+## Daftar tugas
 
-### Rancangan & tampilan (Wawa)
-- [ ] Pilih gaya (navy Manrope atau gelap cyan Poppins) dan terapkan lewat token di `globals.css`
-- [ ] Pastikan semua halaman rapi di HP (lebar 390 px)
-- [ ] Tangkapan layar tiap halaman untuk laporan Bab 4 dan slide
+### Wawa · Lead + rancangan tampilan
+- [ ] Undang Mia, Rhenata, Ica sebagai kolaborator (Settings → Collaborators → Add people)
+- [ ] Deploy `web/` ke Vercel (Root Directory `web`, isi Environment Variables) untuk pameran
+- [ ] Periksa tampilan tiap halaman di HP (lebar 390 px)
+- [ ] Periksa dan gabungkan pull request anggota
 
-### Lead
-- [ ] Deploy `web/` ke Vercel (Root Directory `web`, isi Environment Variables)
-- [ ] Peran pengguna: perawat boleh mengisi tanda vital, hanya dokter yang boleh menandatangani
-- [ ] Halaman log audit (`/audit`): siapa mengubah apa dan kapan, dari tabel `log_audit`
-- [ ] Alur koreksi setelah 2×24 jam (permintaan koreksi + alasan)
+### Mia · ML & evaluasi
+Pelatihan yang kamu kerjakan kemarin belum tercatat di GitHub atas namamu, jadi tugas pertamamu adalah
+memasukkannya.
+- [ ] Masukkan berkas pelatihanmu (notebook/skrip dan catatan hasilnya) ke folder `ml/eksperimen_mia/`,
+      plus `ml/eksperimen_mia/CATATAN.md`: data apa yang dipakai, langkahnya, hasilnya, dan bedanya dengan
+      `latih_model.py` (kalau ada)
+- [ ] Tulis `MODEL_CARD.md` (1–2 halaman): tujuan model, data latih, cara evaluasi, hasil, batasan, siapa
+      yang boleh memakai. Angka ambil dari folder `hasil/` dan README bagian 6–9
+- [ ] Kunci versi pustaka di `requirements.txt` (contoh `xgboost==2.1.4`). Cek versimu dengan
+      `pip show xgboost scikit-learn shap`. Alasannya: hasil XGBoost berubah sedikit kalau versinya beda
 
-### Anggota 1 · Portal dokter
-- [ ] Cetak resume medis kunjungan (halaman siap cetak / PDF)
-- [ ] Ubah data pasien dari halaman profil (alergi, kondisi penyerta, riwayat)
-- [ ] Simpan draf otomatis setiap beberapa detik
-- [ ] Template anamnesis cepat (kontrol rutin, keluhan baru)
+### Rhenata · Edukasi & skenario demo
+- [ ] Lengkapi daftar edukasi pasien (`EDUKASI` di `web/src/components/periksa/BagianRencana.tsx`, baris 15).
+      Cukup mengubah teks di dalam tanda kutip. Contoh tambahan: batasi gula & minuman manis, tidur cukup,
+      kelola stres, cek kaki rutin (untuk diabetes). Kalau bisa, tanyakan daftarnya ke dr. Nazhif
+- [ ] Tulis `docs/SKENARIO_DEMO.md` untuk pameran: 2–3 cerita pasien (pakai pasien simulasi yang sudah ada),
+      apa yang diklik berurutan, dan kalimat penjelasan singkat untuk pengunjung
 
-### Anggota 2 · Modul CDSS
-- [ ] Halaman `/laporan-cdss`: jumlah skor per kategori, persentase saran diterima/diabaikan dokter
-- [ ] Grafik kontribusi faktor (batang) di panel CDSS
-- [ ] Grafik tren diastolik dan gula darah di halaman pemeriksaan
-- [ ] Filter daftar prioritas skrining di beranda (hipertensi/diabetes, 7/30 hari)
-
-### Anggota 3 · Resep & dosis
-- [ ] Halaman cetak e-resep (`/resep/[id kunjungan]`)
-- [ ] "Ulangi resep sebelumnya" dari kunjungan terakhir
-- [ ] Peringatan duplikasi kelas obat (dua obat kelas sama)
-- [ ] Uji perhitungan dosis anak dibanding `hitung_dosis_anak()` di `obat.py`
-
-### Anggota 4 · Pendaftaran & SATUSEHAT
-- [ ] `web/src/lib/fhir/`: ubah kunjungan menjadi Bundle FHIR R4 (Patient, Encounter, Observation TD, Condition ICD-10)
-- [ ] Tombol "Kirim ke SATUSEHAT (simulator)" di halaman pemeriksaan yang sudah ditandatangani
-- [ ] Nomor antrean dan tombol "Panggil"
-- [ ] Kartu pasien yang bisa dicetak
-
-### ML & evaluasi
-- [ ] Uji kesetaraan otomatis Python vs TypeScript + GitHub Actions
-- [ ] `MODEL_CARD.md`
-- [ ] Analisis ambang diabetes
-- [ ] Hilangkan peringatan SHAP `max_samples` di `app.py`
+### Ica · Uji coba aplikasi
+- [ ] Jalankan aplikasi (mode demo cukup), coba setiap halaman, catat hasilnya di `docs/UJI_COBA.md`
+      dalam tabel: No · Halaman · Yang dicoba · Hasil yang diharapkan · Hasil · Lulus/Gagal
+- [ ] Simpan tangkapan layar tiap halaman ke `docs/tangkapan-layar/` (nama berkas contoh `01-masuk.png`).
+      Dipakai untuk laporan Bab 4 dan poster
+- [ ] Setiap yang gagal, buat Issue di GitHub (judul singkat + tangkapan layar)
 
 ## Cara kerja dengan Git (supaya tercatat sebagai kontributor)
 
@@ -127,9 +113,9 @@ npm install
 npm run dev
 ```
 Buka http://localhost:3000. Tanpa `web/.env.local`, aplikasi berjalan dalam **mode demo** (data simulasi di browser).
-Untuk Supabase: buat `web/.env.local` berisi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+Untuk Supabase: buat `web/.env.local` berisi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 
-## Menyiapkan Supabase (sekali, oleh Lead)
+## Menyiapkan Supabase (sekali, oleh Wawa)
 
 Di Supabase > SQL Editor, jalankan berurutan (keduanya aman dijalankan ulang):
 1. isi `supabase/schema.sql`
