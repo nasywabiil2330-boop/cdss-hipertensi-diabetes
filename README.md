@@ -5,8 +5,7 @@ terdiagnosis hipertensi atau diabetes baru dalam ±6 tahun** dari riwayat kunjun
 halaman rekam medis elektronik bergaya SIMRS. Dokter tetap yang memutuskan; setiap saran bisa diterima atau
 diabaikan, dan pilihannya tercatat.
 
-Proyek kelompok MK Advanced Machine Learning, Teknologi Kedokteran, Fakultas Kedokteran dan Kesehatan (FKK) ITS,
-bersama dokter mitra dr. Muhammad Nazhif Haykal, M.Biomed.
+Proyek kelompok MK Advanced Machine Learning, Teknologi Kedokteran, Fakultas Kedokteran dan Kesehatan (FKK) ITS.
 
 > **Status:** prototipe akademik. Model dilatih pada data Framingham (Amerika Serikat) dan belum divalidasi pada
 > pasien Indonesia. Data obat belum divalidasi dokter mitra. Data pasien di aplikasi adalah data simulasi.
