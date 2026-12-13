@@ -5,8 +5,8 @@ berbeda dari versi lama, cek dokumentasi di `web/node_modules/next/dist/docs/` s
 
 1. Kerjakan hanya folder milik peran yang sedang dikerjakan (lihat `TUGAS_TIM.md`). Jangan mengubah
    berkas peran lain.
-2. Jangan mengubah `supabase/schema.sql` atau `web/src/types/simrs.ts` kecuali pengguna adalah Lead.
-   Kalau butuh kolom baru, tulis usulannya untuk Lead.
+2. Jangan mengubah `supabase/schema.sql` atau `web/src/types/simrs.ts` kecuali pengguna adalah Lead (Wawa).
+   Kalau butuh kolom baru, tulis usulannya untuk Wawa lewat Issue GitHub.
 3. Jangan mengubah `web/src/lib/cdss/model_cdss.json` dengan tangan. Kalau model berubah, jalankan
    `python ml/ekspor_model.py`.
 4. Jangan mengubah versi 1 (`app.py`, `latih_model.py`, `obat.py`) kecuali diminta secara jelas.
