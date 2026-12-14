@@ -13,7 +13,9 @@ import { usiaDari } from "@/lib/klinis";
 import { Bidang, Chip, Kartu, Peringatan, Pil, masukan, tombol } from "@/components/ui";
 
 export const EDUKASI = ["Berhenti merokok", "Aktivitas fisik 150 menit/minggu", "Kurangi garam", "Atur pola makan",
-  "Turunkan berat badan", "Minum obat teratur", "Pantau tekanan darah di rumah", "Pantau gula darah"];
+  "Turunkan berat badan", "Minum obat teratur", "Pantau tekanan darah di rumah", "Pantau gula darah",
+  "Batasi gula dan minuman manis", "Perbanyak sayur dan buah", "Hindari alkohol", "Tidur cukup",
+  "Kelola stres", "Periksa kaki setiap hari", "Kenali tanda gula darah rendah", "Kontrol sesuai jadwal"];
 
 const semuaObat = [...OBAT.dewasa.hipertensi, ...OBAT.dewasa.diabetes, ...OBAT.anak.hipertensi, ...OBAT.anak.diabetes];
 const cariObat = (nama: string) => semuaObat.find((o) => o.nama.toLowerCase() === nama.trim().toLowerCase());
