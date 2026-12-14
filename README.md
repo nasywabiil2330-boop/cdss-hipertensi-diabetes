@@ -396,8 +396,8 @@ paling unggul. Fitur dari kunjungan sebelumnya (rata-rata dan delta) menaikkan A
 Hanya 29 kasus diabetes di data uji, sehingga interval kepercayaannya lebar. Spesifisitas 0,40 berarti, untuk
 menangkap 24 dari 29 kasus, 378 dari 621 peserta ikut ditandai berisiko.
 
-Hasil XGBoost bisa berbeda sedikit (±0,02 AUC) bila dijalankan dengan versi pustaka `xgboost` yang lain.
-Hasil Logistic Regression dan Random Forest identik saat dijalankan ulang.
+Hasil Random Forest dan XGBoost bisa berbeda sedikit (±0,02 AUC) bila dijalankan dengan versi pustaka lain
+(lihat `ml/eksperimen_mia/CATATAN.md`). Hasil Logistic Regression, termasuk model yang dipakai aplikasi, identik.
 
 ### 8.3 Pilihan ambang (model terbaik tiap luaran, data uji)
 
