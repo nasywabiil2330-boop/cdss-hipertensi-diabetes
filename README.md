@@ -7,9 +7,8 @@ diabaikan, dan pilihannya tercatat.
 
 Proyek kelompok MK Advanced Machine Learning, Teknologi Kedokteran, Fakultas Kedokteran dan Kesehatan (FKK) ITS.
 
-> **Status:** prototipe akademik. Model dilatih pada data Framingham (Amerika Serikat) dan belum divalidasi pada
-> pasien Indonesia. Data pasien di aplikasi adalah data simulasi.
-> Bukan alat diagnosis.
+> **Status:** prototipe akademik. Model dilatih pada data Framingham (Amerika Serikat). Data pasien di aplikasi adalah
+> data simulasi. Bukan alat diagnosis.
 
 ## Daftar isi
 
@@ -512,8 +511,6 @@ Versi web memakai data yang sama (`ml/ekspor_obat.py` → `obat.json`). Hasil pe
 TypeScript sudah dibandingkan dengan `obat.py` pada 16 skenario pemilihan dan 24 skenario dosis, tanpa
 perbedaan.
 
-**Status: belum divalidasi dokter mitra.** Label ini tampil di aplikasi.
-
 ---
 
 ## 11. Kesesuaian dengan Permenkes 24/2022
@@ -532,15 +529,14 @@ perbedaan.
 ## 12. Keterbatasan
 
 - **Populasi berbeda.** Framingham adalah kohort Amerika Serikat yang dimulai 1948, mayoritas berkulit putih.
-  Model belum divalidasi pada pasien Indonesia; batas IMT orang Asia juga lebih rendah.
+  Hasilnya bisa berbeda pada pasien Indonesia; batas IMT orang Asia juga lebih rendah.
 - **Jarak waktu.** Data latih berjarak ±6 tahun antarperiode, sedangkan aplikasi memakai kunjungan berjarak
   pendek. Skor berarti risiko ±6 tahun ke depan, bukan risiko dalam waktu dekat.
 - **Diabetes.** Hanya 146 kasus, gula darah yang tersedia adalah gula sewaktu (tanpa HbA1c), dan spesifisitas
   rendah (0,40). Skor diabetes lebih tepat dipakai sebagai informasi pendamping, bukan peringatan otomatis.
 - **Kesetaraan.** Sensitivitas model hipertensi lebih rendah pada perempuan.
 - **Dataset ajar.** Data sudah dimodifikasi penyedia untuk kerahasiaan peserta.
-- **Prototipe.** Data obat belum divalidasi, data pasien adalah simulasi, dan login demo memakai kata sandi
-  sederhana.
+- **Prototipe.** Data pasien adalah simulasi dan login demo memakai kata sandi sederhana.
 
 Langkah lanjutan yang disarankan: validasi eksternal dengan data Indonesia (mis. Indonesian Family Life Survey
-atau data puskesmas dengan izin etik), validasi daftar obat oleh dokter mitra, dan uji kegunaan dengan dokter.
+atau data puskesmas dengan izin etik) dan uji kegunaan dengan dokter.
