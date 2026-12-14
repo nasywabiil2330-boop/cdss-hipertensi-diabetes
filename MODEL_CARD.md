@@ -120,8 +120,9 @@ setara (0,782 vs 0,785, IK tumpang tindih), dan rumusnya bisa dihitung persis di
   (378 dari 621 peserta uji ditandai berisiko). Lebih tepat sebagai informasi pendamping.
 - **Kesetaraan:** sensitivitas hipertensi lebih rendah pada perempuan.
 - **Dataset ajar:** sudah dimodifikasi penyedia demi kerahasiaan, tidak untuk kesimpulan klinis.
-- **Reprodusibilitas:** hasil XGBoost bisa berbeda ±0,02 AUC antar versi `xgboost`; versi pustaka dikunci di
-  `requirements.txt`. LR dan RF identik saat dijalankan ulang.
+- **Reprodusibilitas:** hasil Random Forest dan XGBoost bisa berbeda sedikit (±0,02 AUC) antar lingkungan
+  (lihat `ml/eksperimen_mia/CATATAN.md`); versi pustaka dikunci di `requirements.txt`. Hasil LR, termasuk
+  model aplikasi, identik saat dijalankan ulang.
 
 **Langkah lanjutan:** validasi eksternal dengan data Indonesia (mis. IFLS atau data puskesmas dengan izin etik)
 dan uji kegunaan dengan dokter.

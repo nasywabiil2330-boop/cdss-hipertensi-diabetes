@@ -1,12 +1,14 @@
-# Versi dikunci sesuai lingkungan training Mia (Google Colab, Desember 2026).
+# Versi dikunci. scikit-learn, pandas, dan numpy harus sama dengan versi yang dipakai saat membuat
+# model_cdss.joblib (scikit-learn 1.9.1, pandas 3.x); versi lebih lama gagal membuka berkas model.
+# Versi lain mengikuti lingkungan training Mia (Google Colab, Desember 2026).
 # Butuh Python 3.12 atau lebih baru (shap 0.54.1 dan xgboost 3.4.1 tidak mendukung Python 3.11).
 # Hasil XGBoost bisa berbeda sedikit (±0,02 AUC) bila versi xgboost berbeda, jadi jangan diubah sembarangan.
 streamlit==1.68.0
 shap==0.54.1
-pandas==2.2.3
-numpy==2.4.6
+pandas==3.0.5
+numpy==2.5.3
 matplotlib==3.10.0
 altair==6.3.0
 joblib==1.6.0
-scikit-learn==1.6.1
+scikit-learn==1.9.1
 xgboost==3.4.1
