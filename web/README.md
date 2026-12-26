@@ -1,6 +1,6 @@
 # Versi 2 · SIMRS dokter (Next.js + Supabase)
 
-Lihat `../TUGAS_TIM.md` untuk pembagian tugas dan cara menjalankan.
+Cara menjalankan dan menyiapkan Supabase ada di `../README.md` bagian 4.
 
 | Berkas | Isi |
 |---|---|

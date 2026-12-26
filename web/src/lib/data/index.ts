@@ -34,7 +34,7 @@ export async function masuk(idAtauEmail: string, sandi: string): Promise<void> {
     await supabase.auth.signOut();
     throw new Error(`Login berhasil, tetapi data tenaga kesehatan tidak bisa dibaca (${e instanceof Error ? e.message : e}). Jalankan ulang supabase/schema.sql.`);
   }
-  if (!p) { await supabase.auth.signOut(); throw new Error("Akun belum terdaftar di tabel tenaga_kesehatan. Tambahkan lewat SQL Editor (lihat TUGAS_TIM.md)."); }
+  if (!p) { await supabase.auth.signOut(); throw new Error("Akun belum terdaftar di tabel tenaga_kesehatan. Tambahkan lewat SQL Editor dengan supabase/tambah_dokter.sql."); }
 }
 export async function keluar() { if (supabase) await supabase.auth.signOut(); }
 export async function profil(): Promise<Profil | null> {
