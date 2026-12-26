@@ -376,7 +376,7 @@ Sumber: `hasil/4_hasil_16_kombinasi.csv`, `hasil/5_*.csv`, `hasil/6_*.csv`, dan 
 | Lengkap, nilai dan delta | Random Forest | 0,827 | 0,787 (0,729–0,839) | 0,762 | 0,661 |
 | Inti, nilai dan delta | Logistic Regression | 0,825 | 0,777 (0,715–0,829) | 0,798 | 0,623 |
 | Lengkap, nilai dan delta | Logistic Regression | 0,823 | 0,781 (0,718–0,835) | 0,821 | 0,611 |
-| Inti, nilai dan delta | XGBoost | 0,811 | 0,784 (0,723–0,836) | 0,810 | 0,584 |
+| Inti, nilai dan delta | XGBoost | 0,810 | 0,778 (0,717–0,832) | 0,798 | 0,584 |
 | **Inti, nilai terakhir** | **Logistic Regression (dipakai aplikasi)** | **0,807** | **0,782 (0,723–0,837)** | 0,869 | 0,529 |
 
 Interval kepercayaan AUC uji keempat algoritma saling tumpang tindih, jadi tidak ada algoritma yang jelas
@@ -395,19 +395,20 @@ paling unggul. Fitur dari kunjungan sebelumnya (rata-rata dan delta) menaikkan A
 Hanya 29 kasus diabetes di data uji, sehingga interval kepercayaannya lebar. Spesifisitas 0,40 berarti, untuk
 menangkap 24 dari 29 kasus, 378 dari 621 peserta ikut ditandai berisiko.
 
-Semua angka di folder `hasil/` dihasilkan dengan versi pustaka di `requirements.txt`. Hasil XGBoost dapat
-bergeser sekitar 0,02 AUC bila dijalankan dengan versi `xgboost` lain; hasil Logistic Regression, termasuk model
-yang dipakai aplikasi, tidak berubah.
+Semua angka di folder `hasil/` dihasilkan di Windows dengan versi pustaka di `requirements.txt`. Hasil XGBoost
+dapat sedikit berbeda (hingga sekitar 0,02 AUC) bila dijalankan di sistem operasi lain (misalnya Linux atau Google
+Colab) atau dengan versi `xgboost` lain. Hasil Logistic Regression dan Random Forest, termasuk model yang dipakai
+aplikasi, tidak berubah.
 
 **Rata-rata atau selisih?** Kelompok "nilai dan delta" berisi dua jenis tambahan sekaligus. Untuk memisahkannya,
 `ml/pisah_rata_delta.py` menghitung AUC OOF hipertensi untuk tiap jenis (hasil: `hasil/8_pisah_rata_delta.csv`):
 
 | Kelompok fitur | LR | RF | XGBoost | Rata-rata kenaikan |
 |---|---|---|---|---|
-| A. Inti saja | 0,807 | 0,792 | 0,787 | acuan |
-| B. Inti + rata-rata saja | 0,827 | 0,828 | 0,817 | +0,028 |
-| C. Inti + delta saja | 0,825 | 0,818 | 0,802 | +0,020 |
-| D. Inti + keduanya | 0,825 | 0,827 | 0,811 | +0,026 |
+| A. Inti saja | 0,807 | 0,792 | 0,789 | acuan |
+| B. Inti + rata-rata saja | 0,827 | 0,828 | 0,816 | +0,028 |
+| C. Inti + delta saja | 0,825 | 0,818 | 0,802 | +0,019 |
+| D. Inti + keduanya | 0,825 | 0,827 | 0,810 | +0,025 |
 
 Rata-rata dua kunjungan menyumbang lebih besar daripada selisihnya.
 
