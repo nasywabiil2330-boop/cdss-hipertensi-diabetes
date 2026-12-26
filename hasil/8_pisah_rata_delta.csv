@@ -1,0 +1,5 @@
+Kelompok fitur,Logistic Regression,Random Forest,XGBoost,Rata-rata kenaikan
+A. Inti saja,0.807,0.792,0.787,
+B. Inti + rata-rata saja,0.827,0.828,0.817,0.028
+C. Inti + delta saja,0.825,0.818,0.802,0.02
+D. Inti + keduanya,0.825,0.827,0.811,0.026
