@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Activity } from "lucide-react";
 import { daftarAkun } from "@/lib/data";
+
+/** dibaca halaman masuk untuk menampilkan pesan berhasil dan mengisi email */
+const KUNCI_BARU_DAFTAR = "cdss_baru_daftar";
 import { masukan } from "@/components/ui";
 
 export default function DaftarAkun() {
@@ -26,7 +29,8 @@ export default function DaftarAkun() {
     try {
       const { perluKonfirmasi } = await daftarAkun({ nama, email, sandi, sip });
       if (perluKonfirmasi) { setCekEmail(true); setProses(false); return; }
-      router.push("/beranda");
+      try { sessionStorage.setItem(KUNCI_BARU_DAFTAR, email.trim()); } catch { /* abaikan */ }
+      router.push("/masuk");
     } catch (err) {
       setGalat(err instanceof Error ? err.message : String(err)); setProses(false);
     }

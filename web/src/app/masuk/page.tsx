@@ -12,20 +12,29 @@ import { masuk } from "@/lib/data";
 import { masukan } from "@/components/ui";
 import { KUNCI_PANDUAN } from "@/components/panduan/PanduanIntro";
 
+const KUNCI_BARU_DAFTAR = "cdss_baru_daftar";
+
 const PanduanIntro = dynamic(() => import("@/components/panduan/PanduanIntro"), { ssr: false });
 
 /** Panduan tampil bila belum pernah dilihat di peramban ini, atau bila alamat memuat ?panduan=1. */
 function perluPanduan() {
   try {
     if (new URLSearchParams(window.location.search).get("panduan") === "1") return true;
+    if (sessionStorage.getItem(KUNCI_BARU_DAFTAR)) return false;
     return localStorage.getItem(KUNCI_PANDUAN) !== "1";
   } catch { return false; }
+}
+/** email akun yang baru saja didaftarkan (kosong bila tidak ada) */
+function emailBaruDaftar() {
+  try { return sessionStorage.getItem(KUNCI_BARU_DAFTAR) ?? ""; } catch { return ""; }
 }
 const langganan = () => () => {};
 
 export default function Masuk() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const emailBaru = useSyncExternalStore(langganan, emailBaruDaftar, () => "");
+  const [isianEmail, setEmail] = useState<string | null>(null);
+  const email = isianEmail ?? emailBaru;
   const [sandi, setSandi] = useState("");
   const [galat, setGalat] = useState("");
   const [proses, setProses] = useState(false);
@@ -40,6 +49,7 @@ export default function Masuk() {
     setGalat(""); setProses(true);
     try {
       await masuk(email, sandi);
+      try { sessionStorage.removeItem(KUNCI_BARU_DAFTAR); } catch { /* abaikan */ }
       router.push("/beranda");
     } catch (err) {
       setGalat(err instanceof Error ? err.message : String(err)); setProses(false);
@@ -76,10 +86,15 @@ export default function Masuk() {
             <h2 className="text-2xl font-bold">Masuk</h2>
             <p className="text-sm text-redup">Khusus tenaga kesehatan terdaftar.</p>
           </div>
-          <label htmlFor="email" className="text-[13px] font-medium text-redup">ID dokter atau email</label>
-          <input id="email" type="text" autoComplete="username" autoCapitalize="none" placeholder="mis. dokter" value={email} onChange={(e) => setEmail(e.target.value)} className={masukan} />
+          {emailBaru && (
+            <p role="status" className="rounded-2xl bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200 ring-1 ring-emerald-300/30">
+              Akun berhasil dibuat. Silakan masuk.
+            </p>
+          )}
+          <label htmlFor="email" className="text-[13px] font-medium text-redup">Email</label>
+          <input id="email" type="email" required autoComplete="email" autoCapitalize="none" placeholder="nama@email.com" value={email} onChange={(e) => setEmail(e.target.value)} className={masukan} />
           <label htmlFor="sandi" className="text-[13px] font-medium text-redup">Kata sandi</label>
-          <input id="sandi" type="password" autoComplete="current-password" value={sandi} onChange={(e) => setSandi(e.target.value)} className={masukan} />
+          <input id="sandi" type="password" required autoComplete="current-password" value={sandi} onChange={(e) => setSandi(e.target.value)} className={masukan} />
           {galat && <p role="alert" className="text-sm text-rose-300">{galat}</p>}
           <button disabled={proses} className="tombol-gradasi mt-2 h-12 rounded-full text-[15px] font-semibold text-white shadow-lg shadow-purple-900/40 disabled:opacity-60">
             {proses ? "Memeriksa…" : "Masuk →"}

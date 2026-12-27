@@ -66,10 +66,10 @@ export async function daftarAkun(d: { nama: string; email: string; sandi: string
     throw new Error(error.message);
   }
   if (!data.session) return { perluKonfirmasi: true };
-  if (!(await profil())) {
-    await supabase.auth.signOut();
-    throw new Error("Akun dibuat, tetapi data tenaga kesehatan belum terbentuk. Minta admin menjalankan supabase/daftar_akun.sql.");
-  }
+  const p = await profil();
+  // keluar lagi: dokter masuk sendiri lewat halaman masuk
+  await supabase.auth.signOut();
+  if (!p) throw new Error("Akun dibuat, tetapi data tenaga kesehatan belum terbentuk. Minta admin menjalankan supabase/daftar_akun.sql.");
   return { perluKonfirmasi: false };
 }
 
