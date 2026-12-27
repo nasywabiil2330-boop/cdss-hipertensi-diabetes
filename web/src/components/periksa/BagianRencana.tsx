@@ -7,10 +7,10 @@
 import { useState } from "react";
 import type { Diagnosis, Kunjungan, Pasien, Resep } from "@/types/simrs";
 import {
-  OBAT, OPSI_ALERGI, SARAN_KONDISI, STATUS_VALIDASI, STRATEGI, alasanPilih, cekAlergi, hitungDosisAnak, pilihObat, type Obat,
+  OBAT, OPSI_ALERGI, SARAN_KONDISI, STRATEGI, alasanPilih, cekAlergi, hitungDosisAnak, pilihObat, type Obat,
 } from "@/lib/obat/aturan";
 import { usiaDari } from "@/lib/klinis";
-import { Bidang, Chip, Kartu, Peringatan, Pil, masukan, tombol } from "@/components/ui";
+import { Bidang, Kartu, Peringatan, Pil, masukan, tombol } from "@/components/ui";
 
 export const EDUKASI = ["Berhenti merokok", "Aktivitas fisik 150 menit/minggu", "Kurangi garam", "Atur pola makan",
   "Turunkan berat badan", "Minum obat teratur", "Pantau tekanan darah di rumah", "Pantau gula darah",
@@ -67,7 +67,6 @@ export default function BagianRencana({ pasien, f, ubah, diagnosis, resep, onTam
         <div className="flex flex-col gap-4 rounded-2xl border border-purple-400/25 bg-purple-500/[0.07] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-sm font-medium">Rekomendasi obat {anak ? "anak" : "dewasa"}</div>
-            <Chip warna="oranye">Data obat {STATUS_VALIDASI}</Chip>
           </div>
           {pasien.kondisi.map((k) => SARAN_KONDISI[k] && <p key={k} className="text-sm text-amber-200">• {SARAN_KONDISI[k]}</p>)}
           {(["hipertensi", "diabetes"] as const).filter((l) => (l === "hipertensi" ? adaHt : adaDm)).map((l) => {
