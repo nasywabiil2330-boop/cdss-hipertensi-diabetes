@@ -7,10 +7,11 @@ Panduan menjalankan demo untuk pengunjung pameran (± 3–5 menit per pengunjung
 
 | No | Langkah |
 |---|---|
-| 1 | Jalankan aplikasi: dari folder `web`, ketik `npm run dev`, lalu buka `localhost:3000` di Chrome. |
-| 2 | Masuk dengan ID `dokter`. |
-| 3 | Klik **Kembalikan data demo** di menu kiri bawah supaya data kembali bersih. Ulangi setiap kali data sudah berantakan setelah banyak pengunjung. |
-| 4 | Perbesar tampilan browser (Ctrl + tombol +) supaya tulisan terbaca dari jauh. |
+| 1 | Jalankan aplikasi: dari folder `web`, ketik `npm run dev`, lalu buka `localhost:3000/masuk` di Chrome. |
+| 2 | Panduan singkat muncul saat pertama dibuka. Untuk menunjukkannya lagi ke pengunjung, buka `localhost:3000/masuk?panduan=1` atau klik **Lihat panduan penggunaan**. |
+| 3 | Masuk dengan email dan kata sandi akun dokter. Mode demo (tanpa `web/.env.local`): email apa saja dengan format benar, mis. `dokter@cdss.local`, dan kata sandi bebas. Belum punya akun di mode Supabase: klik **Daftar**. |
+| 4 | Kembalikan data ke kondisi awal sebelum pameran dan setiap kali data sudah berantakan. Mode demo: tekan `F12` → tab **Application** → **Local Storage** → `http://localhost:3000` → hapus kunci `cdss-demo-v2` → muat ulang halaman (`F5`). Mode Supabase: kunjungan yang sudah dibuat tidak terhapus otomatis (menjalankan ulang `supabase/data_awal.sql` hanya mengisi ulang data pasien), jadi untuk pameran lebih aman memakai mode demo. |
+| 5 | Perbesar tampilan browser (Ctrl + tombol +) supaya tulisan terbaca dari jauh. |
 
 ## Pembukaan (untuk semua pengunjung)
 
