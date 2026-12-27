@@ -3,18 +3,24 @@
  * Halaman masuk. Pemilik: Lead (autentikasi) + Wawa (tampilan).
  * Login lewat Supabase Auth; akun harus terdaftar di tabel tenaga_kesehatan.
  */
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { Activity, ClipboardList, HeartPulse, Pill, ShieldCheck } from "lucide-react";
-import { masuk, modeDemo } from "@/lib/data";
+import { Activity } from "lucide-react";
+import { masuk } from "@/lib/data";
 import { masukan } from "@/components/ui";
+import { KUNCI_PANDUAN } from "@/components/panduan/PanduanIntro";
 
-const FITUR = [
-  { ikon: ClipboardList, judul: "Rekam Medis SOAP", isi: "Subjektif, objektif, asesmen ICD-10, dan rencana dalam satu layar." },
-  { ikon: HeartPulse, judul: "Skor Risiko CDSS", isi: "Peluang hipertensi & diabetes baru, lengkap dengan alasannya." },
-  { ikon: Pill, judul: "Resep & Dosis", isi: "Rekomendasi obat sesuai kondisi, dengan cek alergi otomatis." },
-  { ikon: ShieldCheck, judul: "Sesuai Permenkes", isi: "Tanda tangan, kunci 2×24 jam, dan jejak audit (PMK 24/2022)." },
-];
+const PanduanIntro = dynamic(() => import("@/components/panduan/PanduanIntro"), { ssr: false });
+
+/** Panduan tampil bila belum pernah dilihat di peramban ini, atau bila alamat memuat ?panduan=1. */
+function perluPanduan() {
+  try {
+    if (new URLSearchParams(window.location.search).get("panduan") === "1") return true;
+    return localStorage.getItem(KUNCI_PANDUAN) !== "1";
+  } catch { return false; }
+}
+const langganan = () => () => {};
 
 export default function Masuk() {
   const router = useRouter();
@@ -22,6 +28,11 @@ export default function Masuk() {
   const [sandi, setSandi] = useState("");
   const [galat, setGalat] = useState("");
   const [proses, setProses] = useState(false);
+  const awalPanduan = useSyncExternalStore(langganan, perluPanduan, () => false);
+  const [panduan, setPanduan] = useState<boolean | null>(null);
+  const tampilPanduan = panduan ?? awalPanduan;
+  const [panduanKeluar, setPanduanKeluar] = useState(false);
+  const loginTersembunyi = tampilPanduan && !panduanKeluar;
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -35,7 +46,9 @@ export default function Masuk() {
   }
 
   return (
-    <main className="relative mx-auto flex min-h-screen max-w-[1240px] flex-col gap-14 overflow-hidden px-6 py-8 md:px-10">
+    <>
+    {tampilPanduan && <PanduanIntro onKeluar={() => { setPanduan(true); setPanduanKeluar(true); }} onSelesai={() => setPanduan(false)} />}
+    <main className={`relative mx-auto flex min-h-screen max-w-[1240px] flex-col justify-between gap-10 overflow-hidden px-6 py-8 transition-[opacity,transform] delay-[650ms] duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] md:px-10 ${loginTersembunyi ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"}`}>
       {/* cahaya dekoratif */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-purple-500/30 blur-[100px]" />
       <div aria-hidden="true" className="pointer-events-none absolute right-40 top-72 h-[260px] w-[260px] rounded-full bg-pink-500/25 blur-[90px]" />
@@ -45,14 +58,10 @@ export default function Masuk() {
           <span className="tombol-gradasi flex h-10 w-10 items-center justify-center rounded-xl"><Activity size={22} strokeWidth={2} aria-hidden="true" /></span>
           CDSS <span className="teks-gradasi">PTM</span>
         </div>
-        <span className="hidden rounded-full border border-garis-kuat px-4 py-1.5 text-xs font-semibold tracking-[.16em] text-redup md:inline">SIMRS · RAWAT JALAN</span>
       </header>
 
       <section className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-6">
-          <span className="w-fit rounded-full border border-garis-kuat bg-white/5 px-4 py-1.5 text-[11px] font-semibold tracking-[.2em] text-ungu">
-            CLINICAL · DECISION · SUPPORT
-          </span>
           <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight md:text-[64px]">
             Peringatan Dini<br /><span className="teks-gradasi">Hipertensi &amp; Diabetes.</span>
           </h1>
@@ -74,30 +83,14 @@ export default function Masuk() {
           <button disabled={proses} className="tombol-gradasi mt-2 h-12 rounded-full text-[15px] font-semibold text-white shadow-lg shadow-purple-900/40 disabled:opacity-60">
             {proses ? "Memeriksa…" : "Masuk →"}
           </button>
-          {modeDemo && (
-            <p className="rounded-2xl bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-100 ring-1 ring-amber-300/30">
-              Mode demo: Supabase belum tersambung (web/.env.local belum terbaca). Tombol Masuk membuka aplikasi dengan data simulasi.
-            </p>
-          )}
+          <button type="button" onClick={() => { setPanduanKeluar(false); setPanduan(true); }} className="text-sm font-semibold text-ungu underline-offset-4 hover:underline">
+            Lihat panduan penggunaan
+          </button>
         </form>
       </section>
 
-      <section className="relative flex flex-col gap-6">
-        <div>
-          <div className="text-[11px] font-semibold tracking-[.2em] text-ungu">FITUR UTAMA</div>
-          <h2 className="text-3xl font-extrabold">Apa yang <span className="teks-gradasi">Kami Bantu</span></h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FITUR.map(({ ikon: Ikon, judul, isi }) => (
-            <div key={judul} className="kaca flex flex-col gap-3 rounded-3xl p-6">
-              <span className="sorotan flex h-12 w-12 items-center justify-center rounded-2xl"><Ikon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
-              <div className="text-lg font-bold">{judul}</div>
-              <p className="text-sm leading-relaxed text-redup">{isi}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <footer className="relative pb-4 text-xs text-redup">Prototipe tugas Advanced Machine Learning · Teknologi Kedokteran ITS. Alat bantu keputusan, bukan alat diagnosis.</footer>
+      <footer className="relative pb-2 text-xs text-redup">Alat bantu keputusan, bukan alat diagnosis.</footer>
     </main>
+    </>
   );
 }

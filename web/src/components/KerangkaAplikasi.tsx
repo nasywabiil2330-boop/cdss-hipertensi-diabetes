@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Activity, ClipboardList, Home, LogOut, UserPlus, Users } from "lucide-react";
-import { aturUlangDemo, keluar, modeDemo, profil as ambilProfil } from "@/lib/data";
+import { keluar, profil as ambilProfil } from "@/lib/data";
 import type { Profil } from "@/types/simrs";
 import { Memuat } from "@/components/ui";
 
@@ -46,14 +46,6 @@ export default function KerangkaAplikasi({ children }: { children: ReactNode }) 
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-3 border-t border-garis pt-4">
-            {modeDemo && (
-              <div className="rounded-2xl bg-amber-400/10 p-3 text-xs leading-relaxed text-amber-100 ring-1 ring-amber-300/30">
-                Mode demo: data tersimpan di browser ini saja.
-                <button type="button" className="mt-2 block underline" onClick={() => { aturUlangDemo(); location.reload(); }}>
-                  Kembalikan data demo
-                </button>
-              </div>
-            )}
             <div className="px-2">
               <div className="text-sm font-medium">{p.nama}</div>
               <div className="text-xs capitalize text-redup">{p.peran}</div>

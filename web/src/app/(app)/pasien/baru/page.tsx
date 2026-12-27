@@ -51,7 +51,7 @@ export default function PasienBaru() {
 
   return (
     <form onSubmit={kirim} className="flex flex-col gap-6">
-      <JudulHalaman atas="Pendaftaran · No. RM dibuat otomatis" judul="Pasien" sorot="Baru" />
+      <JudulHalaman atas="Pendaftaran" judul="Pasien" sorot="Baru" />
 
       <Kartu label="1 · IDENTITAS">
         <div className="grid gap-4 md:grid-cols-12">

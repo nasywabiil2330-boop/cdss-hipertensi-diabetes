@@ -67,7 +67,6 @@ export default function Beranda() {
               ))}
             </ul>
           )}
-          <p className="text-xs text-redup">Diambil dari skor yang tersimpan saat pemeriksaan.</p>
         </Kartu>
       </div>
     </>

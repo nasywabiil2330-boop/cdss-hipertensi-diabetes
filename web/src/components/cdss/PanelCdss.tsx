@@ -46,7 +46,7 @@ export default function PanelCdss({ hasil, catatan, tanggapan, onTanggap, terkun
       ))}
       {catatan.map((c) => <p key={c} className="text-xs text-amber-200">{c}</p>)}
       <p className="text-xs leading-relaxed text-purple-100/75">
-        Alat bantu keputusan, bukan diagnosis. Model dilatih pada data Framingham dan belum divalidasi pada pasien Indonesia.
+        Alat bantu keputusan, bukan diagnosis.
       </p>
     </section>
   );
