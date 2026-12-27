@@ -35,11 +35,12 @@ Ada dua versi aplikasi yang memakai model yang sama.
 |---|---|---|
 | `latih_model.py` | Seluruh pelatihan: kohort, fitur, 16 kombinasi model, ambang, SHAP, kalibrasi → `model_cdss.joblib` dan folder `hasil/` | Python, scikit-learn, XGBoost, SHAP |
 | `app.py`, `obat.py` | **Versi 1**: aplikasi CDSS sederhana | Streamlit |
-| `web/` | **Versi 2**: SIMRS rawat jalan (login, pendaftaran, antrean, pemeriksaan SOAP, CDSS, e-resep) | Next.js 16, React 19, Tailwind 4 |
+| `web/` | **Versi 2**: SIMRS rawat jalan (panduan 3D, masuk & daftar akun, pendaftaran pasien, antrean, pemeriksaan SOAP, CDSS, e-resep, hak akses per dokter) | Next.js 16, React 19, Tailwind 4, Three.js |
 | `supabase/` | Basis data versi 2: tabel, aturan keamanan, jejak audit, data awal simulasi | Supabase (PostgreSQL) |
 | `ml/` | Ekspor model dan data obat ke JSON untuk versi 2, pembuat data simulasi | Python |
 | `hasil/` | Tabel dan grafik hasil pelatihan | CSV, PNG |
 | `frmgham2.csv` | Dataset latih (lihat [bagian 6](#6-dataset)) | CSV |
+| `docs/` | Hasil uji coba versi 2 beserta tangkapan layarnya | Markdown, PNG |
 
 ```
 cdss-hipertensi-diabetes/
@@ -48,6 +49,7 @@ cdss-hipertensi-diabetes/
 ├── app.py, obat.py         versi 1 (Streamlit) + basis pengetahuan obat
 ├── frmgham2.csv            dataset Framingham
 ├── hasil/                  tabel & grafik evaluasi
+├── docs/                   hasil uji coba versi 2
 ├── ml/
 │   ├── ekspor_model.py     model_cdss.joblib -> web/src/lib/cdss/model_cdss.json
 │   ├── ekspor_obat.py      obat.py           -> web/src/lib/obat/obat.json
@@ -63,7 +65,7 @@ cdss-hipertensi-diabetes/
         ├── app/(app)/      beranda, antrean, pasien, pasien/baru, pasien/[id], periksa/[id]
         ├── app/masuk/      halaman masuk (dengan panduan 3D untuk dokter)
         ├── app/daftar-akun/ halaman daftar akun dokter
-        ├── components/     komponen tampilan, panel CDSS, bagian SOAP
+        ├── components/     komponen tampilan, panel CDSS, bagian SOAP, panduan 3D
         ├── lib/cdss/       mesin risiko (TypeScript), fitur, alasan skor
         ├── lib/obat/       data & aturan obat
         ├── lib/data/       akses data (Supabase atau mode demo)
@@ -117,12 +119,13 @@ Skor risiko dihitung langsung di browser dari `model_cdss.json`, tanpa server Py
 
 ```mermaid
 flowchart TD
-    A["Masuk sebagai dokter"] --> B{"Pasien sudah terdaftar?"}
+    A0["Buka aplikasi<br/>panduan singkat saat pertama kali, bisa dilewati"] --> A["Masuk dengan email & kata sandi<br/>dokter baru: Daftar akun"]
+    A --> B{"Pasien sudah terdaftar?"}
     B -- Belum --> C["Pasien baru<br/>identitas · NIK · penjamin · alergi<br/>kondisi penyerta · persetujuan umum"]
     B -- Sudah --> D["Antrean hari ini<br/>cari nama / No. RM"]
     C --> E["Kunjungan masuk antrean<br/>status: menunggu"]
     D --> E
-    E --> F["Pemeriksaan<br/>status: diperiksa"]
+    E --> F["Pemeriksaan<br/>status: diperiksa<br/>dokter yang membuka = dokter pemeriksa<br/>dokter lain hanya bisa melihat"]
     F --> S["S · keluhan & anamnesis<br/>gejala terkait opsional"]
     S --> O["O · TD 2×, nadi, suhu, napas, SpO₂<br/>gula darah, BB/TB, merokok"]
     O --> R{"Tanda bahaya?<br/>TD ≥ 180/120 · gula ≥ 300 atau &lt; 70<br/>nyeri dada, sesak, lemah separuh badan"}
@@ -147,6 +150,8 @@ flowchart TD
 
 | Halaman | Yang bisa dilakukan |
 |---|---|
+| **Masuk & panduan** | Panduan 3D enam langkah saat pertama membuka aplikasi (bisa dilewati, dibuka lagi lewat **Lihat panduan penggunaan**); masuk dengan email dan kata sandi |
+| **Daftar akun** | Dokter membuat akun sendiri (nama, email, No. SIP, kata sandi), lalu diarahkan kembali ke halaman masuk |
 | **Beranda** | Jumlah pasien menunggu, sedang diperiksa, dan selesai; antrean hari ini; daftar prioritas skrining dari CDSS |
 | **Pasien baru** | No. RM otomatis, NIK 16 digit, penjamin, alergi obat, kondisi penyerta, riwayat hipertensi/diabetes, persetujuan umum |
 | **Antrean hari ini** | Tambah pasien lama ke antrean, status menunggu → diperiksa → selesai |
@@ -154,6 +159,7 @@ flowchart TD
 | **Pemeriksaan (SOAP)** | S: keluhan ditulis bebas + gejala opsional · O: tanda vital, peringatan ukur ulang TD · A: diagnosis ICD-10 · P: rekomendasi obat, e-resep dengan cek alergi, edukasi, kontrol, rujukan |
 | **Panel CDSS** | Peluang hipertensi & diabetes baru, kategori, alasan dalam kalimat, tombol terima/abaikan yang tersimpan |
 | **Tanda tangan** | Wajib ada TD dan diagnosis utama; setelah ditandatangani catatan hanya bisa dibaca |
+| **Hak akses** | Semua dokter bisa melihat rekam medis; hanya dokter pemeriksa yang bisa mengubah dan menandatangani kunjungannya, dokter lain melihatnya dalam mode hanya baca |
 
 ---
 
@@ -191,7 +197,9 @@ npm run dev
 Buka http://localhost:3000. Untuk berhenti: **Ctrl + C** di terminal.
 
 **Mode demo.** Tanpa berkas `web/.env.local`, aplikasi langsung bisa dipakai dengan data simulasi yang
-tersimpan di browser. Tombol **Masuk** menerima isian apa pun.
+tersimpan di browser. Masuk dengan email berformat apa saja (mis. `dokter@cdss.local`) dan kata sandi bebas.
+Untuk mengembalikan data demo ke kondisi awal: **F12 → Application → Local Storage → http://localhost:3000** →
+hapus kunci `cdss-demo-v2` → muat ulang halaman (**F5**).
 
 **Tersambung ke Supabase.** Buat berkas `web/.env.local` berisi:
 
@@ -204,19 +212,21 @@ Ambil dari Supabase → tombol **Connect** → **App Frameworks** → **Next.js*
 setiap kali berkas ini diubah. Jangan pernah memakai kunci *secret* / *service_role* di berkas ini, dan jangan
 commit `.env.local`.
 
+**Login tiba-tiba gagal?** Proyek Supabase gratis otomatis dijeda bila lama tidak dipakai. Buka dashboard
+Supabase → **Resume project**, tunggu sampai statusnya aktif (beberapa menit), lalu coba lagi.
+
 ### 4.4 Menyiapkan Supabase (sekali, oleh Lead)
 
 | No | Langkah |
 |---|---|
 | 1 | Buat proyek di https://supabase.com (region Singapore). |
-| 2 | **SQL Editor** → tempel isi `supabase/schema.sql` → **Run** → **Run and enable RLS**. |
+| 2 | **SQL Editor** → tempel isi `supabase/schema.sql` → **Run** → **Run and enable RLS**. Skema ini sudah mencakup daftar akun mandiri dan hak akses per dokter. |
 | 3 | Tempel isi `supabase/data_awal.sql` → **Run** (5 pasien simulasi, 8 kunjungan masing-masing, 2 antrean hari ini). |
-| 4 | **Authentication → Users → Add user → Create new user**. Email `dokter@cdss.local`, kata sandi minimal 6 karakter, centang **Auto Confirm User**. |
-| 5 | Tempel isi `supabase/tambah_dokter.sql` (sesuaikan email & nama) → **Run**. |
-| 6 | Login di aplikasi dengan email `dokter@cdss.local` dan kata sandinya. |
-| 7 | Agar dokter bisa membuat akun sendiri lewat menu **Daftar**: tempel isi `supabase/daftar_akun.sql` → **Run** (sudah termasuk di `schema.sql` versi terbaru). Untuk prototipe, matikan **Authentication → Sign In / Providers → Email → Confirm email** agar akun baru bisa langsung dipakai tanpa konfirmasi email. |
-| 8 | Hak akses per dokter: tempel isi `supabase/hak_akses.sql` → **Run** (sudah termasuk di `schema.sql` versi terbaru). Semua dokter bisa melihat seluruh rekam medis; kunjungan, diagnosis, resep, dan skor risiko hanya bisa diubah dan ditandatangani oleh dokter yang memeriksa. Dokter lain melihatnya dalam mode hanya baca. |
+| 4 | **Authentication → Sign In / Providers → Email** → matikan **Confirm email** → **Save**, agar akun baru langsung bisa dipakai tanpa konfirmasi email. |
+| 5 | Buat akun dokter lewat menu **Daftar** di aplikasi. Cara manual: **Authentication → Users → Add user → Create new user** (centang **Auto Confirm User**), lalu jalankan `supabase/tambah_dokter.sql` (sesuaikan email & nama). |
+| 6 | Login di aplikasi dengan email dan kata sandi akun tersebut. |
 
+Proyek yang dibuat dengan skema versi lama: jalankan juga `supabase/daftar_akun.sql` dan `supabase/hak_akses.sql`.
 Semua berkas SQL aman dijalankan berulang.
 
 ### 4.5 Versi 1 · Streamlit
@@ -260,6 +270,7 @@ Tabel pemisahan rata-rata dan delta: `python ml/pisah_rata_delta.py`. Bila `obat
 | 8 | Pemeriksaan · A | Ketik kode/nama diagnosis (mis. `I10`) → klik hasilnya. |
 | 9 | Pemeriksaan · P | Bila diagnosis HT/DM: **Pakai di resep** → isi aturan pakai → **+ Tambah ke resep**. Pilih edukasi, kontrol, rujukan. |
 | 10 | Bawah layar | **Simpan draf**, atau **Selesai & tanda tangani** lalu klik sekali lagi untuk konfirmasi. |
+| 11 | Kunjungan dokter lain | Terbuka dalam mode hanya baca, dengan nama dokter pemeriksanya. |
 
 ---
 
@@ -539,7 +550,7 @@ perbedaan.
 | Isi minimum: identitas, pemeriksaan, diagnosis, pengobatan, rencana tindak lanjut, nama & tanda tangan tenaga kesehatan | Form SOAP + tanda tangan dengan nama dan waktu |
 | Data pendaftaran: No. RM, nama, NIK | No. RM otomatis, NIK 16 digit |
 | Koreksi maksimal 2×24 jam setelah ditandatangani | Dipaksa trigger basis data (`supabase/schema.sql`) |
-| Kerahasiaan & hak akses | Login Supabase, Row Level Security, jejak audit otomatis (`log_audit`) |
+| Kerahasiaan & hak akses (Pasal 29–30: hak melihat, input, dan perbaikan data) | Login Supabase; Row Level Security: semua dokter melihat, hanya dokter pemeriksa yang mengisi, mengubah, dan menandatangani (`supabase/hak_akses.sql`); jejak audit otomatis (`log_audit`) |
 | Retensi minimal 25 tahun | Rekam medis tidak bisa dihapus; diagnosis/resep hanya bisa dihapus sebelum tanda tangan |
 | Interoperabilitas dengan platform pemerintah (SATUSEHAT) | Jembatan FHIR R4 mode simulator (`web/src/app/api/satusehat/`) |
 
@@ -555,7 +566,9 @@ perbedaan.
   rendah (0,40). Skor diabetes lebih tepat dipakai sebagai informasi pendamping, bukan peringatan otomatis.
 - **Kesetaraan.** Sensitivitas model hipertensi lebih rendah pada perempuan.
 - **Dataset ajar.** Data sudah dimodifikasi penyedia untuk kerahasiaan peserta.
-- **Prototipe.** Data pasien adalah simulasi dan login demo memakai kata sandi sederhana.
+- **Prototipe.** Data pasien adalah simulasi, dan di mode demo kata sandi tidak diperiksa.
+- **Pendaftaran akun terbuka.** Siapa pun yang membuka web bisa mendaftar sebagai dokter. Di fasyankes sungguhan,
+  akun baru perlu disetujui admin dan peran (dokter, perawat, pendaftaran) perlu dibedakan.
 
 Langkah lanjutan yang disarankan: validasi eksternal dengan data Indonesia (mis. Indonesian Family Life Survey
 atau data puskesmas dengan izin etik) dan uji kegunaan dengan dokter.
