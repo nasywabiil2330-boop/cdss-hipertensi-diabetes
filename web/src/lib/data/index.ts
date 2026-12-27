@@ -135,7 +135,15 @@ export async function daftarkanKunjungan(pasienId: string): Promise<Kunjungan> {
 }
 export async function simpanKunjungan(id: string, patch: Partial<Kunjungan>) {
   if (!supabase) { Object.assign(db().kunjungan.find((k) => k.id === id)!, patch); simpan(); return; }
-  cek(await supabase.from("kunjungan").update(patch).eq("id", id).select());
+  const baris = cek(await supabase.from("kunjungan").update(patch).eq("id", id).select()) as unknown[] | null;
+  if (!baris?.length) throw new Error("Kunjungan ini diperiksa dokter lain; Anda hanya bisa melihat.");
+}
+
+/** Nama tenaga kesehatan (untuk menampilkan dokter pemeriksa sebuah kunjungan). */
+export async function namaTenagaKesehatan(id: string): Promise<string | null> {
+  if (!supabase) return null;
+  const d = cek(await supabase.from("tenaga_kesehatan").select("nama").eq("id", id).maybeSingle()) as { nama: string } | null;
+  return d?.nama ?? null;
 }
 export async function antrean(tanggal = tanggalHariIni()): Promise<KunjunganDenganPasien[]> {
   if (!supabase) {

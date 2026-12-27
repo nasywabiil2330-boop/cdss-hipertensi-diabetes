@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ambilKunjungan, diagnosisKunjungan, hapusDiagnosis, hapusResep, kunjunganPasien, modeDemo,
+  ambilKunjungan, diagnosisKunjungan, hapusDiagnosis, hapusResep, kunjunganPasien, modeDemo, namaTenagaKesehatan,
   resepKunjungan, risikoKunjungan, simpanKunjungan, simpanRisiko, tambahDiagnosis, tambahResep,
 } from "@/lib/data";
 import type { Diagnosis, Icd10, Kunjungan, Pasien, Resep } from "@/types/simrs";
@@ -51,6 +51,8 @@ export default function Pemeriksaan() {
   const [status, setStatus] = useState<{ pesan: string; warna: "biru" | "merah" } | null>(null);
   const [yakin, setYakin] = useState(false);
   const [tidakAda, setTidakAda] = useState(false);
+  /** nama dokter pemeriksa bila kunjungan ini milik dokter lain (hanya baca) */
+  const [pemeriksaLain, setPemeriksaLain] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -67,6 +69,9 @@ export default function Pemeriksaan() {
           berat_kg: terakhir?.berat_kg ?? null, tinggi_cm: terakhir?.tinggi_cm ?? null, merokok: lalu.at(-1)?.merokok ?? false };
         await simpanKunjungan(id, { status: isi.status, dokter_id: isi.dokter_id, berat_kg: isi.berat_kg, tinggi_cm: isi.tinggi_cm, merokok: isi.merokok });
       }
+      if (!modeDemo && isi.dokter_id && isi.dokter_id !== profil.id) {
+        setPemeriksaLain((await namaTenagaKesehatan(isi.dokter_id)) ?? "dokter lain");
+      }
       const [d, r, nilai] = await Promise.all([diagnosisKunjungan(id), resepKunjungan(id), risikoKunjungan(id)]);
       setPasien(p); setF(isi); setRiwayat(lalu); setDx(d); setResep(r);
       setTanggapan(Object.fromEntries(nilai.map((n) => [n.luaran, n.tanggapan_dokter])));
@@ -74,6 +79,7 @@ export default function Pemeriksaan() {
   }, [id, profil.id]);
 
   const terkunci = !!f?.ditandatangani_pada;
+  const hanyaBaca = terkunci || pemeriksaLain !== null;
   const cdss = useMemo(() => (pasien && f ? jalankanCdss(pasien, [...riwayat, f]) : null), [pasien, f, riwayat]);
 
   if (tidakAda) return <Kosong>Kunjungan tidak ditemukan. <Link href="/antrean" className="underline">Kembali ke antrean</Link></Kosong>;
@@ -102,6 +108,8 @@ export default function Pemeriksaan() {
       const { id: _i, pasien_id: _p, dibuat_pada: _d, ...isi } = f as Kunjungan;
       void _i; void _p; void _d;
       const patch: Partial<Kunjungan> = { ...isi };
+      // kunjungan lama tanpa pemeriksa: dokter yang menyimpan menjadi pemeriksanya
+      if (!modeDemo && !patch.dokter_id) patch.dokter_id = profil.id;
       if (tandaTangan) {
         patch.status = "selesai"; patch.ditandatangani_pada = new Date().toISOString();
         patch.ditandatangani_oleh = modeDemo ? null : profil.id;
@@ -132,13 +140,14 @@ export default function Pemeriksaan() {
       </div>
       <KartuPasien p={pasien} keterangan={`Kunjungan ke-${riwayat.length + 1}`} />
       {darurat.map((d) => <Peringatan key={d} warna="merah"><b>Tanda bahaya.</b> {d}</Peringatan>)}
+      {pemeriksaLain && !terkunci && <Peringatan warna="biru">Kunjungan ini sedang diperiksa oleh {pemeriksaLain}. Anda hanya bisa melihat.</Peringatan>}
       {terkunci && <Peringatan warna="biru">Rekam medis ini sudah ditandatangani pada {new Date(f.ditandatangani_pada!).toLocaleString("id-ID")} dan hanya bisa dibaca.</Peringatan>}
 
       <div className="flex flex-wrap items-start gap-5">
         <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-5">
           <Kartu label="S · SUBJEKTIF" judul="Keluhan dan anamnesis">
             <Bidang label="Keluhan utama dan riwayat penyakit sekarang" id="anamnesis">
-              <textarea id="anamnesis" disabled={terkunci} className={`${kotakTeks} min-h-32`} value={f.anamnesis ?? ""}
+              <textarea id="anamnesis" disabled={hanyaBaca} className={`${kotakTeks} min-h-32`} value={f.anamnesis ?? ""}
                 onChange={(e) => ubah({ anamnesis: e.target.value || null })}
                 placeholder="Tulis keluhan pasien dengan kata-kata sendiri, mis. sakit kepala tengkuk sejak 1 minggu, memberat pagi hari. Riwayat pengobatan: …" />
             </Bidang>
@@ -149,20 +158,20 @@ export default function Pemeriksaan() {
                 {f.keluhan.length > 0 && <span className="ml-2 rounded-full bg-purple-500/30 px-2 py-0.5 text-xs text-white">{f.keluhan.length} dipilih</span>}
               </summary>
               <div className="mt-4 grid gap-4 md:grid-cols-[1fr_auto]">
-                <fieldset disabled={terkunci} className="flex flex-col gap-2">
+                <fieldset disabled={hanyaBaca} className="flex flex-col gap-2">
                   <legend className="mb-2 text-[11px] font-semibold tracking-[.16em] text-ungu">GEJALA UMUM</legend>
                   <div className="flex flex-wrap gap-2">
                     {KELUHAN.filter((k) => !KELUHAN_BAHAYA.has(k)).map((k) => (
-                      <Pil key={k} aktif={f.keluhan.includes(k)} disabled={terkunci}
+                      <Pil key={k} aktif={f.keluhan.includes(k)} disabled={hanyaBaca}
                         onClick={() => ubah({ keluhan: f.keluhan.includes(k) ? f.keluhan.filter((x) => x !== k) : [...f.keluhan, k] })}>{k}</Pil>
                     ))}
                   </div>
                 </fieldset>
-                <fieldset disabled={terkunci} className="flex flex-col gap-2 md:max-w-[260px]">
+                <fieldset disabled={hanyaBaca} className="flex flex-col gap-2 md:max-w-[260px]">
                   <legend className="mb-2 text-[11px] font-semibold tracking-[.16em] text-rose-300">TANDA BAHAYA</legend>
                   <div className="flex flex-wrap gap-2">
                     {KELUHAN.filter((k) => KELUHAN_BAHAYA.has(k)).map((k) => (
-                      <Pil key={k} bahaya aktif={f.keluhan.includes(k)} disabled={terkunci}
+                      <Pil key={k} bahaya aktif={f.keluhan.includes(k)} disabled={hanyaBaca}
                         onClick={() => ubah({ keluhan: f.keluhan.includes(k) ? f.keluhan.filter((x) => x !== k) : [...f.keluhan, k] })}>{k}</Pil>
                     ))}
                   </div>
@@ -174,18 +183,18 @@ export default function Pemeriksaan() {
 
           <Kartu label="O · OBJEKTIF" judul="Tanda vital dan pemeriksaan">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <Angka id="s1" label="Sistolik ke-1" satuan="mmHg" nilai={f.sistolik1} ubah={(v) => ubah({ sistolik1: v })} terkunci={terkunci} />
-              <Angka id="d1" label="Diastolik ke-1" satuan="mmHg" nilai={f.diastolik1} ubah={(v) => ubah({ diastolik1: v })} terkunci={terkunci} />
-              <Angka id="s2" label="Sistolik ke-2" satuan="mmHg" nilai={f.sistolik2} ubah={(v) => ubah({ sistolik2: v })} terkunci={terkunci} />
-              <Angka id="d2" label="Diastolik ke-2" satuan="mmHg" nilai={f.diastolik2} ubah={(v) => ubah({ diastolik2: v })} terkunci={terkunci} />
-              <Angka id="nadi" label="Nadi" satuan="x/menit" nilai={f.nadi} ubah={(v) => ubah({ nadi: v })} terkunci={terkunci} />
-              <Angka id="suhu" label="Suhu" satuan="°C" langkah={0.1} nilai={f.suhu} ubah={(v) => ubah({ suhu: v })} terkunci={terkunci} />
-              <Angka id="napas" label="Napas" satuan="x/menit" nilai={f.napas} ubah={(v) => ubah({ napas: v })} terkunci={terkunci} />
-              <Angka id="spo2" label="SpO₂" satuan="%" nilai={f.spo2} ubah={(v) => ubah({ spo2: v })} terkunci={terkunci} />
-              <Angka id="gula" label="Gula darah sewaktu" satuan="mg/dL" nilai={f.gula_sewaktu} ubah={(v) => ubah({ gula_sewaktu: v })} terkunci={terkunci} />
-              <Angka id="bb" label="Berat badan" satuan="kg" langkah={0.1} nilai={f.berat_kg} ubah={(v) => ubah({ berat_kg: v, antropometri_diukur: true })} terkunci={terkunci} />
-              <Angka id="tb" label="Tinggi badan" satuan="cm" langkah={0.1} nilai={f.tinggi_cm} ubah={(v) => ubah({ tinggi_cm: v, antropometri_diukur: true })} terkunci={terkunci} />
-              <fieldset disabled={terkunci} className="flex flex-col gap-1.5">
+              <Angka id="s1" label="Sistolik ke-1" satuan="mmHg" nilai={f.sistolik1} ubah={(v) => ubah({ sistolik1: v })} terkunci={hanyaBaca} />
+              <Angka id="d1" label="Diastolik ke-1" satuan="mmHg" nilai={f.diastolik1} ubah={(v) => ubah({ diastolik1: v })} terkunci={hanyaBaca} />
+              <Angka id="s2" label="Sistolik ke-2" satuan="mmHg" nilai={f.sistolik2} ubah={(v) => ubah({ sistolik2: v })} terkunci={hanyaBaca} />
+              <Angka id="d2" label="Diastolik ke-2" satuan="mmHg" nilai={f.diastolik2} ubah={(v) => ubah({ diastolik2: v })} terkunci={hanyaBaca} />
+              <Angka id="nadi" label="Nadi" satuan="x/menit" nilai={f.nadi} ubah={(v) => ubah({ nadi: v })} terkunci={hanyaBaca} />
+              <Angka id="suhu" label="Suhu" satuan="°C" langkah={0.1} nilai={f.suhu} ubah={(v) => ubah({ suhu: v })} terkunci={hanyaBaca} />
+              <Angka id="napas" label="Napas" satuan="x/menit" nilai={f.napas} ubah={(v) => ubah({ napas: v })} terkunci={hanyaBaca} />
+              <Angka id="spo2" label="SpO₂" satuan="%" nilai={f.spo2} ubah={(v) => ubah({ spo2: v })} terkunci={hanyaBaca} />
+              <Angka id="gula" label="Gula darah sewaktu" satuan="mg/dL" nilai={f.gula_sewaktu} ubah={(v) => ubah({ gula_sewaktu: v })} terkunci={hanyaBaca} />
+              <Angka id="bb" label="Berat badan" satuan="kg" langkah={0.1} nilai={f.berat_kg} ubah={(v) => ubah({ berat_kg: v, antropometri_diukur: true })} terkunci={hanyaBaca} />
+              <Angka id="tb" label="Tinggi badan" satuan="cm" langkah={0.1} nilai={f.tinggi_cm} ubah={(v) => ubah({ tinggi_cm: v, antropometri_diukur: true })} terkunci={hanyaBaca} />
+              <fieldset disabled={hanyaBaca} className="flex flex-col gap-1.5">
                 <legend className="mb-1.5 text-[13px] text-redup">Merokok</legend>
                 <div className="flex gap-2">
                   {[true, false].map((v) => (
@@ -196,7 +205,7 @@ export default function Pemeriksaan() {
               </fieldset>
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" disabled={terkunci} checked={f.antropometri_diukur} onChange={(e) => ubah({ antropometri_diukur: e.target.checked })} />
+              <input type="checkbox" disabled={hanyaBaca} checked={f.antropometri_diukur} onChange={(e) => ubah({ antropometri_diukur: e.target.checked })} />
               Berat & tinggi badan diukur ulang hari ini
             </label>
             <div className="flex flex-wrap gap-2">
@@ -207,20 +216,20 @@ export default function Pemeriksaan() {
             {ukurUlang.length > 0 && <Peringatan>Disarankan ukur ulang tekanan darah: {ukurUlang.join("; ")}.</Peringatan>}
             {antropometri && !f.antropometri_diukur && <Peringatan>{antropometri}</Peringatan>}
             <Bidang label="Pemeriksaan fisik" id="fisik">
-              <textarea id="fisik" disabled={terkunci} className={kotakTeks} value={f.pemeriksaan_fisik ?? ""} onChange={(e) => ubah({ pemeriksaan_fisik: e.target.value || null })} />
+              <textarea id="fisik" disabled={hanyaBaca} className={kotakTeks} value={f.pemeriksaan_fisik ?? ""} onChange={(e) => ubah({ pemeriksaan_fisik: e.target.value || null })} />
             </Bidang>
           </Kartu>
 
-          <BagianDiagnosis diagnosis={dx} terkunci={terkunci} onTambah={tambahDx}
+          <BagianDiagnosis diagnosis={dx} terkunci={hanyaBaca} onTambah={tambahDx}
             onHapus={async (dId) => { await hapusDiagnosis(dId); setDx(await diagnosisKunjungan(id)); }} />
 
-          <BagianRencana pasien={pasien} f={f} ubah={ubah} diagnosis={dx} resep={resep} terkunci={terkunci}
+          <BagianRencana pasien={pasien} f={f} ubah={ubah} diagnosis={dx} resep={resep} terkunci={hanyaBaca}
             onTambahResep={async (r) => { await tambahResep({ ...r, kunjungan_id: id }); setResep(await resepKunjungan(id)); }}
             onHapusResep={async (rId) => { await hapusResep(rId); setResep(await resepKunjungan(id)); }} />
         </div>
 
         <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-5 xl:sticky xl:top-6">
-          <PanelCdss hasil={cdss.hasil} catatan={cdss.catatan} tanggapan={tanggapan} terkunci={terkunci}
+          <PanelCdss hasil={cdss.hasil} catatan={cdss.catatan} tanggapan={tanggapan} terkunci={hanyaBaca}
             onTanggap={(l, t) => setTanggapan({ ...tanggapan, [l]: t })} />
           <Kartu>
             <GrafikTren judul="Sistolik" satuan="mmHg" batas={140} titik={semuaTerukur.slice(-8).map((k) => ({ tanggal: k.tanggal, nilai: tdRata(k).sys! }))} />
@@ -232,9 +241,10 @@ export default function Pemeriksaan() {
       <div className="sticky bottom-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-garis bg-[#140e2b]/85 backdrop-blur-xl px-5 py-4 backdrop-blur">
         <div className="text-sm text-redup">
           {status ? <span className={status.warna === "merah" ? "text-rose-300" : "text-tinta"}>{status.pesan}</span>
-            : terkunci ? "Koreksi hanya dalam 2×24 jam setelah ditandatangani (Permenkes 24/2022)." : "Belum disimpan."}
+            : terkunci ? "Koreksi hanya dalam 2×24 jam setelah ditandatangani (Permenkes 24/2022)."
+              : pemeriksaLain ? `Hanya baca · pemeriksa: ${pemeriksaLain}` : "Belum disimpan."}
         </div>
-        {!terkunci ? (
+        {!hanyaBaca ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className={tombol.garis} onClick={() => simpan(false)}>Simpan draf</button>
             <button type="button" className={tombol.utama} onClick={() => simpan(true)}>{yakin ? `Ya, tandatangani sebagai ${profil.nama}` : "Selesai & tanda tangani"}</button>

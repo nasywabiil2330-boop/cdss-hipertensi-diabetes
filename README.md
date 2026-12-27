@@ -56,7 +56,8 @@ cdss-hipertensi-diabetes/
 │   ├── schema.sql          tabel, RLS, audit, kunci koreksi 2x24 jam
 │   ├── data_awal.sql       5 pasien simulasi, 8 kunjungan masing-masing
 │   ├── tambah_dokter.sql   mendaftarkan akun dokter secara manual
-│   └── daftar_akun.sql     akun dari menu Daftar otomatis tercatat sebagai dokter
+│   ├── daftar_akun.sql     akun dari menu Daftar otomatis tercatat sebagai dokter
+│   └── hak_akses.sql       semua dokter boleh melihat; hanya dokter pemeriksa yang boleh mengubah
 └── web/                    versi 2 (Next.js)
     └── src/
         ├── app/(app)/      beranda, antrean, pasien, pasien/baru, pasien/[id], periksa/[id]
@@ -214,6 +215,7 @@ commit `.env.local`.
 | 5 | Tempel isi `supabase/tambah_dokter.sql` (sesuaikan email & nama) → **Run**. |
 | 6 | Login di aplikasi dengan email `dokter@cdss.local` dan kata sandinya. |
 | 7 | Agar dokter bisa membuat akun sendiri lewat menu **Daftar**: tempel isi `supabase/daftar_akun.sql` → **Run** (sudah termasuk di `schema.sql` versi terbaru). Untuk prototipe, matikan **Authentication → Sign In / Providers → Email → Confirm email** agar akun baru bisa langsung dipakai tanpa konfirmasi email. |
+| 8 | Hak akses per dokter: tempel isi `supabase/hak_akses.sql` → **Run** (sudah termasuk di `schema.sql` versi terbaru). Semua dokter bisa melihat seluruh rekam medis; kunjungan, diagnosis, resep, dan skor risiko hanya bisa diubah dan ditandatangani oleh dokter yang memeriksa. Dokter lain melihatnya dalam mode hanya baca. |
 
 Semua berkas SQL aman dijalankan berulang.
 
