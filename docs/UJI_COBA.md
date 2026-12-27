@@ -22,7 +22,7 @@
 | 8 | Pasien baru | Ketik huruf di kolom NIK (`3578abc`) | Huruf tidak bisa masuk | Isi kolom menjadi `3578` | ✅ Lulus |
 | 9 | Pasien baru | Tanggal lahir di masa depan (2030) | Ditolak | Ditolak; browser menampilkan pesan bahwa tanggal harus hari ini atau sebelumnya, data tidak tersimpan | ✅ Lulus |
 | 10 | Pasien baru | Simpan tanpa mencentang persetujuan umum | Ditolak | Muncul pesan "Persetujuan umum (general consent) wajib dicentang." | ✅ Lulus |
-| 11 | Pasien baru | Isi lengkap lalu Simpan pasien | Pasien tersimpan, No. RM dibuat, halaman pemeriksaan terbuka | Tersimpan; halaman pemeriksaan pasien "Uji Coba Ica" langsung terbuka | ✅ Lulus |
+| 11 | Pasien baru | Isi lengkap lalu Simpan pasien | Pasien tersimpan, No. RM dibuat, halaman pemeriksaan terbuka | Tersimpan; halaman pemeriksaan pasien "Dewi Anggraini" langsung terbuka | ✅ Lulus |
 | 12 | Pemeriksaan | Klik Selesai & tanda tangani tanpa tekanan darah | Ditolak | Muncul pesan "Isi tekanan darah sebelum menandatangani." | ✅ Lulus |
 | 13 | Pemeriksaan | Isi TD 185/125 dan 182/122 | Muncul peringatan merah tanda bahaya | Muncul kotak "Tanda bahaya" berwarna merah | ✅ Lulus |
 | 14 | Pemeriksaan | Lihat panel CDSS setelah tanda vital terisi | Skor risiko dan alasan tampil | Panel CDSS menampilkan peluang dalam persen beserta alasannya | ✅ Lulus |
@@ -42,15 +42,20 @@
   pemeriksaan akun berlaku saat aplikasi tersambung ke Supabase.
 - Kolom NIK hanya menerima angka, sehingga huruf yang diketik langsung terbuang (kasus 8).
 - Tanggal lahir di masa depan ditolak oleh browser sebelum data dikirim (kasus 9).
-- Pasien uji baru ("Uji Coba Ica") dengan TD 185/125 mendapat skor hipertensi 99% dan peringatan tanda bahaya,
+- Pasien uji baru ("Dewi Anggraini") dengan TD 185/125 mendapat skor hipertensi 99% dan peringatan tanda bahaya,
   sesuai aturan krisis hipertensi (TD ≥ 180/120).
 - Belum diuji: tampilan di layar HP, mode tersambung Supabase (login akun asli, jejak audit, kunci koreksi 2×24 jam).
 
 ## Tangkapan layar
 
+Diperbarui 27 Desember 2026 mengikuti tampilan terbaru: masuk dengan email, panduan 3D, daftar akun, dan hak akses per dokter.
+Pasien uji pada tangkapan layar bernama Dewi Anggraini.
+
 | Berkas | Isi |
 |---|---|
+| `tangkapan-layar/00-panduan.png` | Panduan penggunaan 3D untuk dokter (langkah Panel CDSS) |
 | `tangkapan-layar/01-masuk.png` | Halaman masuk |
+| `tangkapan-layar/01b-daftar-akun.png` | Daftar akun dokter |
 | `tangkapan-layar/02-beranda.png` | Beranda: ringkasan dan antrean hari ini |
 | `tangkapan-layar/03-data-pasien.png` | Daftar pasien |
 | `tangkapan-layar/04-profil-pasien.png` | Profil pasien (Andi Pratama): alergi, tren, riwayat kunjungan |
@@ -61,7 +66,8 @@
 | `tangkapan-layar/08-pemeriksaan-tanda-bahaya.png` | Peringatan tanda bahaya dan panel CDSS |
 | `tangkapan-layar/09-pemeriksaan-diagnosis-resep.png` | Diagnosis I10 dan rekomendasi obat |
 | `tangkapan-layar/10-pemeriksaan-ditandatangani.png` | Rekam medis sudah ditandatangani dan terkunci |
-| `tangkapan-layar/11-peringatan-alergi.png` | Pasien alergi sulfa: rekomendasi obat dan resep |
+| `tangkapan-layar/11-peringatan-alergi.png` | Pasien alergi sulfa: peringatan saat Glimepirid diketik di resep |
+| `tangkapan-layar/12-kunjungan-dokter-lain.png` | Kunjungan yang sedang diperiksa dokter lain: hanya bisa dilihat (mode Supabase) |
 
 ![Beranda](tangkapan-layar/02-beranda.png)
 ![Pemeriksaan dengan tanda bahaya](tangkapan-layar/08-pemeriksaan-tanda-bahaya.png)
