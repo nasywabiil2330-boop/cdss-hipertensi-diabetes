@@ -12,16 +12,16 @@ const TAU = Math.PI * 2;
 
 /** Posisi tablet tiap langkah di layar lebar (x positif = kanan). */
 export const POSE_LEBAR: Pose[] = [
-  { x: 2.6, y: 0.1, rx: -0.42, ry: -0.55, rz: 0.06, s: 1.08 },
-  { x: 3.5, y: 0, rx: -0.08, ry: -0.42, rz: 0, s: 1 },
-  { x: -3.5, y: 0, rx: -0.06, ry: 0.42, rz: 0, s: 1 },
-  { x: 3.3, y: -0.25, rx: -0.5, ry: -0.22, rz: 0.08, s: 1.04 },
-  { x: -3.4, y: 0.05, rx: -0.04, ry: 0.4 - TAU, rz: 0, s: 1.02 },
-  { x: 3.5, y: 0, rx: -0.1, ry: -0.4 - TAU, rz: -0.02, s: 1 },
-  { x: 3.1, y: 0.15, rx: -0.22, ry: -0.3 - TAU, rz: 0.03, s: 1.12 },
+  { x: 3.2, y: 0.1, rx: -0.38, ry: -0.5, rz: 0.05, s: 1.4 },
+  { x: 4.6, y: 0, rx: -0.06, ry: -0.36, rz: 0, s: 1.34 },
+  { x: -4.6, y: 0, rx: -0.05, ry: 0.36, rz: 0, s: 1.34 },
+  { x: 4.4, y: -0.2, rx: -0.42, ry: -0.2, rz: 0.06, s: 1.36 },
+  { x: -4.5, y: 0.05, rx: -0.03, ry: 0.34 - TAU, rz: 0, s: 1.36 },
+  { x: 4.6, y: 0, rx: -0.08, ry: -0.34 - TAU, rz: -0.02, s: 1.34 },
+  { x: 4.3, y: 0.1, rx: -0.18, ry: -0.26 - TAU, rz: 0.02, s: 1.42 },
 ];
 /** Layar sempit: tablet di atas, teks di bawah. */
-export const POSE_SEMPIT: Pose[] = POSE_LEBAR.map((p) => ({ ...p, x: 0, y: 2.7, s: p.s * 0.6, ry: p.ry * 0.6 }));
+export const POSE_SEMPIT: Pose[] = POSE_LEBAR.map((p) => ({ ...p, x: 0, y: 2.7, s: p.s * 0.5, ry: p.ry * 0.6 }));
 
 const halus = (f: number) => (f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2);
 
@@ -36,6 +36,8 @@ export function poseDi(p: number, lebar: boolean): Pose {
 
 /* ---------- gambar layar aplikasi (kanvas 2D) ---------- */
 const LW = 1280, LH = 880;
+/** layar digambar 2x lebih rapat agar tetap tajam saat tablet diperbesar */
+const RAPAT = 2;
 const HURUF = '"Plus Jakarta Sans", system-ui, sans-serif';
 const C = { kartu: "rgba(255,255,255,0.06)", garis: "rgba(255,255,255,0.10)", tinta: "#f6f3ff", redup: "#a99fcc", ungu: "#7c3aed", unguMuda: "#c4b5fd", jambu: "#e879f9" };
 
@@ -61,7 +63,7 @@ function bingkai(c: CanvasRenderingContext2D, judul: string) {
   c.fillStyle = sinar; c.fillRect(0, 0, LW, LH);
   kotak(c, 44, 30, 44, 44, 12, gradasi(c, 44, 88));
   teks(c, "CDSS", 104, 62, 26, C.tinta, 800);
-  teks(c, "PTM", 178, 62, 26, C.jambu, 800);
+  teks(c, "PTM", 104 + c.measureText("CDSS").width + 8, 62, 26, C.jambu, 800);
   c.fillStyle = C.garis; c.fillRect(264, 34, 2, 36);
   teks(c, judul, 290, 61, 22, C.redup, 600);
   kotak(c, LW - 210, 30, 166, 44, 22, C.kartu);
@@ -85,7 +87,7 @@ const LAYAR: ((c: CanvasRenderingContext2D) => void)[] = [
   (c) => {
     bingkai(c, "Antrean");
     teks(c, "Antrean hari ini", 56, 170, 40, C.tinta, 800);
-    teks(c, "Sabtu, 27 Desember · 12 pasien", 56, 212, 22, C.redup);
+    teks(c, "Minggu, 27 Desember", 56, 212, 22, C.redup);
     kotak(c, LW - 420, 140, 364, 60, 30, C.kartu);
     teks(c, "Cari nama atau No. RM", LW - 388, 178, 20, C.redup);
     const baris: [string, string, string, string][] = [
@@ -263,7 +265,7 @@ export class Perangkat {
 
   constructor(private wadah: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     wadah.appendChild(this.renderer.domElement);
     this.renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
@@ -277,16 +279,22 @@ export class Perangkat {
     const pinggir = new THREE.DirectionalLight("#f0abfc", 2.2); pinggir.position.set(8, -2, -6); this.scene.add(pinggir);
     this.kamera.position.set(0, 0, 24);
 
+    const tajam = this.renderer.capabilities.getMaxAnisotropy();
+    const gambarRapat = (k: HTMLCanvasElement, gambar: (c: CanvasRenderingContext2D) => void) => {
+      const c = k.getContext("2d")!;
+      c.setTransform(RAPAT, 0, 0, RAPAT, 0, 0);
+      gambar(c);
+    };
     for (const gambar of LAYAR) {
-      const k = document.createElement("canvas"); k.width = LW; k.height = LH;
-      gambar(k.getContext("2d")!);
+      const k = document.createElement("canvas"); k.width = LW * RAPAT; k.height = LH * RAPAT;
+      gambarRapat(k, gambar);
       const t = new THREE.CanvasTexture(k);
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = tajam;
       this.layar.push(t);
     }
     // gambar ulang setelah huruf web selesai dimuat
     document.fonts?.ready.then(() => {
-      this.layar.forEach((t, i) => { LAYAR[i]((t.image as HTMLCanvasElement).getContext("2d")!); t.needsUpdate = true; });
+      this.layar.forEach((t, i) => { gambarRapat(t.image as HTMLCanvasElement, LAYAR[i]); t.needsUpdate = true; });
     });
 
     this.bahanLayar = new THREE.ShaderMaterial({

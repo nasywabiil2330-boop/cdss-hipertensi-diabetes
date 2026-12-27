@@ -55,11 +55,13 @@ cdss-hipertensi-diabetes/
 ├── supabase/
 │   ├── schema.sql          tabel, RLS, audit, kunci koreksi 2x24 jam
 │   ├── data_awal.sql       5 pasien simulasi, 8 kunjungan masing-masing
-│   └── tambah_dokter.sql   mendaftarkan akun dokter
+│   ├── tambah_dokter.sql   mendaftarkan akun dokter secara manual
+│   └── daftar_akun.sql     akun dari menu Daftar otomatis tercatat sebagai dokter
 └── web/                    versi 2 (Next.js)
     └── src/
         ├── app/(app)/      beranda, antrean, pasien, pasien/baru, pasien/[id], periksa/[id]
-        ├── app/masuk/      halaman masuk
+        ├── app/masuk/      halaman masuk (dengan panduan 3D untuk dokter)
+        ├── app/daftar-akun/ halaman daftar akun dokter
         ├── components/     komponen tampilan, panel CDSS, bagian SOAP
         ├── lib/cdss/       mesin risiko (TypeScript), fitur, alasan skor
         ├── lib/obat/       data & aturan obat
@@ -211,6 +213,7 @@ commit `.env.local`.
 | 4 | **Authentication → Users → Add user → Create new user**. Email `dokter@cdss.local`, kata sandi minimal 6 karakter, centang **Auto Confirm User**. |
 | 5 | Tempel isi `supabase/tambah_dokter.sql` (sesuaikan email & nama) → **Run**. |
 | 6 | Login di aplikasi dengan ID `dokter` (otomatis menjadi `dokter@cdss.local`) atau email lengkap. |
+| 7 | Agar dokter bisa membuat akun sendiri lewat menu **Daftar**: tempel isi `supabase/daftar_akun.sql` → **Run** (sudah termasuk di `schema.sql` versi terbaru). Untuk prototipe, matikan **Authentication → Sign In / Providers → Email → Confirm email** agar akun baru bisa langsung dipakai tanpa konfirmasi email. |
 
 Semua berkas SQL aman dijalankan berulang.
 
@@ -245,7 +248,7 @@ Tabel pemisahan rata-rata dan delta: `python ml/pisah_rata_delta.py`. Bila `obat
 
 | No | Menu | Langkah |
 |---|---|---|
-| 1 | Masuk | Isi ID `dokter` dan kata sandi. |
+| 1 | Masuk | Isi ID `dokter` dan kata sandi. Belum punya akun: klik **Daftar**. Panduan singkat muncul saat pertama membuka halaman masuk; buka lagi lewat **Lihat panduan penggunaan** atau `/masuk?panduan=1`. |
 | 2 | Beranda | Lihat ringkasan hari ini dan pasien prioritas skrining. |
 | 3 | Pasien baru | Isi identitas, riwayat, alergi, centang persetujuan umum → **Simpan pasien**. Pasien langsung masuk antrean dan halaman pemeriksaan terbuka. |
 | 4 | Antrean hari ini | Pasien lama: cari nama/No. RM → **Masukkan antrean** → **Periksa**. |

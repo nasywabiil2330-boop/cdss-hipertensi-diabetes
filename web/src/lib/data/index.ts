@@ -37,8 +37,44 @@ export async function masuk(idAtauEmail: string, sandi: string): Promise<void> {
   if (!p) { await supabase.auth.signOut(); throw new Error("Akun ini belum terdaftar sebagai tenaga kesehatan. Hubungi admin."); }
 }
 export async function keluar() { if (supabase) await supabase.auth.signOut(); }
+
+const KUNCI_AKUN_DEMO = "cdss-demo-akun";
+function namaAkunDemo() {
+  try { return (JSON.parse(localStorage.getItem(KUNCI_AKUN_DEMO) ?? "null") as { nama?: string } | null)?.nama; } catch { return undefined; }
+}
+
+/**
+ * Daftar akun dokter baru. Di Supabase, baris tenaga_kesehatan dibuat otomatis
+ * oleh trigger (supabase/daftar_akun.sql) dari nama dan SIP yang dikirim di sini.
+ * Hasil: perluKonfirmasi = true bila Supabase meminta konfirmasi lewat email dulu.
+ */
+export async function daftarAkun(d: { nama: string; email: string; sandi: string; sip?: string }): Promise<{ perluKonfirmasi: boolean }> {
+  const nama = d.nama.trim();
+  if (!nama) throw new Error("Nama lengkap wajib diisi.");
+  if (d.sandi.length < 6) throw new Error("Kata sandi minimal 6 karakter.");
+  if (!supabase) {
+    try { localStorage.setItem(KUNCI_AKUN_DEMO, JSON.stringify({ nama, email: d.email.trim() })); } catch { /* abaikan */ }
+    return { perluKonfirmasi: false };
+  }
+  const { data, error } = await supabase.auth.signUp({
+    email: emailDariId(d.email),
+    password: d.sandi,
+    options: { data: { nama, sip: d.sip?.trim() || null } },
+  });
+  if (error) {
+    if (/registered|exists/i.test(error.message)) throw new Error("Email ini sudah terdaftar. Silakan masuk.");
+    throw new Error(error.message);
+  }
+  if (!data.session) return { perluKonfirmasi: true };
+  if (!(await profil())) {
+    await supabase.auth.signOut();
+    throw new Error("Akun dibuat, tetapi data tenaga kesehatan belum terbentuk. Minta admin menjalankan supabase/daftar_akun.sql.");
+  }
+  return { perluKonfirmasi: false };
+}
+
 export async function profil(): Promise<Profil | null> {
-  if (!supabase) return { id: "demo", nama: "dr. Demo", peran: "dokter" };
+  if (!supabase) return { id: "demo", nama: namaAkunDemo() ?? "dr. Demo", peran: "dokter" };
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
   return cek(await supabase.from("tenaga_kesehatan").select("id, nama, peran").eq("id", data.user.id).maybeSingle()) as Profil | null;

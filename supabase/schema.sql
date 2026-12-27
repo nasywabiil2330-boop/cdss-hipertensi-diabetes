@@ -179,3 +179,23 @@ do $$ declare t text; begin
 end $$;
 
 -- Data awal (simulasi): jalankan supabase/data_awal.sql setelah berkas ini.
+
+-- Daftar akun mandiri (sama dengan supabase/daftar_akun.sql)
+create or replace function public.daftar_tenaga_kesehatan()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.tenaga_kesehatan (id, nama, peran, sip)
+  values (
+    new.id,
+    coalesce(nullif(trim(new.raw_user_meta_data->>'nama'), ''), split_part(new.email, '@', 1)),
+    'dokter',
+    nullif(trim(new.raw_user_meta_data->>'sip'), '')
+  )
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+drop trigger if exists akun_baru_jadi_tenaga_kesehatan on auth.users;
+create trigger akun_baru_jadi_tenaga_kesehatan
+  after insert on auth.users
+  for each row execute function public.daftar_tenaga_kesehatan();

@@ -5,6 +5,7 @@
  */
 import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Activity } from "lucide-react";
 import { masuk } from "@/lib/data";
@@ -83,6 +84,9 @@ export default function Masuk() {
           <button disabled={proses} className="tombol-gradasi mt-2 h-12 rounded-full text-[15px] font-semibold text-white shadow-lg shadow-purple-900/40 disabled:opacity-60">
             {proses ? "Memeriksa…" : "Masuk →"}
           </button>
+          <p className="text-center text-sm text-redup">
+            Belum punya akun? <Link href="/daftar-akun" className="font-semibold text-ungu underline-offset-4 hover:underline">Daftar</Link>
+          </p>
           <button type="button" onClick={() => { setPanduanKeluar(false); setPanduan(true); }} className="text-sm font-semibold text-ungu underline-offset-4 hover:underline">
             Lihat panduan penggunaan
           </button>
