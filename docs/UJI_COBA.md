@@ -12,7 +12,7 @@
 
 | No | Halaman | Yang dicoba | Hasil yang diharapkan | Hasil | Status |
 |---|---|---|---|---|---|
-| 1 | Masuk | Buka /masuk, isi ID `dokter` dan kata sandi `123456`, klik Masuk (mode demo) | Masuk ke beranda | Masuk ke beranda | ✅ Lulus |
+| 1 | Masuk | Buka /masuk, isi email `dokter@cdss.local` dan kata sandi apa saja, klik Masuk (mode demo) | Masuk ke beranda | Masuk ke beranda | ✅ Lulus |
 | 2 | Beranda | Lihat ringkasan dan antrean hari ini | Jumlah pasien dan daftar antrean tampil | Ringkasan tampil; pasien yang terlihat: Budi, Rina | ✅ Lulus |
 | 3 | Data pasien | Buka daftar pasien | 5 pasien simulasi tampil | 5 dari 5 pasien simulasi tampil | ✅ Lulus |
 | 4 | Data pasien | Cari `RM-000125` | Hanya Andi Pratama yang tampil | Hanya Andi Pratama yang tampil | ✅ Lulus |
