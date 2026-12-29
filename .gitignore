@@ -5,3 +5,12 @@ venv/
 .vscode/
 .streamlit/secrets.toml
 desktop.ini
+
+# dataset pasien tidak diunggah (lihat data/README.md)
+frmgham2.csv
+*.rda
+data/raw/
+data/processed/
+# rahasia
+.env
+.env.local

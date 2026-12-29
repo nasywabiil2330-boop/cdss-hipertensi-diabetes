@@ -24,6 +24,7 @@ Proyek kelompok MK Advanced Machine Learning, Teknologi Kedokteran, Fakultas Ked
 10. [Basis pengetahuan obat](#10-basis-pengetahuan-obat)
 11. [Kesesuaian dengan Permenkes 24/2022](#11-kesesuaian-dengan-permenkes-242022)
 12. [Keterbatasan](#12-keterbatasan)
+13. [Lisensi dan sitasi](#13-lisensi-dan-sitasi)
 
 ---
 
@@ -39,18 +40,19 @@ Ada dua versi aplikasi yang memakai model yang sama.
 | `supabase/` | Basis data versi 2: tabel, aturan keamanan, jejak audit, data awal simulasi | Supabase (PostgreSQL) |
 | `ml/` | Ekspor model dan data obat ke JSON untuk versi 2, pembuat data simulasi | Python |
 | `hasil/` | Tabel dan grafik hasil pelatihan | CSV, PNG |
-| `frmgham2.csv` | Dataset latih (lihat [bagian 6](#6-dataset)) | CSV |
-| `docs/` | Hasil uji coba versi 2 beserta tangkapan layarnya | Markdown, PNG |
+| `data/` | Cara memperoleh dataset latih (dataset **tidak** diunggah, lihat [bagian 6](#6-dataset)) | Markdown |
+| `docs/` | Hasil uji coba versi 2, tangkapan layar, dan gambar beranotasi untuk laporan | Markdown, PNG |
 
 ```
 cdss-hipertensi-diabetes/
 ├── latih_model.py          pelatihan model (tahap 1-7)
 ├── model_cdss.joblib       model terlatih
 ├── app.py, obat.py         versi 1 (Streamlit) + basis pengetahuan obat
-├── frmgham2.csv            dataset Framingham
+├── data/README.md          cara memperoleh dataset (dataset tidak diunggah)
 ├── hasil/                  tabel & grafik evaluasi
-├── docs/                   hasil uji coba versi 2
+├── docs/                   hasil uji coba versi 2 + gambar laporan (gambar-laporan/)
 ├── ml/
+│   ├── siapkan_dataset.py  ubah framingham.rda -> frmgham2.csv dan periksa isinya
 │   ├── ekspor_model.py     model_cdss.joblib -> web/src/lib/cdss/model_cdss.json
 │   ├── ekspor_obat.py      obat.py           -> web/src/lib/obat/obat.json
 │   └── buat_data_awal.py   data simulasi     -> supabase/data_awal.sql + web/src/lib/data/awal.json
@@ -245,9 +247,11 @@ bukan tombol Run ▶ di editor.
 ### 4.6 Melatih ulang model (opsional)
 
 `model_cdss.joblib` sudah ada di repo, jadi langkah ini hanya perlu bila kode pelatihan atau data diubah.
+Dataset tidak ada di repo: siapkan dulu `frmgham2.csv` di folder utama mengikuti [`data/README.md`](data/README.md).
 
 ```
 pip install -r requirements.txt
+python ml/siapkan_dataset.py   # harus keluar: Dataset cocok: 11627 baris, 39 kolom, 4434 peserta.
 python latih_model.py          # ±2 menit; menulis model_cdss.joblib dan folder hasil/
 python ml/ekspor_model.py      # perbarui model untuk versi 2
 ```
@@ -278,7 +282,8 @@ Tabel pemisahan rata-rata dan delta: `python ml/pisah_rata_delta.py`. Bila `obat
 
 **Framingham Heart Study, teaching dataset (longitudinal)**, berkas `frmgham2.csv`. Versi ajar yang
 dipublikasikan NHLBI (BioLINCC) untuk keperluan pendidikan; dalam proyek ini diperoleh dari paket R
-`riskCommunicator` (`framingham.rda`) lalu dikonversi ke CSV.
+`riskCommunicator` (`framingham.rda`) lalu dikonversi ke CSV. **Dataset tidak diunggah ke repositori**;
+cara memperoleh dan memeriksanya ada di [`data/README.md`](data/README.md).
 
 | Karakteristik | Nilai |
 |---|---|
@@ -572,3 +577,20 @@ perbedaan.
 
 Langkah lanjutan yang disarankan: validasi eksternal dengan data Indonesia (mis. Indonesian Family Life Survey
 atau data puskesmas dengan izin etik) dan uji kegunaan dengan dokter.
+
+## 13. Lisensi dan sitasi
+
+Kode dirilis dengan lisensi **MIT** (lihat [`LICENSE`](LICENSE)). Dataset Framingham tidak termasuk dalam lisensi
+ini dan tunduk pada ketentuan penyedianya.
+
+Cara mengutip proyek ini:
+
+> Wijaya, A. R., Hudariyanti, N. A. N., Habibah, S. A. N., & Musyafak, M. Z. (2026). *CDSS peringatan dini
+> hipertensi dan diabetes berbasis data lintas kunjungan* [Kode sumber]. Mata kuliah Pembelajaran Mesin untuk
+> Data Medis, Teknologi Kedokteran, Institut Teknologi Sepuluh Nopember. https://github.com/nasywabiil2330-boop/cdss-hipertensi-diabetes
+
+Dataset yang dipakai:
+
+> National Heart, Lung, and Blood Institute. *Framingham Heart Study teaching dataset (longitudinal)*. Diakses
+> melalui paket R riskCommunicator.
+

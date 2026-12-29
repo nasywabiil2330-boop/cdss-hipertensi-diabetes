@@ -1,7 +1,7 @@
 """
 Tahap 1-7 dalam satu script: dari dataset Framingham sampai model_cdss.joblib.
 Jalankan:  python latih_model.py
-Butuh: frmgham2.csv di folder yang sama (atau ubah NAMA_DATASET di bawah).
+Butuh: frmgham2.csv di folder yang sama (tidak ada di repo; cara memperolehnya di data/README.md).
 Semua tabel dan grafik untuk laporan disimpan di folder hasil/.
 """
 import os
