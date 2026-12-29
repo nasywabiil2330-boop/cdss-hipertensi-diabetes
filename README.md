@@ -39,7 +39,7 @@ Ada dua versi aplikasi yang memakai model yang sama.
 | `web/` | **Versi 2**: SIMRS rawat jalan (panduan 3D, masuk & daftar akun, pendaftaran pasien, antrean, pemeriksaan SOAP, CDSS, e-resep, hak akses per dokter) | Next.js 16, React 19, Tailwind 4, Three.js |
 | `supabase/` | Basis data versi 2: tabel, aturan keamanan, jejak audit, data awal simulasi | Supabase (PostgreSQL) |
 | `ml/` | Ekspor model dan data obat ke JSON untuk versi 2, pembuat data simulasi | Python |
-| `hasil/` | Tabel dan grafik hasil pelatihan | CSV, PNG |
+| `hasil/` | Tabel dan grafik hasil pelatihan (tabel fitur per pasien `2_fitur_*.csv` tidak diunggah) | CSV, PNG |
 | `data/` | Cara memperoleh dataset latih (dataset **tidak** diunggah, lihat [bagian 6](#6-dataset)) | Markdown |
 | `docs/` | Hasil uji coba versi 2, tangkapan layar, dan gambar beranotasi untuk laporan | Markdown, PNG |
 
@@ -173,7 +173,7 @@ flowchart TD
 |---|---|---|
 | Git | mengambil repo | https://git-scm.com/download/win |
 | Node.js versi LTS (20 atau lebih baru) | versi 2 (web) | https://nodejs.org |
-| Python 3.10 atau lebih baru | versi 1 dan pelatihan model | https://www.python.org/downloads |
+| Python 3.12 atau lebih baru | versi 1 dan pelatihan model (shap 0.54.1 dan xgboost 3.4.1 butuh 3.12) | https://www.python.org/downloads |
 | VS Code / Antigravity | membuka dan mengedit kode | |
 
 Setelah memasang, tutup lalu buka lagi VS Code/Antigravity supaya terminal mengenali perintah barunya.

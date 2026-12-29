@@ -14,3 +14,5 @@ data/processed/
 # rahasia
 .env
 .env.local
+# tabel fitur per pasien turunan dataset (dibuat ulang oleh latih_model.py)
+hasil/2_fitur_*.csv
